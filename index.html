@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SEB — Discord Specialist Portfolio</title>
-  <meta name="description" content="Sebastian (SEB) — Discord Server Architect, Bot Developer, UI Designer, Community & Staff Manager, Moderator. 8+ years experience." />
+  <title>SEB — Portfolio</title>
+  <meta name="description" content="Sebastian (SEB) — Discord Specialist, Server Architect, Bot Developer, UI Designer." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 </head>
 <body>
-  <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite">
     <span class="toast-dot"></span>
-    <span id="toast-msg">Copied to clipboard!</span>
+    <span id="toast-msg">Copied!</span>
   </div>
 
   <!-- Mobile Sidebar Toggle -->
@@ -26,17 +26,16 @@
     </svg>
   </button>
 
-  <!-- Curved Glassmorphic Expandable Sidebar (Video 2 Style) -->
+  <!-- Curved Glassmorphic Expandable Sidebar -->
   <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
     <div class="sidebar-glass-sheen"></div>
 
-    <!-- Top Brand + Toggle -->
     <div class="sidebar-top">
       <div class="brand-wrap">
         <span class="brand-mark">S</span>
         <span class="brand-text">SEB<span class="brand-dot">.</span></span>
       </div>
-      <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Expand or collapse sidebar" title="Toggle sidebar">
+      <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle sidebar">
         <svg class="toggle-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="13 17 18 12 13 7"></polyline>
           <polyline points="6 17 11 12 6 7"></polyline>
@@ -44,12 +43,11 @@
       </button>
     </div>
 
-    <!-- Profile Strip (Live Lanyard PFP + Decoration) -->
     <div class="sidebar-profile" id="sidebar-profile" title="SebÆ (@sebastin.xl)">
       <div class="avatar-shell avatar-shell-sm">
-        <img id="sb-avatar" class="avatar-img" src="https://cdn.discordapp.com/avatars/797052378419167232/d99429e1df87ac33638e25c9a164ed30.png?size=256" alt="SEB Discord Avatar" />
+        <img id="sb-avatar" class="avatar-img" src="https://cdn.discordapp.com/avatars/797052378419167232/d99429e1df87ac33638e25c9a164ed30.png?size=256" alt="SEB" />
         <img id="sb-deco" class="avatar-deco" src="https://cdn.discordapp.com/avatar-decoration-presets/a_e3ec2d8cccdcb68819b2910c0787d3a4.png?size=256" alt="" />
-        <span id="sb-status-dot" class="status-dot status-online" title="Online"></span>
+        <span id="sb-status-dot" class="status-dot status-online"></span>
       </div>
       <div class="profile-meta">
         <div class="profile-name-row">
@@ -62,7 +60,6 @@
 
     <div class="sidebar-divider"></div>
 
-    <!-- Navigation Menu -->
     <nav class="sidebar-nav">
       <button class="nav-item active" data-view="home" title="Home">
         <span class="nav-icon">
@@ -71,7 +68,6 @@
         <span class="nav-label">Home</span>
       </button>
 
-      <!-- Services Accordion -->
       <div class="nav-group">
         <button class="nav-item nav-dropdown-trigger" data-view="services" data-dropdown="services-sub" title="Services">
           <span class="nav-icon">
@@ -81,15 +77,14 @@
           <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div id="services-sub" class="nav-submenu">
-          <button class="sub-item" data-view="services" data-sub="architect">Server Architect</button>
-          <button class="sub-item" data-view="services" data-sub="botdev">Bot Developer</button>
-          <button class="sub-item" data-view="services" data-sub="uidesign">UI Designer</button>
-          <button class="sub-item" data-view="services" data-sub="community">Community &amp; Staff</button>
-          <button class="sub-item" data-view="services" data-sub="moderation">Moderation</button>
+          <button class="sub-item" data-view="services">Server Architect</button>
+          <button class="sub-item" data-view="services">Bot Developer</button>
+          <button class="sub-item" data-view="services">UI Designer</button>
+          <button class="sub-item" data-view="services">Community &amp; Staff</button>
+          <button class="sub-item" data-view="services">Moderation</button>
         </div>
       </div>
 
-      <!-- Projects Accordion -->
       <div class="nav-group">
         <button class="nav-item nav-dropdown-trigger" data-view="projects" data-dropdown="projects-sub" title="Projects">
           <span class="nav-icon">
@@ -99,9 +94,9 @@
           <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div id="projects-sub" class="nav-submenu">
-          <button class="sub-item" data-view="projects" data-sub="servers">Servers</button>
-          <button class="sub-item" data-view="projects" data-sub="bots">Custom Bots</button>
-          <button class="sub-item" data-view="projects" data-sub="ui">UI Gallery</button>
+          <button class="sub-item" data-view="projects">Servers</button>
+          <button class="sub-item" data-view="projects">Custom Bots</button>
+          <button class="sub-item" data-view="projects">UI Gallery</button>
         </div>
       </div>
 
@@ -120,28 +115,26 @@
       </button>
     </nav>
 
-    <!-- Bottom Curved Notice Card (Video 2 Style) -->
-    <div class="sidebar-notice" id="sidebar-notice">
-      <div class="notice-mini-orb" title="Open for Commissions">
+    <div class="sidebar-notice">
+      <div class="notice-mini-orb" title="Open for Work">
         <div class="crystal"></div>
       </div>
       <div class="notice-expanded">
         <div class="notice-text">
           <span class="notice-kicker">STATUS</span>
           <strong class="notice-title">OPEN FOR WORK</strong>
-          <span class="notice-sub">8+ yrs • IST</span>
+          <span class="notice-sub">8+ yrs &bull; IST</span>
         </div>
         <div class="crystal crystal-lg"></div>
       </div>
     </div>
 
-    <!-- Bottom Quick Actions -->
     <div class="sidebar-footer">
-      <button id="copy-discord-sb" class="footer-btn" title="Copy Discord Username (@sebastin.xl)">
+      <button id="copy-discord-sb" class="footer-btn" title="Copy Discord">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
         <span class="nav-label">Copy Discord</span>
       </button>
-      <button id="replay-intro-btn" class="footer-btn" title="Replay Intro Animation">
+      <button id="replay-intro-btn" class="footer-btn" title="Replay Intro">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
         <span class="nav-label">Replay Intro</span>
       </button>
@@ -150,71 +143,45 @@
 
   <!-- Main App Stage -->
   <main class="main-stage">
-    <!-- ==================== VIEW 1: HOME (Intro + Water-Fill About Me) ==================== -->
+    <!-- ==================== VIEW 1: HOME ==================== -->
     <section id="view-home" class="view active" aria-label="Home">
-      <!-- Top Minimal Header -->
-      <header class="top-bar">
-        <div class="top-brand">SEBASTIAN <span class="top-slash">/</span> <span class="top-muted">SEB</span></div>
-        <div class="top-actions">
-          <span class="live-pill">
-            <span id="top-status-dot" class="status-dot-inline online"></span>
-            <span id="top-status-text">Online</span>
-          </span>
-          <button class="top-cta" data-jump="about">About Me ↓</button>
-        </div>
+      <!-- Minimal Top Bar (Video 1 Style) -->
+      <header id="top-bar" class="top-bar">
+        <div class="top-brand">SEBASTIAN</div>
+        <button class="top-jump" data-jump="about">About Me ↓</button>
       </header>
 
-      <!-- Scroll Container for Home (Stage 1 -> Water Fill -> Stage 2) -->
       <div id="home-scroll" class="home-scroll">
-        <!-- Sticky Viewport Wrapper -->
         <div class="home-sticky-wrap">
-          <!-- STAGE 1: Dot -> SEBASTIAN -> PORTFOLIO + Particle Portrait -->
+          <!-- STAGE 1: Video 1 Cinematic Intro + Character Particles -->
           <div id="stage-intro" class="stage-intro">
             <canvas id="particle-canvas"></canvas>
 
             <div class="intro-center">
-              <!-- Phase 1: Glowing Dot -->
               <div id="intro-dot" class="intro-dot"></div>
-
-              <!-- Phase 2: Kinetic 3D Letters -> SEBASTIAN -> PORTFOLIO -->
               <div id="intro-word-wrap" class="intro-word-wrap">
                 <h1 id="intro-word" class="intro-word" aria-label="SEBASTIAN PORTFOLIO"></h1>
               </div>
-
-              <!-- Phase 3: Subtitle & Quick Pills -->
               <div id="intro-sub" class="intro-sub">
-                <p class="intro-role">Discord Specialist &bull; Server Architect &bull; Bot Developer &bull; UI Designer</p>
-                <div class="intro-pills">
-                  <span class="pill">8+ Years Experience</span>
-                  <span class="pill">Community &amp; Staff Manager</span>
-                  <span class="pill">IST (India)</span>
-                </div>
+                <span>Discord Specialist &amp; Server Architect</span>
               </div>
             </div>
 
-            <!-- Scroll Cue -->
             <div id="scroll-cue" class="scroll-cue">
-              <span>Scroll to dive in</span>
-              <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+              <span>Scroll</span>
+              <div class="scroll-line"></div>
             </div>
           </div>
 
-          <!-- WATER-FILL TRANSITION LAYER -->
-          <div id="water-overlay" class="water-overlay" aria-hidden="true">
-            <svg class="water-waves" viewBox="0 0 1440 160" preserveAspectRatio="none">
-              <path class="wave-back" d="M0,96 C240,150 480,30 720,90 C960,150 1200,40 1440,96 L1440,160 L0,160 Z"></path>
-              <path class="wave-front" d="M0,110 C220,50 460,155 720,100 C980,45 1220,145 1440,105 L1440,160 L0,160 Z"></path>
-            </svg>
-            <div class="water-body"></div>
-          </div>
+          <!-- REALISTIC CANVAS WATER FILL -->
+          <canvas id="water-canvas" class="water-canvas" aria-hidden="true"></canvas>
 
-          <!-- STAGE 2: ABOUT ME (Revealed inside the water) -->
+          <!-- STAGE 2: CLEAN ABOUT ME -->
           <div id="stage-about" class="stage-about">
             <div class="about-grid">
-              <!-- Left Column: Live Discord Profile Card -->
+              <!-- Live Discord Profile Card -->
               <div class="discord-card">
                 <div class="dc-banner">
-                  <div class="dc-banner-glow"></div>
                   <span class="dc-guild-tag" title="Primary Guild: 9N">
                     <img id="dc-guild-badge" src="https://cdn.discordapp.com/clan-badges/1456599257686741168/7dff089fbee252a67e72a08ae58a0376.png?size=64" alt="" />
                     <span id="dc-guild-text">9N</span>
@@ -223,30 +190,27 @@
 
                 <div class="dc-avatar-row">
                   <div class="avatar-shell avatar-shell-lg">
-                    <img id="dc-avatar" class="avatar-img" src="https://cdn.discordapp.com/avatars/797052378419167232/d99429e1df87ac33638e25c9a164ed30.png?size=512" alt="SebÆ Avatar" />
+                    <img id="dc-avatar" class="avatar-img" src="https://cdn.discordapp.com/avatars/797052378419167232/d99429e1df87ac33638e25c9a164ed30.png?size=512" alt="SebÆ" />
                     <img id="dc-deco" class="avatar-deco" src="https://cdn.discordapp.com/avatar-decoration-presets/a_e3ec2d8cccdcb68819b2910c0787d3a4.png?size=512" alt="" />
                     <span id="dc-status-dot" class="status-dot status-dot-lg status-online"></span>
                   </div>
 
-                  <!-- All Discord Badges -->
+                  <!-- Crisp Discord Badges (Official CDN Icons) -->
                   <div class="dc-badges" title="Discord Badges">
-                    <span class="dc-badge" data-tip="Nitro Subscriber">
-                      <svg viewBox="0 0 24 24" fill="#FF73FA"><path d="M2.5 7.5L12 3l9.5 4.5v9L12 21l-9.5-4.5v-9zm9.5-2.1L5.2 8.6 12 11.8l6.8-3.2L12 5.4z"/></svg>
+                    <span class="dc-badge" data-tip="Nitro">
+                      <img src="https://cdn.discordapp.com/badge-icons/2ba85e8026a8614b640c2837bcdfe21b.png" alt="Nitro" />
                     </span>
                     <span class="dc-badge" data-tip="Server Booster">
-                      <svg viewBox="0 0 24 24" fill="#F47FFF"><path d="M12 2l3.5 6.5L22 10l-5 4.8L18.2 22 12 18.5 5.8 22 7 14.8 2 10l6.5-1.5L12 2z"/></svg>
+                      <img src="https://cdn.discordapp.com/badge-icons/ec92202290b48d0879b7413d2dde3bab.png" alt="Booster" />
                     </span>
                     <span class="dc-badge" data-tip="Active Developer">
-                      <svg viewBox="0 0 24 24" fill="#23A55A"><path d="M8.7 16.3L4.4 12l4.3-4.3L7.3 6.3 1.6 12l5.7 5.7 1.4-1.4zm6.6 0l4.3-4.3-4.3-4.3 1.4-1.4L22.4 12l-5.7 5.7-1.4-1.4z"/></svg>
+                      <img src="https://cdn.discordapp.com/badge-icons/6bdc42827a38498929a4920da12695d9.png" alt="Active Developer" />
                     </span>
                     <span class="dc-badge" data-tip="HypeSquad Brilliance">
-                      <svg viewBox="0 0 24 24" fill="#F47B67"><circle cx="12" cy="12" r="9"/><path d="M12 6l2.2 4.5L19 11l-3.5 3.4.8 4.6L12 16.8 7.7 19l.8-4.6L5 11l4.8-.5L12 6z" fill="#0b0e18"/></svg>
-                    </span>
-                    <span class="dc-badge" data-tip="Early / Legacy Member (8+ Yrs)">
-                      <svg viewBox="0 0 24 24" fill="#5865F2"><path d="M12 2L3 7v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V7l-9-5zm0 11.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+                      <img src="https://cdn.discordapp.com/badge-icons/011940fd013da3f7fb926e4a1cd2e618.png" alt="HypeSquad" />
                     </span>
                     <span class="dc-badge" data-tip="Completed a Quest">
-                      <svg viewBox="0 0 24 24" fill="#F0B232"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+                      <img src="https://cdn.discordapp.com/badge-icons/7d9ae358c8c5e118768335dbe68b4fb8.png" alt="Quest" />
                     </span>
                   </div>
                 </div>
@@ -254,111 +218,87 @@
                 <div class="dc-body">
                   <div class="dc-name-line">
                     <h2 id="dc-display-name">SebÆ</h2>
-                    <span class="dc-real-name">(Sebastian)</span>
+                    <span class="dc-real-name">Sebastian</span>
                   </div>
                   <p id="dc-username" class="dc-handle">@sebastin.xl</p>
-                  <p id="dc-custom-status" class="dc-status-line">Building communities, bots &amp; server systems</p>
+                  <p id="dc-custom-status" class="dc-status-line">Online &bull; Open for Discord Projects</p>
 
                   <div class="dc-meta-list">
                     <div class="dc-meta-item">
-                      <span class="meta-k">Age &amp; Study</span>
-                      <span class="meta-v">21 &bull; 3rd Yr Medical Science (Biotech Eng.)</span>
+                      <span class="meta-k">Age</span>
+                      <span class="meta-v">21 Years Old</span>
+                    </div>
+                    <div class="dc-meta-item">
+                      <span class="meta-k">Education</span>
+                      <span class="meta-v">3rd Yr Medical Science (Biotech Eng.)</span>
                     </div>
                     <div class="dc-meta-item">
                       <span class="meta-k">Experience</span>
                       <span class="meta-v">8+ Years on Discord</span>
                     </div>
                     <div class="dc-meta-item">
-                      <span class="meta-k">Local Time</span>
+                      <span class="meta-k">Timezone</span>
                       <span class="meta-v" id="ist-clock">IST (India, UTC+5:30)</span>
                     </div>
                   </div>
 
                   <div class="dc-actions">
                     <button id="copy-discord-main" class="btn-primary">Copy @sebastin.xl</button>
-                    <button class="btn-ghost" data-view-jump="services">View Services →</button>
                   </div>
                 </div>
               </div>
 
-              <!-- Right Column: Professional Bio & 6 Roles -->
+              <!-- Clean About Me Text -->
               <div class="about-content">
                 <span class="section-eyebrow">ABOUT ME</span>
-                <h2 class="about-heading">Engineering structured, scalable <span class="accent-gradient">Discord ecosystems.</span></h2>
+                <h2 class="about-heading">Hey, I’m <span class="accent-gradient">Sebastian (SEB).</span></h2>
                 <p class="about-bio">
-                  Hey, I’m <strong>Sebastian (SEB)</strong>—a 21-year-old <strong>3rd-year Medical Science &amp; Biotech Engineering student</strong> from India with <strong>8+ years of hands-on Discord experience</strong>. Just like biotech engineering demands precision and clean systems, I bring structured architecture, automation, and human-centered leadership to every community I build or manage.
+                  I’m a 21-year-old <strong>3rd-year Medical Science &amp; Biotech Engineering student</strong> from India with <strong>8+ years of experience</strong> building and managing Discord communities.
                 </p>
                 <p class="about-bio">
-                  Whether you need a server built from scratch with airtight permissions, a custom slash-command bot, sharp UI embeds, or a disciplined staff team that keeps members engaged—I handle the entire pipeline end-to-end.
+                  From designing clean server architectures and custom bots to UI design, moderation, and leading staff teams—I combine technical precision with real community leadership so servers run smoothly and scale cleanly.
                 </p>
-
-                <!-- 6 Core Specialties -->
-                <div class="roles-mini-grid">
-                  <button class="role-chip" data-view-jump="services"><span>⚡</span> Server Architect</button>
-                  <button class="role-chip" data-view-jump="services"><span>🤖</span> Bot Developer</button>
-                  <button class="role-chip" data-view-jump="services"><span>🎨</span> UI Designer</button>
-                  <button class="role-chip" data-view-jump="services"><span>🌐</span> Community Manager</button>
-                  <button class="role-chip" data-view-jump="services"><span>🛡️</span> Staff Manager</button>
-                  <button class="role-chip" data-view-jump="services"><span>⚖️</span> Moderation</button>
-                </div>
-
-                <!-- Quick Stats Row -->
-                <div class="stats-row">
-                  <div class="stat-box">
-                    <strong>8+ Yrs</strong>
-                    <span>Discord Experience</span>
-                  </div>
-                  <div class="stat-box">
-                    <strong>6 Roles</strong>
-                    <span>End-to-End Skillset</span>
-                  </div>
-                  <div class="stat-box">
-                    <strong>IST</strong>
-                    <span>UTC +5:30 Active</span>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
         </div>
-        <!-- Spacer that drives the scroll-linked water animation -->
         <div class="scroll-driver"></div>
       </div>
     </section>
 
-    <!-- ==================== OTHER DASHBOARD VIEWS (Ready for Part 2) ==================== -->
+    <!-- ==================== OTHER DASHBOARD VIEWS (Part 2) ==================== -->
     <section id="view-services" class="view view-panel" aria-label="Services">
       <div class="panel-inner">
-        <span class="section-eyebrow">PART 2 PREVIEW</span>
+        <span class="section-eyebrow">PART 2</span>
         <h2 class="panel-title">Services &amp; Roles</h2>
-        <p class="panel-desc">Dedicated breakdown of your 6 Discord roles (Server Architect, Bot Developer, UI Designer, Community Manager, Staff Manager, Moderation) will live right here in Part 2.</p>
+        <p class="panel-desc">Server Architect, Bot Developer, UI Designer, Community Manager, Staff Manager &amp; Moderation.</p>
         <button class="btn-primary" data-view-jump="home">← Back to Home</button>
       </div>
     </section>
 
     <section id="view-projects" class="view view-panel" aria-label="Projects">
       <div class="panel-inner">
-        <span class="section-eyebrow">PART 2 PREVIEW</span>
-        <h2 class="panel-title">Servers, Bots &amp; UI Showcase</h2>
-        <p class="panel-desc">Filterable case studies, Discord embed previews, and your UI gallery will live right here in Part 2.</p>
+        <span class="section-eyebrow">PART 2</span>
+        <h2 class="panel-title">Projects Showcase</h2>
+        <p class="panel-desc">Servers, Custom Bots &amp; UI Gallery coming in Part 2.</p>
         <button class="btn-primary" data-view-jump="home">← Back to Home</button>
       </div>
     </section>
 
     <section id="view-vouches" class="view view-panel" aria-label="Vouches">
       <div class="panel-inner">
-        <span class="section-eyebrow">PART 2 PREVIEW</span>
-        <h2 class="panel-title">Client &amp; Owner Vouches</h2>
-        <p class="panel-desc">Verified-style testimonials from server owners and founders will live right here in Part 2.</p>
+        <span class="section-eyebrow">PART 2</span>
+        <h2 class="panel-title">Vouches</h2>
+        <p class="panel-desc">Server owner testimonials coming in Part 2.</p>
         <button class="btn-primary" data-view-jump="home">← Back to Home</button>
       </div>
     </section>
 
     <section id="view-contact" class="view view-panel" aria-label="Contact">
       <div class="panel-inner">
-        <span class="section-eyebrow">PART 2 PREVIEW</span>
-        <h2 class="panel-title">Hire SEB / Contact</h2>
-        <p class="panel-desc">Your working Netlify Contact Form + FAQ will live right here in Part 2.</p>
+        <span class="section-eyebrow">PART 2</span>
+        <h2 class="panel-title">Contact</h2>
+        <p class="panel-desc">Netlify Contact Form coming in Part 2.</p>
         <button class="btn-primary" data-view-jump="home">← Back to Home</button>
       </div>
     </section>
