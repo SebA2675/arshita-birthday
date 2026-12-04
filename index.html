@@ -1,1167 +1,369 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
-  <title>Happy Birthday Arshita 🎂👻</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Reenie+Beanie&display=swap" rel="stylesheet"/>
-
-  <style>
-    :root {
-      --primary-pink: #ff60aa;
-      --deep-purple: #100224;
-      --card-bg: #fffbf0;
-      --ink: #2b1f1d;
-      --gold: #f8c053;
-      --gold-dark: #b8860b;
-      --neon-glow: rgba(255, 96, 170, 0.45);
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      min-height: 100vh;
-      background: radial-gradient(circle at 50% 20%, #1e053a 0%, #0d011c 80%, #06000e 100%);
-      font-family: 'Lora', Georgia, serif;
-      color: #fff;
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    body.locked {
-      overflow: hidden;
-      height: 100vh;
-    }
-
-    body.reading {
-      overflow-y: auto;
-      overflow-x: hidden;
-      min-height: 100vh;
-      height: auto;
-    }
-
-    /* Ambient Background Canvas */
-    #bg-canvas {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    /* Cursor / Touch Sparkle Trail */
-    .trail-sparkle {
-      position: fixed;
-      pointer-events: none;
-      z-index: 9999;
-      animation: fadeShrink 0.8s forwards ease-out;
-      font-size: 14px;
-    }
-    @keyframes fadeShrink {
-      0% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
-      100% { opacity: 0; transform: translate(-50%, -80%) scale(0.2); }
-    }
-
-    /* =================== SCREENS =================== */
-    .screen {
-      position: fixed;
-      inset: 0;
-      z-index: 10;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .screen.hidden {
-      opacity: 0;
-      pointer-events: none;
-      transform: scale(0.95);
-      visibility: hidden;
-    }
-    .screen.gone {
-      display: none !important;
-    }
-
-    /* SCREEN 1: PASSWORD LOCK */
-    #screen-password {
-      padding: 1.5rem;
-    }
-    .lock-card {
-      width: min(380px, 92vw);
-      background: rgba(255, 255, 255, 0.05);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 150, 200, 0.25);
-      border-radius: 28px;
-      padding: 2.4rem 1.8rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 50px rgba(255, 96, 170, 0.15);
-      animation: cardAppear 1s cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-    @keyframes cardAppear {
-      from { opacity: 0; transform: translateY(40px) scale(0.92); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .badge-top {
-      background: linear-gradient(135deg, rgba(255, 96, 170, 0.25), rgba(155, 45, 122, 0.35));
-      border: 1px solid rgba(255, 120, 190, 0.4);
-      padding: 5px 14px;
-      border-radius: 50px;
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      font-weight: 700;
-      color: #ffb8dc;
-      margin-bottom: 1.2rem;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-    }
-
-    .lock-icon-wrap {
-      width: 80px;
-      height: 80px;
-      position: relative;
-      margin-bottom: 1rem;
-    }
-    .lock-shackle {
-      width: 36px;
-      height: 36px;
-      border: 7px solid #ff72be;
-      border-bottom: none;
-      border-radius: 24px 24px 0 0;
-      position: absolute;
-      top: 2px;
-      left: 22px;
-      transform-origin: bottom right;
-      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .lock-body-box {
-      width: 64px;
-      height: 50px;
-      background: linear-gradient(145deg, #ff60aa, #b32777);
-      border-radius: 16px;
-      position: absolute;
-      bottom: 2px;
-      left: 8px;
-      box-shadow: 0 10px 25px rgba(255, 96, 170, 0.45);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .keyhole {
-      width: 12px;
-      height: 18px;
-      background: #3e0724;
-      border-radius: 6px 6px 4px 4px;
-    }
-    .lock-icon-wrap.unlocked .lock-shackle {
-      transform: rotate(45deg) translateY(-8px);
-    }
-
-    .lock-title {
-      font-family: 'Caveat', cursive;
-      font-size: 2.3rem;
-      font-weight: 700;
-      background: linear-gradient(135deg, #fff, #ffd6ea, #f8c053);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 0.2rem;
-    }
-    .lock-desc {
-      font-size: 0.9rem;
-      color: rgba(255, 255, 255, 0.65);
-      margin-bottom: 1.5rem;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-    }
-
-    .input-group {
-      width: 100%;
-      position: relative;
-      margin-bottom: 1rem;
-    }
-    .pw-input-field {
-      width: 100%;
-      background: rgba(0, 0, 0, 0.35);
-      border: 2px solid rgba(255, 120, 190, 0.3);
-      border-radius: 50px;
-      padding: 14px 20px;
-      color: #fff;
-      font-size: 1.15rem;
-      text-align: center;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      letter-spacing: 0.15em;
-      outline: none;
-      transition: all 0.3s;
-    }
-    .pw-input-field:focus {
-      border-color: var(--primary-pink);
-      box-shadow: 0 0 25px rgba(255, 96, 170, 0.4);
-      background: rgba(0, 0, 0, 0.5);
-    }
-    .pw-input-field.error {
-      border-color: #ff4757;
-      animation: shake 0.5s ease;
-      box-shadow: 0 0 20px rgba(255, 71, 87, 0.4);
-    }
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20%, 60% { transform: translateX(-10px); }
-      40%, 80% { transform: translateX(10px); }
-    }
-
-    .pw-error-text {
-      height: 1.2rem;
-      font-size: 0.85rem;
-      color: #ff6b81;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      margin-bottom: 0.8rem;
-    }
-
-    .btn-unlock {
-      width: 100%;
-      background: linear-gradient(135deg, #ff60aa 0%, #d4227f 50%, #901353 100%);
-      color: #fff;
-      border: none;
-      border-radius: 50px;
-      padding: 14px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      cursor: pointer;
-      box-shadow: 0 10px 30px rgba(212, 34, 127, 0.45);
-      transition: all 0.3s;
-    }
-    .btn-unlock:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 35px rgba(212, 34, 127, 0.6);
-    }
-    .btn-unlock:active {
-      transform: scale(0.97);
-    }
-
-    .hint-btn {
-      background: none;
-      border: none;
-      color: rgba(255, 255, 255, 0.45);
-      font-size: 0.8rem;
-      margin-top: 1rem;
-      cursor: pointer;
-      text-decoration: underline;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      transition: color 0.2s;
-    }
-    .hint-btn:hover { color: #ffb8dc; }
-
-    /* SCREEN 2: 3D ENVELOPE */
-    #screen-envelope {
-      padding: 1.5rem;
-    }
-    .env-container {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1.5rem;
-      text-align: center;
-    }
-    .env-top-tag {
-      font-family: 'Caveat', cursive;
-      font-size: clamp(2rem, 5vw, 2.8rem);
-      color: var(--gold);
-      text-shadow: 0 0 20px rgba(248, 192, 83, 0.5);
-      margin-bottom: -0.5rem;
-    }
-    .env-subtag {
-      font-family: 'Caveat', cursive;
-      font-size: 1.35rem;
-      color: #ff9ec9;
-    }
-
-    .envelope-3d-scene {
-      perspective: 1000px;
-      cursor: pointer;
-      margin: 1.2rem 0;
-    }
-    .envelope-box {
-      width: clamp(260px, 48vw, 360px);
-      height: clamp(170px, 32vw, 240px);
-      position: relative;
-      transform-style: preserve-3d;
-      transition: transform 0.4s ease, filter 0.4s ease;
-      filter: drop-shadow(0 20px 40px rgba(255, 96, 170, 0.35));
-    }
-    .envelope-3d-scene:hover .envelope-box {
-      transform: rotateY(-8deg) rotateX(6deg) translateY(-8px);
-      filter: drop-shadow(0 28px 55px rgba(255, 96, 170, 0.55));
-    }
-
-    .env-back {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(145deg, #fce4ec, #f8bbd0);
-      border-radius: 12px 12px 20px 20px;
-      border: 2px solid #f06292;
-    }
-    .env-flap-left {
-      position: absolute;
-      top: 0; left: 0;
-      width: 50%; height: 100%;
-      background: linear-gradient(135deg, #f8bbd0, #f06292);
-      clip-path: polygon(0 0, 100% 50%, 0 100%);
-      opacity: 0.95;
-    }
-    .env-flap-right {
-      position: absolute;
-      top: 0; right: 0;
-      width: 50%; height: 100%;
-      background: linear-gradient(225deg, #f8bbd0, #f06292);
-      clip-path: polygon(100% 0, 0 50%, 100% 100%);
-      opacity: 0.9;
-    }
-    .env-flap-bottom {
-      position: absolute;
-      bottom: 0; left: 0;
-      width: 100%; height: 60%;
-      background: linear-gradient(180deg, #f06292, #e91e63);
-      clip-path: polygon(0 100%, 50% 0%, 100% 100%);
-      z-index: 2;
-    }
-    .env-letter-peek-slip {
-      position: absolute;
-      bottom: 12%; left: 8%;
-      width: 84%; height: 75%;
-      background: #fffdf5;
-      border-radius: 6px;
-      box-shadow: 0 -4px 15px rgba(0,0,0,0.12);
-      transform: translateY(100%);
-      transition: transform 0.7s cubic-bezier(0.34, 1.3, 0.64, 1);
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Caveat', cursive;
-      font-size: 1.4rem;
-      color: #d81b60;
-      font-weight: 700;
-    }
-    .env-letter-peek-slip.peeked {
-      transform: translateY(10%);
-    }
-
-    .env-top-fold {
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 60%;
-      background: linear-gradient(180deg, #fce4ec 0%, #f48fb1 100%);
-      clip-path: polygon(0 0, 50% 100%, 100% 0);
-      transform-origin: top center;
-      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
-      z-index: 4;
-      border-bottom: 1px solid rgba(233, 30, 99, 0.4);
-    }
-    .env-top-fold.open {
-      transform: rotateX(180deg);
-    }
-
-    .env-wax-seal {
-      position: absolute;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      width: 58px; height: 58px;
-      background: radial-gradient(circle at 35% 30%, #ff4081, #c2185b);
-      border-radius: 50%;
-      box-shadow: 0 6px 20px rgba(194, 24, 91, 0.55), inset 0 -3px 8px rgba(0, 0, 0, 0.3);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.8rem;
-      z-index: 5;
-      transition: all 0.4s ease;
-    }
-    .env-wax-seal.popped {
-      transform: translate(-50%, -50%) scale(0) rotate(180deg);
-      opacity: 0;
-    }
-
-    .tap-hint-text {
-      font-family: 'Caveat', cursive;
-      font-size: 1.4rem;
-      color: #ff9ec9;
-      animation: pulseUpDown 1.8s ease-in-out infinite;
-    }
-    @keyframes pulseUpDown {
-      0%, 100% { transform: translateY(0); opacity: 0.6; }
-      50% { transform: translateY(-6px); opacity: 1; }
-    }
-
-    /* SCREEN 3: LETTER & INTERACTIVE WORLD */
-    #screen-letter {
-      position: relative;
-      z-index: 10;
-      width: 100%;
-      min-height: 100vh;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      padding: clamp(2rem, 5vw, 4rem) 1rem 6rem;
-    }
-    #screen-letter.active {
-      display: flex;
-    }
-
-    /* Interactive Balloon Floaters (Tap to Pop!) */
-    .balloon-spawner {
-      position: fixed;
-      bottom: -60px;
-      pointer-events: all;
-      cursor: pointer;
-      z-index: 15;
-      animation: balloonFloatUp linear forwards;
-      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.25));
-    }
-    @keyframes balloonFloatUp {
-      0% { transform: translateY(0) rotate(0); opacity: 0.9; }
-      100% { transform: translateY(-120vh) rotate(15deg); opacity: 0; }
-    }
-
-    /* The Main Parchment Letter */
-    .parchment-letter {
-      width: min(780px, 94vw);
-      background: linear-gradient(170deg, #fffef7 0%, #fffbf0 60%, #fff7e6 100%);
-      border-radius: 24px;
-      box-shadow:
-        0 25px 70px rgba(0, 0, 0, 0.65),
-        0 0 0 1px rgba(255, 215, 0, 0.5),
-        0 0 80px rgba(255, 96, 170, 0.2);
-      color: var(--ink);
-      padding: clamp(2rem, 5vw, 4rem) clamp(1.6rem, 5vw, 4rem);
-      position: relative;
-      overflow: hidden;
-      animation: letterUnfurl 1s cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-    @keyframes letterUnfurl {
-      from { opacity: 0; transform: translateY(60px) scale(0.92); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    /* Notebook ruling */
-    .parchment-letter::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: repeating-linear-gradient(
-        transparent,
-        transparent 28px,
-        rgba(150, 180, 240, 0.15) 28px,
-        rgba(150, 180, 240, 0.15) 29px
-      );
-      pointer-events: none;
-    }
-    /* Margin line */
-    .parchment-letter::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: clamp(3.5rem, 8vw, 5.2rem);
-      width: 2px;
-      height: 100%;
-      background: rgba(255, 140, 140, 0.3);
-      pointer-events: none;
-    }
-
-    /* Letter Header */
-    .letter-title-section {
-      text-align: center;
-      margin-bottom: 2rem;
-      padding-bottom: 1.4rem;
-      border-bottom: 2px dashed rgba(212, 34, 127, 0.25);
-      position: relative;
-    }
-    .letter-main-h1 {
-      font-family: 'Caveat', cursive;
-      font-size: clamp(2rem, 5.5vw, 3.2rem);
-      font-weight: 700;
-      background: linear-gradient(135deg, #d81b60 0%, #ff5722 50%, #8e24aa 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      line-height: 1.15;
-      margin-bottom: 0.3rem;
-    }
-    .letter-subtitle-p {
-      font-family: 'Caveat', cursive;
-      font-size: 1.35rem;
-      color: #e91e63;
-      font-weight: 600;
-    }
-
-    /* Letter Text Content */
-    .letter-prose {
-      font-size: clamp(1rem, 2.3vw, 1.12rem);
-      line-height: 2.05;
-      position: relative;
-      color: #2b1f1d;
-    }
-    .letter-prose p {
-      margin-bottom: 1.35rem;
-    }
-
-    /* Highlighting poetic/emotional lines */
-    .poetic-quote {
-      font-style: italic;
-      color: #5c186e;
-      background: linear-gradient(90deg, rgba(240, 98, 146, 0.12), transparent);
-      border-left: 4px solid #e91e63;
-      padding: 0.6rem 1rem;
-      border-radius: 0 10px 10px 0;
-      margin: 1.4rem 0 !important;
-    }
-
-    /* Animated Emoji Badges */
-    .emo {
-      display: inline-block;
-      vertical-align: middle;
-      font-style: normal;
-    }
-    .emo-bounce { animation: emoBounce 2.2s infinite ease-in-out; }
-    .emo-wiggle { animation: emoWiggle 2s infinite ease-in-out; }
-    .emo-spin   { animation: emoSpin 4s infinite linear; }
-    @keyframes emoBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-    @keyframes emoWiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
-    @keyframes emoSpin   { to { transform: rotate(360deg); } }
-
-    /* Interactive Easter Egg Buttons */
-    .easter-egg-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 1.8rem 0;
-      justify-content: center;
-    }
-    .btn-egg {
-      background: #fce4ec;
-      border: 1.5px dashed #f06292;
-      border-radius: 50px;
-      padding: 8px 18px;
-      color: #ad1457;
-      font-family: 'Caveat', cursive;
-      font-size: 1.25rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.25s;
-    }
-    .btn-egg:hover {
-      background: #f06292;
-      color: #fff;
-      transform: scale(1.05);
-    }
-
-    .letter-signoff {
-      margin-top: 2.5rem;
-      padding-top: 1.5rem;
-      border-top: 2px dashed rgba(212, 34, 127, 0.25);
-      text-align: right;
-      font-family: 'Caveat', cursive;
-      font-size: 1.45rem;
-      color: #880e4f;
-    }
-
-    /* Floating Gift Box Button at bottom */
-    .gift-patience-box {
-      margin-top: 2.5rem;
-      background: linear-gradient(135deg, rgba(255, 96, 170, 0.15), rgba(155, 45, 122, 0.2));
-      border: 2px dashed var(--primary-pink);
-      border-radius: 20px;
-      padding: 1.6rem;
-      text-align: center;
-      width: min(780px, 94vw);
-    }
-    .gift-patience-title {
-      font-family: 'Caveat', cursive;
-      font-size: 1.8rem;
-      color: var(--gold);
-      margin-bottom: 0.5rem;
-    }
-    .gift-btn-options {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 1rem;
-    }
-    .btn-patience {
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      color: #fff;
-      border-radius: 50px;
-      padding: 10px 20px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.25s;
-    }
-    .btn-patience:hover {
-      background: var(--primary-pink);
-      border-color: var(--primary-pink);
-      transform: translateY(-2px);
-    }
-
-    /* Back To Top Floating Action */
-    .btn-back-top {
-      margin-top: 2.5rem;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 150, 200, 0.3);
-      border-radius: 50px;
-      color: #ff9ec9;
-      font-family: 'Caveat', cursive;
-      font-size: 1.3rem;
-      padding: 10px 28px;
-      cursor: pointer;
-      transition: all 0.3s;
-    }
-    .btn-back-top:hover {
-      background: rgba(255, 96, 170, 0.25);
-      transform: translateY(-3px);
-      box-shadow: 0 8px 25px rgba(255, 96, 170, 0.3);
-    }
-
-    /* Modal / Popups for Easter Eggs */
-    .custom-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 99999;
-      background: rgba(0, 0, 0, 0.75);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
-    }
-    .custom-modal.open {
-      opacity: 1;
-      pointer-events: all;
-    }
-    .modal-content {
-      background: #fffdf5;
-      color: #2b1f1d;
-      border-radius: 24px;
-      padding: 2rem;
-      max-width: 440px;
-      width: 100%;
-      text-align: center;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
-      transform: scale(0.9);
-      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .custom-modal.open .modal-content {
-      transform: scale(1);
-    }
-    .modal-emoji { font-size: 3rem; margin-bottom: 0.8rem; }
-    .modal-title { font-family: 'Caveat', cursive; font-size: 2.2rem; color: #d81b60; margin-bottom: 0.5rem; }
-    .modal-body { font-size: 1rem; line-height: 1.6; color: #555; margin-bottom: 1.5rem; }
-    .btn-modal-close {
-      background: #e91e63;
-      color: #fff;
-      border: none;
-      border-radius: 50px;
-      padding: 10px 28px;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-    }
-
-    /* Floating Canvas Confetti Particles */
-    .confetti-particle {
-      position: fixed;
-      top: -15px;
-      pointer-events: none;
-      z-index: 9999;
-      animation: confettiFallAnim linear forwards;
-    }
-    @keyframes confettiFallAnim {
-      0% { transform: translateY(0) rotateZ(0) rotateX(0); opacity: 1; }
-      100% { transform: translateY(115vh) rotateZ(720deg) rotateX(360deg); opacity: 0; }
-    }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEB — Discord Specialist Portfolio</title>
+  <meta name="description" content="Sebastian (SEB) — Discord Server Architect, Bot Developer, UI Designer, Community & Staff Manager, Moderator. 8+ years experience." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="locked">
+<body>
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span class="toast-dot"></span>
+    <span id="toast-msg">Copied to clipboard!</span>
+  </div>
 
-<!-- Background Starfield & Nebula Canvas -->
-<canvas id="bg-canvas"></canvas>
+  <!-- Mobile Sidebar Toggle -->
+  <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <line x1="4" y1="7" x2="20" y2="7"></line>
+      <line x1="4" y1="12" x2="20" y2="12"></line>
+      <line x1="4" y1="17" x2="20" y2="17"></line>
+    </svg>
+  </button>
 
-<!-- ===================== SCREEN 1: PASSWORD LOCK ===================== -->
-<div class="screen" id="screen-password">
-  <div class="lock-card">
-    <div class="badge-top">🔒 Confidential Birthday File</div>
+  <!-- Curved Glassmorphic Expandable Sidebar (Video 2 Style) -->
+  <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+    <div class="sidebar-glass-sheen"></div>
 
-    <div class="lock-icon-wrap" id="lock-icon-wrap">
-      <div class="lock-shackle"></div>
-      <div class="lock-body-box">
-        <div class="keyhole"></div>
+    <!-- Top Brand + Toggle -->
+    <div class="sidebar-top">
+      <div class="brand-wrap">
+        <span class="brand-mark">S</span>
+        <span class="brand-text">SEB<span class="brand-dot">.</span></span>
+      </div>
+      <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Expand or collapse sidebar" title="Toggle sidebar">
+        <svg class="toggle-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="13 17 18 12 13 7"></polyline>
+          <polyline points="6 17 11 12 6 7"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Profile Strip (Live Lanyard PFP + Decoration) -->
+    <div class="sidebar-profile" id="sidebar-profile" title="SebÆ (@sebastin.xl)">
+      <div class="avatar-shell avatar-shell-sm">
+        <img id="sb-avatar" class="avatar-img" src="https://cdn.discordapp.com/avatars/797052378419167232/d99429e1df87ac33638e25c9a164ed30.png?size=256" alt="SEB Discord Avatar" />
+        <img id="sb-deco" class="avatar-deco" src="https://cdn.discordapp.com/avatar-decoration-presets/a_e3ec2d8cccdcb68819b2910c0787d3a4.png?size=256" alt="" />
+        <span id="sb-status-dot" class="status-dot status-online" title="Online"></span>
+      </div>
+      <div class="profile-meta">
+        <div class="profile-name-row">
+          <span id="sb-display-name" class="profile-name">SebÆ</span>
+          <span class="pro-badge">PRO</span>
+        </div>
+        <span id="sb-username" class="profile-handle">@sebastin.xl</span>
       </div>
     </div>
 
-    <h2 class="lock-title">Enter Secret Password</h2>
-    <p class="lock-desc">Only Arshita can unlock this letter 😏</p>
+    <div class="sidebar-divider"></div>
 
-    <div class="input-group">
-      <input
-        type="password"
-        class="pw-input-field"
-        id="pw-input"
-        placeholder="Type password..."
-        autocomplete="off"
-        autocorrect="off"
-        autocapitalize="none"
-        spellcheck="false"
-      />
-    </div>
+    <!-- Navigation Menu -->
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-view="home" title="Home">
+        <span class="nav-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </span>
+        <span class="nav-label">Home</span>
+      </button>
 
-    <div class="pw-error-text" id="pw-error"></div>
+      <!-- Services Accordion -->
+      <div class="nav-group">
+        <button class="nav-item nav-dropdown-trigger" data-view="services" data-dropdown="services-sub" title="Services">
+          <span class="nav-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </span>
+          <span class="nav-label">Services</span>
+          <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div id="services-sub" class="nav-submenu">
+          <button class="sub-item" data-view="services" data-sub="architect">Server Architect</button>
+          <button class="sub-item" data-view="services" data-sub="botdev">Bot Developer</button>
+          <button class="sub-item" data-view="services" data-sub="uidesign">UI Designer</button>
+          <button class="sub-item" data-view="services" data-sub="community">Community &amp; Staff</button>
+          <button class="sub-item" data-view="services" data-sub="moderation">Moderation</button>
+        </div>
+      </div>
 
-    <button class="btn-unlock" id="btn-unlock">Unlock Letter 🔓</button>
+      <!-- Projects Accordion -->
+      <div class="nav-group">
+        <button class="nav-item nav-dropdown-trigger" data-view="projects" data-dropdown="projects-sub" title="Projects">
+          <span class="nav-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </span>
+          <span class="nav-label">Projects</span>
+          <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div id="projects-sub" class="nav-submenu">
+          <button class="sub-item" data-view="projects" data-sub="servers">Servers</button>
+          <button class="sub-item" data-view="projects" data-sub="bots">Custom Bots</button>
+          <button class="sub-item" data-view="projects" data-sub="ui">UI Gallery</button>
+        </div>
+      </div>
 
-    <button class="hint-btn" id="hint-btn">Need a hint? 💡</button>
-  </div>
-</div>
+      <button class="nav-item" data-view="vouches" title="Vouches">
+        <span class="nav-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </span>
+        <span class="nav-label">Vouches</span>
+      </button>
 
-<!-- ===================== SCREEN 2: 3D ENVELOPE ===================== -->
-<div class="screen hidden gone" id="screen-envelope">
-  <div class="env-container">
-    <div class="env-top-tag">🎂 Happy Birthday, Arshita! 🎂</div>
-    <div class="env-subtag">aka Bhootni, Don of our group 👻</div>
+      <button class="nav-item" data-view="contact" title="Contact">
+        <span class="nav-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </span>
+        <span class="nav-label">Contact</span>
+      </button>
+    </nav>
 
-    <div class="envelope-3d-scene" id="env-scene" onclick="triggerOpenEnvelope()">
-      <div class="envelope-box" id="envelope-box">
-        <div class="env-back"></div>
-        <div class="env-flap-left"></div>
-        <div class="env-flap-right"></div>
-        <div class="env-flap-bottom"></div>
-        <div class="env-letter-peek-slip" id="env-peek-slip">💌 Secret Letter</div>
-        <div class="env-top-fold" id="env-top-fold"></div>
-        <div class="env-wax-seal" id="env-wax-seal">💌</div>
+    <!-- Bottom Curved Notice Card (Video 2 Style) -->
+    <div class="sidebar-notice" id="sidebar-notice">
+      <div class="notice-mini-orb" title="Open for Commissions">
+        <div class="crystal"></div>
+      </div>
+      <div class="notice-expanded">
+        <div class="notice-text">
+          <span class="notice-kicker">STATUS</span>
+          <strong class="notice-title">OPEN FOR WORK</strong>
+          <span class="notice-sub">8+ yrs • IST</span>
+        </div>
+        <div class="crystal crystal-lg"></div>
       </div>
     </div>
 
-    <div class="tap-hint-text">✨ Tap the envelope to break the wax seal ✨</div>
-  </div>
-</div>
-
-<!-- ===================== SCREEN 3: THE MASTERPIECE LETTER ===================== -->
-<div id="screen-letter">
-
-  <!-- Main Parchment Letter Card -->
-  <div class="parchment-letter">
-
-    <!-- Letter Header -->
-    <div class="letter-title-section">
-      <h1 class="letter-main-h1">Happy birthday 🎂 Arshita or Bhootni 😁</h1>
-      <p class="letter-subtitle-p">One more year close to dreams ❤️</p>
+    <!-- Bottom Quick Actions -->
+    <div class="sidebar-footer">
+      <button id="copy-discord-sb" class="footer-btn" title="Copy Discord Username (@sebastin.xl)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span class="nav-label">Copy Discord</span>
+      </button>
+      <button id="replay-intro-btn" class="footer-btn" title="Replay Intro Animation">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        <span class="nav-label">Replay Intro</span>
+      </button>
     </div>
+  </aside>
 
-    <!-- Letter Prose (Exact Words Preserved) -->
-    <div class="letter-prose">
-      <p>Well you are 19 old abb agla saal tum log bhi vintage 20s knock kroga <span class="emo emo-bounce">😂</span></p>
+  <!-- Main App Stage -->
+  <main class="main-stage">
+    <!-- ==================== VIEW 1: HOME (Intro + Water-Fill About Me) ==================== -->
+    <section id="view-home" class="view active" aria-label="Home">
+      <!-- Top Minimal Header -->
+      <header class="top-bar">
+        <div class="top-brand">SEBASTIAN <span class="top-slash">/</span> <span class="top-muted">SEB</span></div>
+        <div class="top-actions">
+          <span class="live-pill">
+            <span id="top-status-dot" class="status-dot-inline online"></span>
+            <span id="top-status-text">Online</span>
+          </span>
+          <button class="top-cta" data-jump="about">About Me ↓</button>
+        </div>
+      </header>
 
-      <p>But yarr genuinely no words like abhi khuch samjh nhi a raha kya likhu kunki khuch chiza samna bolna ya khena bada mushkil hota ha to socha ik message ka format ma khosih kr hi sakta hu well yeh message thoda phela hi likha hoga mena tujhe tera birthday gift mil jyega is sa phela ma gift deta hua ik bar to bolunga ki isko <strong>28 ko hi kholna</strong> taki tu mera yeh message padhna ka bad usa khola because its my first time selecting something heheh but yeh I know tu khol hi degi patience kha ha itni <span class="emo emo-bounce">😂</span></p>
+      <!-- Scroll Container for Home (Stage 1 -> Water Fill -> Stage 2) -->
+      <div id="home-scroll" class="home-scroll">
+        <!-- Sticky Viewport Wrapper -->
+        <div class="home-sticky-wrap">
+          <!-- STAGE 1: Dot -> SEBASTIAN -> PORTFOLIO + Particle Portrait -->
+          <div id="stage-intro" class="stage-intro">
+            <canvas id="particle-canvas"></canvas>
 
-      <p>Well genuinely yrr pata nhi laga its almost <strong>1 year 3 months</strong> to our friendship and I think its was the best moment in last 2 years meeting you and mehak [chutki] ofcourse well genuinely when I joined this college i never thought it will make such a big impact on my life but yeah its was cool 1 year well a trip with you guys infact 1st trip in my last few years with classmates it was so fun I still sometime wo purni photos dekhta hu trips ki <span class="emo emo-wiggle">😂</span> purani to esa bol raha jesa 20 saal hogya ha its only 6-7 months but yeah its was pure fun yarr and hope so Absence of mehak don't ruin our next trip well baki tum logo hi marji ha but I genuinely wants to spend more time with you guys and know you guys everyone well lets hope its comes True <span class="emo emo-bounce">🤞</span></p>
+            <div class="intro-center">
+              <!-- Phase 1: Glowing Dot -->
+              <div id="intro-dot" class="intro-dot"></div>
 
-      <p>Yarr jaha tak bat ha kafi bata jo I know mera ma ajeeb lagti hogi na like ma kabhi kabhi dost bol ka hi jute bol deta hu <span class="emo emo-bounce">😆</span> ma bhi sochta hu yeh bat ki chapati ku hu yrr but fact is yrr mujhe past sa abb ajeeb lagta ha and ma kise ko sari bat batana sa bhot darta hu like bhot ultimately mujhe lagta fir batya acha dost bana fir khatam log chala jata ha hope tum log na jao <span class="emo emo-wiggle">🥺</span></p>
+              <!-- Phase 2: Kinetic 3D Letters -> SEBASTIAN -> PORTFOLIO -->
+              <div id="intro-word-wrap" class="intro-word-wrap">
+                <h1 id="intro-word" class="intro-word" aria-label="SEBASTIAN PORTFOLIO"></h1>
+              </div>
 
-      <p>Well yrr infact ik chiz jarur khena chaunga agar kabhi bhi ma khuch galat krta hu yrr muh pa bol diya kro khuch bhi mujhe hurt ya bura nhi lagta yrr itna mat socha kro infact mujhe acha lgta ha ki log mujhe change krna ki khosish krta ha and ik.acha insaan banana ki khosish krta ha well wo to tum logo pa ha abb for my side I never ask in return if you did I will do if you didnt I will still do not matter how far we are.</p>
+              <!-- Phase 3: Subtitle & Quick Pills -->
+              <div id="intro-sub" class="intro-sub">
+                <p class="intro-role">Discord Specialist &bull; Server Architect &bull; Bot Developer &bull; UI Designer</p>
+                <div class="intro-pills">
+                  <span class="pill">8+ Years Experience</span>
+                  <span class="pill">Community &amp; Staff Manager</span>
+                  <span class="pill">IST (India)</span>
+                </div>
+              </div>
+            </div>
 
-      <p>Well thoda likhta likhta off topic chalgya <span class="emo emo-bounce">😭😭</span></p>
+            <!-- Scroll Cue -->
+            <div id="scroll-cue" class="scroll-cue">
+              <span>Scroll to dive in</span>
+              <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+            </div>
+          </div>
 
-      <p>Har bar ki adat ha khuch jyada hi irritate krta hu ajeeb bata krta hu yarr mujhe khud ajeeb lagti ha agar ma sich ka bolu to ma chup hi ho jata hu <span class="emo emo-wiggle">🤣</span> well who cares not me hehhhe</p>
+          <!-- WATER-FILL TRANSITION LAYER -->
+          <div id="water-overlay" class="water-overlay" aria-hidden="true">
+            <svg class="water-waves" viewBox="0 0 1440 160" preserveAspectRatio="none">
+              <path class="wave-back" d="M0,96 C240,150 480,30 720,90 C960,150 1200,40 1440,96 L1440,160 L0,160 Z"></path>
+              <path class="wave-front" d="M0,110 C220,50 460,155 720,100 C980,45 1220,145 1440,105 L1440,160 L0,160 Z"></path>
+            </svg>
+            <div class="water-body"></div>
+          </div>
 
-      <p>Well yrr ik recently mera nature thoda ajeeb sa hogya ha especially 2nd year ma well yeh sabh khuch person life experiences ka karan hua ha jo I would say acha ha khatam hogya and abb train normal track pa ayegi ik to ajj kal ki reels or demotivate krti ha rat koi ayegi "jisko app priority manta ho kya wo apko priority manta ha" i mean wth <span class="emo emo-bounce">🤦‍♂️</span> or ma gadha isa bhi sochna lag jata hi yrr well chalo chodo kya bol sakta ha yeh bata to kabhi sath ma beth ka sout hogi esa message ma to bhot lambha chal jyega</p>
+          <!-- STAGE 2: ABOUT ME (Revealed inside the water) -->
+          <div id="stage-about" class="stage-about">
+            <div class="about-grid">
+              <!-- Left Column: Live Discord Profile Card -->
+              <div class="discord-card">
+                <div class="dc-banner">
+                  <div class="dc-banner-glow"></div>
+                  <span class="dc-guild-tag" title="Primary Guild: 9N">
+                    <img id="dc-guild-badge" src="https://cdn.discordapp.com/clan-badges/1456599257686741168/7dff089fbee252a67e72a08ae58a0376.png?size=64" alt="" />
+                    <span id="dc-guild-text">9N</span>
+                  </span>
+                </div>
 
-      <p>Ohhh!! Wait mujhe idea aya website bana dunga heheh taki itna sara likh Saku insta pa nhi ayega and ha kise or ko mat bhejiyo especially mehak <span class="emo emo-bounce">😠</span> kahi wo bhi padh rahi ho well agar padh bhi rahi ho to <strong>"hello mehak"</strong> <span class="emo emo-wiggle">🤣</span> dm ma reply kr dena mujhe iska</p>
+                <div class="dc-avatar-row">
+                  <div class="avatar-shell avatar-shell-lg">
+                    <img id="dc-avatar" class="avatar-img" src="https://cdn.discordapp.com/avatars/797052378419167232/d99429e1df87ac33638e25c9a164ed30.png?size=512" alt="SebÆ Avatar" />
+                    <img id="dc-deco" class="avatar-deco" src="https://cdn.discordapp.com/avatar-decoration-presets/a_e3ec2d8cccdcb68819b2910c0787d3a4.png?size=512" alt="" />
+                    <span id="dc-status-dot" class="status-dot status-dot-lg status-online"></span>
+                  </div>
 
-      <!-- Fun Easter Egg Buttons -->
-      <div class="easter-egg-row">
-        <button class="btn-egg" onclick="openModal('mehak')">🤫 Secret Message for Mehak</button>
-        <button class="btn-egg" onclick="spawnBalloonsBatch(5)">🎈 Spawn Balloons</button>
+                  <!-- All Discord Badges -->
+                  <div class="dc-badges" title="Discord Badges">
+                    <span class="dc-badge" data-tip="Nitro Subscriber">
+                      <svg viewBox="0 0 24 24" fill="#FF73FA"><path d="M2.5 7.5L12 3l9.5 4.5v9L12 21l-9.5-4.5v-9zm9.5-2.1L5.2 8.6 12 11.8l6.8-3.2L12 5.4z"/></svg>
+                    </span>
+                    <span class="dc-badge" data-tip="Server Booster">
+                      <svg viewBox="0 0 24 24" fill="#F47FFF"><path d="M12 2l3.5 6.5L22 10l-5 4.8L18.2 22 12 18.5 5.8 22 7 14.8 2 10l6.5-1.5L12 2z"/></svg>
+                    </span>
+                    <span class="dc-badge" data-tip="Active Developer">
+                      <svg viewBox="0 0 24 24" fill="#23A55A"><path d="M8.7 16.3L4.4 12l4.3-4.3L7.3 6.3 1.6 12l5.7 5.7 1.4-1.4zm6.6 0l4.3-4.3-4.3-4.3 1.4-1.4L22.4 12l-5.7 5.7-1.4-1.4z"/></svg>
+                    </span>
+                    <span class="dc-badge" data-tip="HypeSquad Brilliance">
+                      <svg viewBox="0 0 24 24" fill="#F47B67"><circle cx="12" cy="12" r="9"/><path d="M12 6l2.2 4.5L19 11l-3.5 3.4.8 4.6L12 16.8 7.7 19l.8-4.6L5 11l4.8-.5L12 6z" fill="#0b0e18"/></svg>
+                    </span>
+                    <span class="dc-badge" data-tip="Early / Legacy Member (8+ Yrs)">
+                      <svg viewBox="0 0 24 24" fill="#5865F2"><path d="M12 2L3 7v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V7l-9-5zm0 11.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+                    </span>
+                    <span class="dc-badge" data-tip="Completed a Quest">
+                      <svg viewBox="0 0 24 24" fill="#F0B232"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="dc-body">
+                  <div class="dc-name-line">
+                    <h2 id="dc-display-name">SebÆ</h2>
+                    <span class="dc-real-name">(Sebastian)</span>
+                  </div>
+                  <p id="dc-username" class="dc-handle">@sebastin.xl</p>
+                  <p id="dc-custom-status" class="dc-status-line">Building communities, bots &amp; server systems</p>
+
+                  <div class="dc-meta-list">
+                    <div class="dc-meta-item">
+                      <span class="meta-k">Age &amp; Study</span>
+                      <span class="meta-v">21 &bull; 3rd Yr Medical Science (Biotech Eng.)</span>
+                    </div>
+                    <div class="dc-meta-item">
+                      <span class="meta-k">Experience</span>
+                      <span class="meta-v">8+ Years on Discord</span>
+                    </div>
+                    <div class="dc-meta-item">
+                      <span class="meta-k">Local Time</span>
+                      <span class="meta-v" id="ist-clock">IST (India, UTC+5:30)</span>
+                    </div>
+                  </div>
+
+                  <div class="dc-actions">
+                    <button id="copy-discord-main" class="btn-primary">Copy @sebastin.xl</button>
+                    <button class="btn-ghost" data-view-jump="services">View Services →</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Column: Professional Bio & 6 Roles -->
+              <div class="about-content">
+                <span class="section-eyebrow">ABOUT ME</span>
+                <h2 class="about-heading">Engineering structured, scalable <span class="accent-gradient">Discord ecosystems.</span></h2>
+                <p class="about-bio">
+                  Hey, I’m <strong>Sebastian (SEB)</strong>—a 21-year-old <strong>3rd-year Medical Science &amp; Biotech Engineering student</strong> from India with <strong>8+ years of hands-on Discord experience</strong>. Just like biotech engineering demands precision and clean systems, I bring structured architecture, automation, and human-centered leadership to every community I build or manage.
+                </p>
+                <p class="about-bio">
+                  Whether you need a server built from scratch with airtight permissions, a custom slash-command bot, sharp UI embeds, or a disciplined staff team that keeps members engaged—I handle the entire pipeline end-to-end.
+                </p>
+
+                <!-- 6 Core Specialties -->
+                <div class="roles-mini-grid">
+                  <button class="role-chip" data-view-jump="services"><span>⚡</span> Server Architect</button>
+                  <button class="role-chip" data-view-jump="services"><span>🤖</span> Bot Developer</button>
+                  <button class="role-chip" data-view-jump="services"><span>🎨</span> UI Designer</button>
+                  <button class="role-chip" data-view-jump="services"><span>🌐</span> Community Manager</button>
+                  <button class="role-chip" data-view-jump="services"><span>🛡️</span> Staff Manager</button>
+                  <button class="role-chip" data-view-jump="services"><span>⚖️</span> Moderation</button>
+                </div>
+
+                <!-- Quick Stats Row -->
+                <div class="stats-row">
+                  <div class="stat-box">
+                    <strong>8+ Yrs</strong>
+                    <span>Discord Experience</span>
+                  </div>
+                  <div class="stat-box">
+                    <strong>6 Roles</strong>
+                    <span>End-to-End Skillset</span>
+                  </div>
+                  <div class="stat-box">
+                    <strong>IST</strong>
+                    <span>UTC +5:30 Active</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Spacer that drives the scroll-linked water animation -->
+        <div class="scroll-driver"></div>
       </div>
+    </section>
 
-      <p>Well but yarr genuinely yrr bada maja aya tum dono sa milka. And yaar, ek baat aur, I don't think I've ever properly told you this, but I genuinely appreciate the kind of person you are. The way you make normal moments memorable, the way we can joke around over the most random things, and how comfortable our friendship has become means a lot to me. Maybe main har baar express nahi kar pata, but that doesn't mean I don't value it. I'm genuinely glad ki college mein tumse mila, aur I hope life tumhe woh sab de jo tum deserve karti ho. <span class="emo emo-bounce">❤️</span></p>
+    <!-- ==================== OTHER DASHBOARD VIEWS (Ready for Part 2) ==================== -->
+    <section id="view-services" class="view view-panel" aria-label="Services">
+      <div class="panel-inner">
+        <span class="section-eyebrow">PART 2 PREVIEW</span>
+        <h2 class="panel-title">Services &amp; Roles</h2>
+        <p class="panel-desc">Dedicated breakdown of your 6 Discord roles (Server Architect, Bot Developer, UI Designer, Community Manager, Staff Manager, Moderation) will live right here in Part 2.</p>
+        <button class="btn-primary" data-view-jump="home">← Back to Home</button>
+      </div>
+    </section>
 
-      <p>Well infact first time ha bina socha hi type krta ja raha hu <span class="emo emo-bounce">😂</span></p>
+    <section id="view-projects" class="view view-panel" aria-label="Projects">
+      <div class="panel-inner">
+        <span class="section-eyebrow">PART 2 PREVIEW</span>
+        <h2 class="panel-title">Servers, Bots &amp; UI Showcase</h2>
+        <p class="panel-desc">Filterable case studies, Discord embed previews, and your UI gallery will live right here in Part 2.</p>
+        <button class="btn-primary" data-view-jump="home">← Back to Home</button>
+      </div>
+    </section>
 
-      <p>But really yarr past 2 year best things happened is meeting chutki and bhootni [ and also Gulabo also <span class="emo emo-wiggle">😂</span> usa kesa bhul sakta hu like wo banda bada majdar ha yarr isleye uska sath hu pata nhi ku dil sa tum logo ka best friend manta hu but yeah he is one tooo]</p>
+    <section id="view-vouches" class="view view-panel" aria-label="Vouches">
+      <div class="panel-inner">
+        <span class="section-eyebrow">PART 2 PREVIEW</span>
+        <h2 class="panel-title">Client &amp; Owner Vouches</h2>
+        <p class="panel-desc">Verified-style testimonials from server owners and founders will live right here in Part 2.</p>
+        <button class="btn-primary" data-view-jump="home">← Back to Home</button>
+      </div>
+    </section>
 
-      <p>Abb baki ki bata kabhi or abhi happy birthday <span class="emo emo-spin">🎂</span> 🥳 3rd time or 4th time I dont remember <span class="emo emo-bounce">🤓😭</span></p>
+    <section id="view-contact" class="view view-panel" aria-label="Contact">
+      <div class="panel-inner">
+        <span class="section-eyebrow">PART 2 PREVIEW</span>
+        <h2 class="panel-title">Hire SEB / Contact</h2>
+        <p class="panel-desc">Your working Netlify Contact Form + FAQ will live right here in Part 2.</p>
+        <button class="btn-primary" data-view-jump="home">← Back to Home</button>
+      </div>
+    </section>
+  </main>
 
-      <p class="poetic-quote">In fact i am type of person who don't measure our friendship by whether I'm always the first person you call or the person you spend the most time with. What we have doesn't need to compete to be meaningful. I love that our friendship has room for other people too.</p>
-
-      <p class="poetic-quote">And I hope your life keeps bringing you wonderful people to love, laugh with, and grow beside, because someone else becoming important to you will never make you less important to me..</p>
-
-      <p>I know I irritate you sometimes, I tease you without reason, I act childish, I get angry, but deep inside I know our bond is stronger than these small fights.</p>
-
-      <p class="poetic-quote">With you, I don't have to pretend.<br/>
-      I don't have to hide my tears.<br/>
-      I don't have to fake a smile.<br/>
-      —and that is the most beautiful feeling in this world.</p>
-
-      <p class="poetic-quote">I don't want a thousand friends,<br/>
-      I don't want a big circle,<br/>
-      I just want one person who stays — and that person is you.</p>
-
-      <p>No matter where life takes us, no matter how busy we become, promise me we will always find our way back to this pure, honest friendship.</p>
-
-      <p>Because having you in my life is one of the biggest blessings I will forever be thankful for.</p>
-
-      <p class="poetic-quote">You are not just my best friend...<br/>
-      <strong>You are my forever person.</strong> <span class="emo emo-bounce">🫶</span></p>
-
-      <p>Tujhe tang karne mein jo maza aata hai na mujhe, woh kisi aur ki tang khichna ma nahi aata <span class="emo emo-bounce">😂</span>.</p>
-
-      <p>But jokes apart, thank you for being such a genuine friend. Kabhi kabhi ajeeb lagti ha lakin overall you guys are the best <span class="emo emo-wiggle">👌</span></p>
-
-      <p>May your life be full of happiness, crazy memories, and endless smiles. Stay the same cute, annoying, and amazing bhootni and infact don of our group that we all love. Once again, Happy Birthday bhootni! 🥳</p>
-
-      <p>Is sa jayada likh nhi sakta that gya infact acha sa end krna bhi bhool gaya pata na kya khuch likh diya bas yahi bolunga.</p>
-
-      <p>Hope your achieve all your dreams this year you have dreamt off and baki ma or wo choti bachi nak ma dam krna wala to ha hi chal abb bas shukar bana mujhe neend a rahi ha ajj isleye jayada nhi likha and happy birthday 🎂 mujhe tha sabhi sath ma kahi jyega but mujhe nhi lagta jyega ma khosish krunga ki mehak bhi sath ho lakin hope hi kr sakta hu ik mujhe laga phela hi message likh deta hu bad ma time mila na mila dekhta ha kitni bhivashwani sach hoti ha <span class="emo emo-bounce">😂</span></p>
-
-      <p>Chal ab sach mein khatam karta hoon, warna birthday message ke naam par poori autobiography likh dunga <span class="emo emo-bounce">😂😭</span>. Bas yahi hope karta hoon ki iss saal tere saare dreams dheere-dheere poore hon, tu hamesha khush rahe, aur life tujhe bahut saari beautiful memories de.</p>
-
-      <p>Aur haan, <strong>next trip ka plan cancel mat karwana</strong>, mujhe genuinely tum sabke saath aur memories banani hain. Hopefully iss baar sab saath mein honge. <span class="emo emo-bounce">❤️</span></p>
-
-      <p>Stay the same cute, annoying, dramatic Bhootni and the don of our group. <span class="emo emo-wiggle">😂🫶</span></p>
-
-      <p><strong>Happy Birthday once again, Arshita!</strong> Thank you for being a part of some of my favourite memories. I hope we make many more together. <span class="emo emo-bounce">❤️🎂</span></p>
-
-      <p>Ab bas, jaa gift khol le... agar itna patience bacha hai toh. <span class="emo emo-bounce">😂😭</span></p>
-
-      <p style="text-align:center; font-family:'Caveat', cursive; font-size:2.2rem; color:#d81b60; margin-top:1.5rem;">
-        At last happy birthday bhootni !!! 🫶
-      </p>
-    </div>
-
-    <!-- Letter Signoff -->
-    <div class="letter-signoff">
-      Forever your annoying best friend 💫<br/>
-      — The one who always irritates you 😂
-    </div>
-  </div>
-
-  <!-- Interactive Birthday Gift Patience Check -->
-  <div class="gift-patience-box">
-    <div class="gift-patience-title">🎁 Birthday Gift Status Check</div>
-    <p style="color: rgba(255,255,255,0.7); font-size: 0.95rem;">Mene bola tha na gift 28 ko hi kholna... sach bata khol liya na? 😂</p>
-    <div class="gift-btn-options">
-      <button class="btn-patience" onclick="openModal('gift_opened')">Haan khol liya! Patience kahan hai 😂</button>
-      <button class="btn-patience" onclick="openModal('gift_waiting')">Nahi, 28th ka wait kar rahi hoon 😇</button>
-    </div>
-  </div>
-
-  <!-- Back To Top Button -->
-  <button class="btn-back-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">⬆ Back to Top 😂</button>
-
-</div>
-
-<!-- Modal Dialog -->
-<div class="custom-modal" id="custom-modal" onclick="closeModal()">
-  <div class="modal-content" onclick="event.stopPropagation()">
-    <div class="modal-emoji" id="modal-emoji">👻</div>
-    <div class="modal-title" id="modal-title">Secret Message</div>
-    <div class="modal-body" id="modal-body">Text goes here</div>
-    <button class="btn-modal-close" onclick="closeModal()">Got it 😂</button>
-  </div>
-</div>
-
-<script>
-/* ============================================================
-   1. AMBIENT BACKGROUND & NEBULA CANVAS
-   ============================================================ */
-const canvas = document.getElementById('bg-canvas');
-const ctx = canvas.getContext('2d');
-let W, H;
-let stars = [];
-
-function resizeCanvas() {
-  W = canvas.width = window.innerWidth;
-  H = canvas.height = window.innerHeight;
-}
-resizeCanvas();
-window.addEventListener('resize', resizeCanvas);
-
-class Star {
-  constructor() { this.reset(); }
-  reset() {
-    this.x = Math.random() * W;
-    this.y = Math.random() * H;
-    this.size = Math.random() * 2 + 0.4;
-    this.alpha = Math.random() * 0.8 + 0.2;
-    this.speed = Math.random() * 0.02 + 0.005;
-    this.color = ['#fff', '#ffd1dc', '#ffe4b5', '#c8b6ff'][Math.floor(Math.random() * 4)];
-  }
-  update() {
-    this.alpha += Math.sin(Date.now() * this.speed) * 0.015;
-    if (this.alpha < 0.1) this.alpha = 0.1;
-    if (this.alpha > 0.9) this.alpha = 0.9;
-  }
-  draw() {
-    ctx.save();
-    ctx.globalAlpha = this.alpha;
-    ctx.fillStyle = this.color;
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
-}
-
-for (let i = 0; i < 140; i++) stars.push(new Star());
-
-function renderBg() {
-  ctx.clearRect(0, 0, W, H);
-  stars.forEach(s => { s.update(); s.draw(); });
-  requestAnimationFrame(renderBg);
-}
-renderBg();
-
-/* ============================================================
-   2. SPARKLE CURSOR / TOUCH TRAIL
-   ============================================================ */
-const sparkleIcons = ['✨', '💖', '🌸', '⭐', '💫'];
-let lastTrailTime = 0;
-function addTrail(x, y) {
-  const now = Date.now();
-  if (now - lastTrailTime < 60) return;
-  lastTrailTime = now;
-
-  const sp = document.createElement('div');
-  sp.className = 'trail-sparkle';
-  sp.textContent = sparkleIcons[Math.floor(Math.random() * sparkleIcons.length)];
-  sp.style.left = x + 'px';
-  sp.style.top = y + 'px';
-  document.body.appendChild(sp);
-  setTimeout(() => sp.remove(), 800);
-}
-window.addEventListener('mousemove', e => addTrail(e.clientX, e.clientY));
-window.addEventListener('touchmove', e => {
-  if (e.touches && e.touches[0]) {
-    addTrail(e.touches[0].clientX, e.touches[0].clientY);
-  }
-}, { passive: true });
-
-/* ============================================================
-   3. CELEBRATION CONFETTI
-   ============================================================ */
-const confettiColors = ['#ff4081', '#ffd700', '#00e5ff', '#ff80ab', '#b388ff', '#76ff03', '#ff6e40'];
-function fireConfetti(count = 100) {
-  for (let i = 0; i < count; i++) {
-    setTimeout(() => {
-      const p = document.createElement('div');
-      p.className = 'confetti-particle';
-      const sz = Math.random() * 9 + 6;
-      p.style.left = Math.random() * 100 + 'vw';
-      p.style.width = sz + 'px';
-      p.style.height = (sz * 1.5) + 'px';
-      p.style.backgroundColor = confettiColors[Math.floor(Math.random() * confettiColors.length)];
-      p.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
-      p.style.animationDuration = (Math.random() * 2.5 + 2.5) + 's';
-      document.body.appendChild(p);
-      setTimeout(() => p.remove(), 5500);
-    }, i * 20);
-  }
-}
-
-/* ============================================================
-   4. INTERACTIVE BALLOONS (TAP TO POP!)
-   ============================================================ */
-const balloonColors = ['🎈', '💖', '🌸', '🎁', '🎂'];
-function spawnBalloon() {
-  const el = document.createElement('div');
-  el.className = 'balloon-spawner';
-  el.textContent = balloonColors[Math.floor(Math.random() * balloonColors.length)];
-  el.style.left = (Math.random() * 86 + 7) + 'vw';
-  el.style.fontSize = (Math.random() * 1.2 + 2.2) + 'rem';
-  const dur = Math.random() * 7 + 8;
-  el.style.animationDuration = dur + 's';
-
-  // Tap to pop with sparkle & confetti!
-  el.addEventListener('click', function(e) {
-    e.stopPropagation();
-    fireConfetti(25);
-    el.style.transform = 'scale(1.8)';
-    el.style.opacity = '0';
-    setTimeout(() => el.remove(), 200);
-  });
-
-  document.body.appendChild(el);
-  setTimeout(() => el.remove(), dur * 1000);
-}
-
-function spawnBalloonsBatch(n = 6) {
-  for (let i = 0; i < n; i++) {
-    setTimeout(spawnBalloon, i * 300);
-  }
-}
-
-/* ============================================================
-   5. SCREEN 1: PASSWORD VALIDATION
-   ============================================================ */
-const PASSWORD = 'bhootni';
-const pwInput = document.getElementById('pw-input');
-const btnUnlock = document.getElementById('btn-unlock');
-const pwError = document.getElementById('pw-error');
-const lockWrap = document.getElementById('lock-icon-wrap');
-const hintBtn = document.getElementById('hint-btn');
-
-function handleUnlock() {
-  const val = pwInput.value.trim().toLowerCase();
-  if (val === PASSWORD) {
-    // Success!
-    lockWrap.classList.add('unlocked');
-    btnUnlock.textContent = 'Unlocked! ✨';
-    btnUnlock.style.background = '#2ed573';
-    fireConfetti(120);
-
-    setTimeout(() => {
-      // Transition from Password to Envelope
-      const pScreen = document.getElementById('screen-password');
-      const eScreen = document.getElementById('screen-envelope');
-
-      pScreen.classList.add('hidden');
-      setTimeout(() => {
-        pScreen.classList.add('gone');
-        eScreen.classList.remove('gone');
-        setTimeout(() => eScreen.classList.remove('hidden'), 50);
-      }, 600);
-    }, 1000);
-  } else {
-    // Error shake
-    pwError.textContent = val === '' ? 'Arre password toh daal do! 😂' : 'Galat password! Hint dekh lo 😏';
-    pwInput.classList.add('error');
-    setTimeout(() => pwInput.classList.remove('error'), 600);
-  }
-}
-
-btnUnlock.addEventListener('click', handleUnlock);
-pwInput.addEventListener('keydown', e => { if (e.key === 'Enter') handleUnlock(); });
-
-hintBtn.addEventListener('click', () => {
-  openModal('hint');
-});
-
-// Auto focus on load
-setTimeout(() => pwInput.focus(), 600);
-
-/* ============================================================
-   6. SCREEN 2: 3D ENVELOPE OPENING
-   ============================================================ */
-let envelopeHasOpened = false;
-
-function triggerOpenEnvelope() {
-  if (envelopeHasOpened) return;
-  envelopeHasOpened = true;
-
-  const seal = document.getElementById('env-wax-seal');
-  const fold = document.getElementById('env-top-fold');
-  const peek = document.getElementById('env-peek-slip');
-  const envBox = document.getElementById('envelope-box');
-  const envScreen = document.getElementById('screen-envelope');
-  const letterScreen = document.getElementById('screen-letter');
-
-  // 1. Pop the seal
-  seal.classList.add('popped');
-
-  // 2. Open top flap
-  setTimeout(() => fold.classList.add('open'), 180);
-
-  // 3. Peek letter out
-  setTimeout(() => peek.classList.add('peeked'), 450);
-
-  // 4. Confetti & envelope swoops away upward
-  setTimeout(() => {
-    fireConfetti(140);
-    envBox.style.transition = 'transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease';
-    envBox.style.transform = 'translateY(-120vh) scale(0.6) rotate(12deg)';
-    envBox.style.opacity = '0';
-  }, 950);
-
-  // 5. Switch to full reading experience (Zero glitch, 100% clean scroll!)
-  setTimeout(() => {
-    // Remove envelope screen from layout
-    envScreen.classList.add('gone');
-    envScreen.classList.add('hidden');
-
-    // Unlock natural window scrolling
-    document.body.classList.remove('locked');
-    document.body.classList.add('reading');
-
-    // Reveal letter at top
-    letterScreen.classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'instant' });
-
-    // Periodic balloons floating up while reading
-    setInterval(spawnBalloon, 4500);
-    spawnBalloonsBatch(5);
-  }, 1700);
-}
-
-/* ============================================================
-   7. EASTER EGGS & POPUPS
-   ============================================================ */
-const modal = document.getElementById('custom-modal');
-const modalEmoji = document.getElementById('modal-emoji');
-const modalTitle = document.getElementById('modal-title');
-const modalBody = document.getElementById('modal-body');
-
-const modalData = {
-  mehak: {
-    emoji: '😠👋',
-    title: 'Hello Mehak!',
-    body: 'Pakdi gayi! Hum jaante hain tu bhi ye letter padh rahi hai 🤣 Ab chup-chap DM mein reply kar dena'
-  },
-  hint: {
-    emoji: '💡',
-    title: 'Password Hint',
-    body: 'College ki sabse cute & dramatic don ka nickname... starting with B! (Hint: bhoot...)'
-  },
-  gift_opened: {
-    emoji: '🤣🎁',
-    title: 'Patience Level: ZERO!',
-    body: 'Maine bola tha na 28 ko hi kholna! Sach mein tu bilkul nahi ruki 😂 Kaisa laga gift jaldi bata DM mein!'
-  },
-  gift_waiting: {
-    emoji: '😇✨',
-    title: 'Wah! Itni Patience?!',
-    body: 'Arey wah, itna control?! Chal 28 ko kholna aur kholte hi reaction video ya message bhej dena! ❤️'
-  }
-};
-
-function openModal(key) {
-  const d = modalData[key];
-  if (!d) return;
-  modalEmoji.textContent = d.emoji;
-  modalTitle.textContent = d.title;
-  modalBody.innerHTML = d.body;
-  modal.classList.add('open');
-}
-
-function closeModal() {
-  modal.classList.remove('open');
-}
-</script>
-
+  <script src="app.js"></script>
 </body>
 </html>
