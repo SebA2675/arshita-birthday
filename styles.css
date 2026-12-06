@@ -317,32 +317,34 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), transparent);
 }
 
-/* ==================== REALISTIC CANVAS WATER ==================== */
+/* ==================== REALISTIC LIQUID POUR & CLIP-PATH REVEAL ==================== */
 .water-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 8;
+  z-index: 15;
   pointer-events: none;
 }
 
-/* ==================== STAGE 2: CLEAN ABOUT ME ==================== */
+/* ==================== STAGE 2: ABOUT ME (Clipped & Revealed Inside Water) ==================== */
 .stage-about {
   position: absolute;
   inset: 0;
-  z-index: 12;
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 80px 36px 36px 118px;
-  opacity: 0;
-  transform: translateY(28px);
+  background:
+    radial-gradient(circle at 75% 20%, rgba(56, 189, 248, 0.16), transparent 55%),
+    linear-gradient(180deg, #0a2d4d 0%, #061c36 45%, #030e1c 100%);
+  clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%);
   pointer-events: none;
-  transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   overflow-y: auto;
+  will-change: clip-path;
 }
-.stage-about.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.stage-about.visible { pointer-events: auto; }
 
 .about-grid {
   width: 100%;
