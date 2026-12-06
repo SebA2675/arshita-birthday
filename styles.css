@@ -240,9 +240,12 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 }
 
 /* Organic Ink/Smoke Theme Transition (SVG Turbulence Mask on View Transition) */
+@keyframes viewHold {
+  0%, 100% { opacity: 1; }
+}
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation: none;
+  animation: viewHold 1.65s linear forwards;
   mix-blend-mode: normal;
 }
 ::view-transition-old(root) { z-index: 1; }
