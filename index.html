@@ -136,12 +136,26 @@
           <!-- Hanging Pull-Cord Lamp -->
           <div id="lamp-wrap" class="lamp-wrap">
             <button id="lamp-btn" class="lamp-btn" type="button" aria-label="Pull lamp to change theme" title="Pull lamp">
-              <svg class="lamp-svg" width="38" height="72" viewBox="0 0 38 72" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <line x1="19" y1="0" x2="19" y2="26" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.6"/>
-                <path d="M9 38C9 31.5 13.5 26 19 26C24.5 26 29 31.5 29 38H9Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.6"/>
-                <circle class="lamp-bulb" cx="19" cy="40" r="4.5" fill="#fde68a"/>
-                <line class="lamp-cord" x1="19" y1="44" x2="19" y2="62" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.7"/>
-                <circle class="lamp-bead" cx="19" cy="65" r="3.5" fill="currentColor"/>
+              <svg class="lamp-svg" width="44" height="82" viewBox="0 0 44 82" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="lampGlow" cx="50%" cy="0%" r="100%">
+                    <stop offset="0%" stop-color="#fde68a" stop-opacity="0.55"/>
+                    <stop offset="100%" stop-color="#fde68a" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <!-- Hanging Wire -->
+                <line x1="22" y1="0" x2="22" y2="22" stroke="currentColor" stroke-width="1.8" stroke-opacity="0.7"/>
+                <!-- Socket Cap -->
+                <rect x="18" y="21" width="8" height="4" rx="1.5" fill="currentColor" fill-opacity="0.85"/>
+                <!-- Sleek Dome Shade -->
+                <path d="M8 38C8 30.5 14 25 22 25C30 25 36 30.5 36 38H8Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                <!-- Soft Light Cone -->
+                <polygon class="lamp-cone" points="11,38 33,38 40,60 4,60" fill="url(#lampGlow)"/>
+                <!-- Warm Bulb -->
+                <ellipse class="lamp-bulb" cx="22" cy="39" rx="5.5" ry="3.5" fill="#fde68a"/>
+                <!-- Pull Chain & Weight -->
+                <line x1="29" y1="38" x2="29" y2="66" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.5 2.5" stroke-opacity="0.75"/>
+                <rect x="26.5" y="66" width="5" height="9" rx="2.5" fill="currentColor"/>
               </svg>
             </button>
 
