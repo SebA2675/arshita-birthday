@@ -699,13 +699,24 @@ function renderWater() {
   const hazeOpacity = smoothScroll > 0.72 ? Math.max(0, 1 - (smoothScroll - 0.72) / 0.25) : 1;
   waterCanvas.style.opacity = String(hazeOpacity);
 
+  const topJumpBtn = document.getElementById('top-jump-btn');
+  const topJumpLabel = document.getElementById('top-jump-label');
+
   if (smoothScroll > 0.55) {
     if (!stageAbout.classList.contains('visible')) {
       stageAbout.classList.add('visible');
       animateStatCounters();
     }
+    if (topJumpBtn && !topJumpBtn.classList.contains('up')) {
+      topJumpBtn.classList.add('up');
+      if (topJumpLabel) topJumpLabel.textContent = 'Home';
+    }
   } else {
     stageAbout.classList.remove('visible');
+    if (topJumpBtn && topJumpBtn.classList.contains('up')) {
+      topJumpBtn.classList.remove('up');
+      if (topJumpLabel) topJumpLabel.textContent = 'About Me';
+    }
   }
 
   requestAnimationFrame(renderWater);
@@ -730,10 +741,11 @@ function animateStatCounters() {
   });
 }
 
-document.querySelector('[data-jump="about"]').addEventListener('click', () => {
+document.getElementById('top-jump-btn')?.addEventListener('click', () => {
   switchView('home');
+  const isAtAbout = document.getElementById('top-jump-btn')?.classList.contains('up');
   homeScroll.scrollTo({
-    top: homeScroll.scrollHeight - homeScroll.clientHeight,
+    top: isAtAbout ? 0 : homeScroll.scrollHeight - homeScroll.clientHeight,
     behavior: 'smooth'
   });
 });
