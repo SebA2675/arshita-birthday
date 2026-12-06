@@ -42,7 +42,7 @@
       </button>
     </div>
 
-    <div class="sidebar-profile" id="sidebar-profile" title="SebÆ (@sebastin.xl)">
+    <div class="sidebar-profile" id="sidebar-profile" role="button" tabindex="0" title="View Discord Profile">
       <div class="avatar-shell avatar-shell-sm">
         <img id="sb-avatar" class="avatar-img" src="https://cdn.discordapp.com/avatars/797052378419167232/d99429e1df87ac33638e25c9a164ed30.png?size=256" alt="SEB" />
         <img id="sb-deco" class="avatar-deco" src="https://cdn.discordapp.com/avatar-decoration-presets/a_e3ec2d8cccdcb68819b2910c0787d3a4.png?size=256" alt="" />
@@ -156,76 +156,6 @@
           <!-- STAGE 2: CLEAN ABOUT ME -->
           <div id="stage-about" class="stage-about">
             <div class="about-grid">
-              <!-- Live Discord Profile Card -->
-              <div class="discord-card">
-                <div class="dc-banner">
-                  <span class="dc-guild-tag" title="Primary Guild: 9N">
-                    <img id="dc-guild-badge" src="https://cdn.discordapp.com/clan-badges/1456599257686741168/7dff089fbee252a67e72a08ae58a0376.png?size=64" alt="" />
-                    <span id="dc-guild-text">9N</span>
-                  </span>
-                </div>
-
-                <div class="dc-avatar-row">
-                  <div class="avatar-shell avatar-shell-lg">
-                    <img id="dc-avatar" class="avatar-img" src="https://cdn.discordapp.com/avatars/797052378419167232/d99429e1df87ac33638e25c9a164ed30.png?size=512" alt="SebÆ" />
-                    <img id="dc-deco" class="avatar-deco" src="https://cdn.discordapp.com/avatar-decoration-presets/a_e3ec2d8cccdcb68819b2910c0787d3a4.png?size=512" alt="" />
-                    <span id="dc-status-dot" class="status-dot status-dot-lg status-online"></span>
-                  </div>
-
-                  <!-- Crisp Discord Badges (Official CDN Icons) -->
-                  <div class="dc-badges" title="Discord Badges">
-                    <span class="dc-badge" data-tip="Nitro">
-                      <img src="https://cdn.discordapp.com/badge-icons/2ba85e8026a8614b640c2837bcdfe21b.png" alt="Nitro" />
-                    </span>
-                    <span class="dc-badge" data-tip="Server Booster">
-                      <img src="https://cdn.discordapp.com/badge-icons/ec92202290b48d0879b7413d2dde3bab.png" alt="Booster" />
-                    </span>
-                    <span class="dc-badge" data-tip="Active Developer">
-                      <img src="https://cdn.discordapp.com/badge-icons/6bdc42827a38498929a4920da12695d9.png" alt="Active Developer" />
-                    </span>
-                    <span class="dc-badge" data-tip="HypeSquad Brilliance">
-                      <img src="https://cdn.discordapp.com/badge-icons/011940fd013da3f7fb926e4a1cd2e618.png" alt="HypeSquad" />
-                    </span>
-                    <span class="dc-badge" data-tip="Completed a Quest">
-                      <img src="https://cdn.discordapp.com/badge-icons/7d9ae358c8c5e118768335dbe68b4fb8.png" alt="Quest" />
-                    </span>
-                  </div>
-                </div>
-
-                <div class="dc-body">
-                  <div class="dc-name-line">
-                    <h2 id="dc-display-name">SebÆ</h2>
-                    <span class="dc-real-name">Sebastian</span>
-                  </div>
-                  <p id="dc-username" class="dc-handle">@sebastin.xl</p>
-                  <p id="dc-custom-status" class="dc-status-line">Online &bull; Open for Discord Projects</p>
-
-                  <div class="dc-meta-list">
-                    <div class="dc-meta-item">
-                      <span class="meta-k">Age</span>
-                      <span class="meta-v">21 Years Old</span>
-                    </div>
-                    <div class="dc-meta-item">
-                      <span class="meta-k">Education</span>
-                      <span class="meta-v">3rd Yr Medical Science (Biotech Eng.)</span>
-                    </div>
-                    <div class="dc-meta-item">
-                      <span class="meta-k">Experience</span>
-                      <span class="meta-v">8+ Years on Discord</span>
-                    </div>
-                    <div class="dc-meta-item">
-                      <span class="meta-k">Timezone</span>
-                      <span class="meta-v" id="ist-clock">IST (India, UTC+5:30)</span>
-                    </div>
-                  </div>
-
-                  <div class="dc-actions">
-                    <button id="copy-discord-main" class="btn-primary">Copy @sebastin.xl</button>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Clean About Me Text -->
               <div class="about-content">
                 <span class="section-eyebrow">ABOUT ME</span>
                 <h2 class="about-heading">Hey, I’m <span class="accent-gradient">Sebastian (SEB).</span></h2>
@@ -280,6 +210,77 @@
       </div>
     </section>
   </main>
+
+  <!-- Discord Profile Modal (Opens when clicking Sidebar Profile) -->
+  <div id="discord-modal" class="discord-modal" role="dialog" aria-modal="true" aria-label="Discord Profile">
+    <div class="discord-card">
+      <div class="dc-banner">
+        <button id="dc-modal-close" class="dc-close-btn" aria-label="Close Discord profile">&times;</button>
+        <span class="dc-guild-tag" title="Primary Guild: 9N">
+          <img id="dc-guild-badge" src="https://cdn.discordapp.com/clan-badges/1456599257686741168/7dff089fbee252a67e72a08ae58a0376.png?size=64" alt="" />
+          <span id="dc-guild-text">9N</span>
+        </span>
+      </div>
+
+      <div class="dc-avatar-row">
+        <div class="avatar-shell avatar-shell-lg">
+          <img id="dc-avatar" class="avatar-img" src="https://cdn.discordapp.com/avatars/797052378419167232/d99429e1df87ac33638e25c9a164ed30.png?size=512" alt="SebÆ" />
+          <img id="dc-deco" class="avatar-deco" src="https://cdn.discordapp.com/avatar-decoration-presets/a_e3ec2d8cccdcb68819b2910c0787d3a4.png?size=512" alt="" />
+          <span id="dc-status-dot" class="status-dot status-dot-lg status-online"></span>
+        </div>
+
+        <div class="dc-badges" title="Discord Badges">
+          <span class="dc-badge" data-tip="Nitro">
+            <img src="https://cdn.discordapp.com/badge-icons/2ba85e8026a8614b640c2837bcdfe21b.png" alt="Nitro" />
+          </span>
+          <span class="dc-badge" data-tip="Server Booster">
+            <img src="https://cdn.discordapp.com/badge-icons/ec92202290b48d0879b7413d2dde3bab.png" alt="Booster" />
+          </span>
+          <span class="dc-badge" data-tip="Active Developer">
+            <img src="https://cdn.discordapp.com/badge-icons/6bdc42827a38498929a4920da12695d9.png" alt="Active Developer" />
+          </span>
+          <span class="dc-badge" data-tip="HypeSquad Brilliance">
+            <img src="https://cdn.discordapp.com/badge-icons/011940fd013da3f7fb926e4a1cd2e618.png" alt="HypeSquad" />
+          </span>
+          <span class="dc-badge" data-tip="Completed a Quest">
+            <img src="https://cdn.discordapp.com/badge-icons/7d9ae358c8c5e118768335dbe68b4fb8.png" alt="Quest" />
+          </span>
+        </div>
+      </div>
+
+      <div class="dc-body">
+        <div class="dc-name-line">
+          <h2 id="dc-display-name">SebÆ</h2>
+          <span class="dc-real-name">Sebastian</span>
+        </div>
+        <p id="dc-username" class="dc-handle">@sebastin.xl</p>
+        <p id="dc-custom-status" class="dc-status-line">Online &bull; Open for Discord Projects</p>
+
+        <div class="dc-meta-list">
+          <div class="dc-meta-item">
+            <span class="meta-k">Age</span>
+            <span class="meta-v">21 Years Old</span>
+          </div>
+          <div class="dc-meta-item">
+            <span class="meta-k">Education</span>
+            <span class="meta-v">3rd Yr Medical Science (Biotech Eng.)</span>
+          </div>
+          <div class="dc-meta-item">
+            <span class="meta-k">Experience</span>
+            <span class="meta-v">8+ Years on Discord</span>
+          </div>
+          <div class="dc-meta-item">
+            <span class="meta-k">Timezone</span>
+            <span class="meta-v" id="ist-clock">IST (India, UTC+5:30)</span>
+          </div>
+        </div>
+
+        <div class="dc-actions">
+          <button id="copy-discord-main" class="btn-primary">Copy @sebastin.xl</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script src="app.js"></script>
 </body>
