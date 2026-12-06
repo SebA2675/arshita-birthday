@@ -175,7 +175,7 @@ function spawnCharacterParticles() {
   const img = new Image();
   img.onload = () => {
     const off = document.createElement('canvas');
-    const sampleW = 190;
+    const sampleW = 220;
     const sampleH = Math.round((img.height / img.width) * sampleW);
     off.width = sampleW;
     off.height = sampleH;
@@ -184,30 +184,30 @@ function spawnCharacterParticles() {
     const data = o.getImageData(0, 0, sampleW, sampleH).data;
 
     const targets = [];
-    const drawH = Math.min(canvas.height * 0.78, canvas.width * 0.68);
+    const drawH = Math.min(canvas.height * 0.88, canvas.width * 0.78);
     const drawW = drawH * (img.width / img.height);
-    const offsetX = canvas.width / 2 - drawW / 2 + (window.innerWidth > 680 ? 28 : 0);
-    const offsetY = canvas.height * 0.52 - drawH / 2;
+    const offsetX = canvas.width / 2 - drawW / 2 + (window.innerWidth > 680 ? 24 : 0);
+    const offsetY = canvas.height * 0.48 - drawH / 2;
 
     for (let y = 0; y < sampleH; y += 2) {
       for (let x = 0; x < sampleW; x += 2) {
         const idx = (y * sampleW + x) * 4;
         const a = data[idx + 3];
-        if (a < 110) continue;
+        if (a < 35) continue;
 
-        const r = data[idx];
-        const g = data[idx + 1];
-        const b = data[idx + 2];
+        // Boost contrast slightly so golden mane & amber eyes pop on black
+        const r = Math.min(255, Math.round(data[idx] * 1.12));
+        const g = Math.min(255, Math.round(data[idx + 1] * 1.06));
+        const b = Math.min(255, Math.round(data[idx + 2] * 0.96));
         const lum = 0.299 * r + 0.587 * g + 0.114 * b;
 
-        // Halftone stipple: keep outlines/hair/jacket contour + bright facial features
-        const isDarkFeature = lum < 55;
-        const density = isDarkFeature ? 0.52 : (lum / 255) * 0.9 + 0.2;
-        if (Math.random() < density) {
+        const alphaFactor = a / 255;
+        if (Math.random() < alphaFactor * (0.45 + (lum / 255) * 0.55)) {
           targets.push({
             x: offsetX + (x / sampleW) * drawW,
             y: offsetY + (y / sampleH) * drawH,
-            alpha: isDarkFeature ? 0.42 : Math.min(0.95, (lum / 255) * 0.8 + 0.22)
+            color: `rgb(${r}, ${g}, ${b})`,
+            alpha: Math.min(0.95, alphaFactor * (0.35 + (lum / 255) * 0.65))
           });
         }
       }
@@ -221,13 +221,14 @@ function spawnCharacterParticles() {
       ty: t.y,
       vx: 0,
       vy: 0,
-      size: Math.random() * 1.3 + 0.75,
+      size: Math.random() * 1.45 + 0.9,
+      color: t.color,
       alpha: t.alpha,
       isChar: true
     }));
     particles = [...stars, ...charPts];
   };
-  img.src = 'character.png';
+  img.src = 'lion.png';
 }
 
 function renderParticles() {
@@ -237,10 +238,10 @@ function renderParticles() {
       const dx = p.x - mouse.x;
       const dy = p.y - mouse.y;
       const dist = Math.hypot(dx, dy);
-      if (dist < 85 && dist > 0) {
-        const f = (85 - dist) / 85;
-        p.vx += (dx / dist) * f * 2.4;
-        p.vy += (dy / dist) * f * 2.4;
+      if (dist < 90 && dist > 0) {
+        const f = (90 - dist) / 90;
+        p.vx += (dx / dist) * f * 2.5;
+        p.vy += (dy / dist) * f * 2.5;
       }
       p.vx += (p.tx - p.x) * 0.075;
       p.vy += (p.ty - p.y) * 0.075;
@@ -257,7 +258,7 @@ function renderParticles() {
       if (p.y > canvas.height) p.y = 0;
     }
     ctx.globalAlpha = p.alpha;
-    ctx.fillStyle = '#e5e7eb';
+    ctx.fillStyle = p.color || '#e5e7eb';
     ctx.fillRect(p.x, p.y, p.size, p.size);
   }
   ctx.globalAlpha = 1;
