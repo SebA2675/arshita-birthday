@@ -359,7 +359,9 @@ function spawnCharacterParticles() {
           targets.push({
             x: offsetX + (x / sampleW) * drawW,
             y: offsetY + (y / sampleH) * drawH,
+            r, g, b,
             color: `rgb(${r}, ${g}, ${b})`,
+            darkColor: `rgb(${Math.round(r * 0.26)}, ${Math.round(g * 0.2)}, ${Math.round(b * 0.15)})`,
             alpha: Math.min(0.95, alphaFactor * (0.35 + (lum / 255) * 0.65))
           });
         }
@@ -376,6 +378,7 @@ function spawnCharacterParticles() {
       vy: 0,
       size: Math.random() * 1.45 + 0.9,
       color: t.color,
+      darkColor: t.darkColor,
       alpha: t.alpha,
       isChar: true
     }));
@@ -410,8 +413,11 @@ function renderParticles() {
       if (p.y < 0) p.y = canvas.height;
       if (p.y > canvas.height) p.y = 0;
     }
-    ctx.globalAlpha = p.alpha;
-    ctx.fillStyle = p.color || (document.body.classList.contains('home-cream') ? '#475569' : '#e5e7eb');
+    const isCream = document.body.classList.contains('home-cream');
+    ctx.globalAlpha = isCream && p.isChar ? Math.min(1, p.alpha * 1.25) : p.alpha;
+    ctx.fillStyle = p.isChar
+      ? (isCream ? p.darkColor : p.color)
+      : (isCream ? '#475569' : '#e5e7eb');
     ctx.fillRect(p.x, p.y, p.size, p.size);
   }
   ctx.globalAlpha = 1;
