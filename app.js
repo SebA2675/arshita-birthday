@@ -700,7 +700,10 @@ function renderWater() {
   waterCanvas.style.opacity = String(hazeOpacity);
 
   if (smoothScroll > 0.55) {
-    stageAbout.classList.add('visible');
+    if (!stageAbout.classList.contains('visible')) {
+      stageAbout.classList.add('visible');
+      animateStatCounters();
+    }
   } else {
     stageAbout.classList.remove('visible');
   }
@@ -708,6 +711,24 @@ function renderWater() {
   requestAnimationFrame(renderWater);
 }
 renderWater();
+
+function animateStatCounters() {
+  document.querySelectorAll('.stat-num').forEach((el) => {
+    const target = parseFloat(el.dataset.target || '0');
+    const decimals = parseInt(el.dataset.decimals || '0', 10);
+    const suffix = el.dataset.suffix || '';
+    const obj = { val: 0 };
+    gsap.killTweensOf(obj);
+    gsap.to(obj, {
+      val: target,
+      duration: 1.4,
+      ease: 'power3.out',
+      onUpdate: () => {
+        el.textContent = obj.val.toFixed(decimals) + suffix;
+      }
+    });
+  });
+}
 
 document.querySelector('[data-jump="about"]').addEventListener('click', () => {
   switchView('home');
