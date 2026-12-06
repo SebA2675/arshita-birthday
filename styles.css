@@ -388,8 +388,172 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 820px;
+  max-width: 980px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Executive About Me Box (Reference Style) */
+.about-box {
+  display: grid;
+  grid-template-columns: 1fr 290px;
+  gap: 28px;
+  align-items: center;
+  padding: 28px 30px;
+  border-radius: 26px;
+  background: linear-gradient(145deg, rgba(16, 19, 32, 0.88), rgba(10, 12, 22, 0.94));
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(167, 139, 250, 0.22);
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.about-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.ab-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+}
+.ab-pill-gold { color: #fde68a; border-color: rgba(251, 191, 36, 0.28); background: rgba(251, 191, 36, 0.08); }
+.ab-pill-green { color: #86efac; border-color: rgba(34, 197, 94, 0.3); background: rgba(34, 197, 94, 0.1); }
+.ab-dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px #22c55e; }
+
+.about-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #a5b4fc;
+  margin: -6px 0 14px;
+}
+
+.about-box-right {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ab-stats-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.ab-stat-tile {
+  padding: 16px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.ab-stat-tile strong {
   display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.75rem;
+  font-weight: 900;
+  line-height: 1.1;
+  background: linear-gradient(180deg, #ffffff, #c4b5fd);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ab-stat-tile span {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.ab-cta-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 10px 10px 18px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #090b12;
+  font-size: 0.84rem;
+  font-weight: 700;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.ab-cta-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(255, 255, 255, 0.2); }
+.ab-cta-arrow {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #0b0d14;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 0.95rem;
+}
+
+/* 3-Row Moving Server Icons Marquee */
+.server-marquee-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.marquee-row {
+  display: flex;
+  overflow: hidden;
+}
+.marquee-track {
+  display: flex;
+  gap: 10px;
+  width: max-content;
+}
+.marquee-left .marquee-track { animation: marqueeL 26s linear infinite; }
+.marquee-right .marquee-track { animation: marqueeR 30s linear infinite; }
+.marquee-left-slow .marquee-track { animation: marqueeL 34s linear infinite; }
+.server-marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+
+@keyframes marqueeL {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes marqueeR {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.srv-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 14px 7px 8px;
+  border-radius: 999px;
+  background: rgba(16, 20, 34, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  white-space: nowrap;
+}
+.srv-ico {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.66rem;
+  font-weight: 800;
+  color: #fff;
+  background: var(--c, #5865f2);
 }
 
 .pillars-grid {
@@ -781,6 +945,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 /* ==================== RESPONSIVE ==================== */
 @media (max-width: 960px) {
   .about-grid { max-width: 560px; }
+  .about-box { grid-template-columns: 1fr; padding: 22px; }
   .pillars-grid { grid-template-columns: 1fr; }
   .stage-about { align-items: flex-start; padding: 84px 20px 32px 104px; }
 }
