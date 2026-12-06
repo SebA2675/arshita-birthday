@@ -171,132 +171,63 @@ function initStars(count = 240) {
   }
 }
 
-function generateCharacterTargets() {
-  // Draws a sharp stylized suited/hooded character silhouette & rim-light portrait offscreen
-  const w = 220;
-  const h = 240;
-  const off = document.createElement('canvas');
-  off.width = w;
-  off.height = h;
-  const o = off.getContext('2d');
+function spawnCharacterParticles() {
+  const img = new Image();
+  img.onload = () => {
+    const off = document.createElement('canvas');
+    const sampleW = 190;
+    const sampleH = Math.round((img.height / img.width) * sampleW);
+    off.width = sampleW;
+    off.height = sampleH;
+    const o = off.getContext('2d');
+    o.drawImage(img, 0, 0, sampleW, sampleH);
+    const data = o.getImageData(0, 0, sampleW, sampleH).data;
 
-  o.clearRect(0, 0, w, h);
+    const targets = [];
+    const drawH = Math.min(canvas.height * 0.78, canvas.width * 0.68);
+    const drawW = drawH * (img.width / img.height);
+    const offsetX = canvas.width / 2 - drawW / 2 + (window.innerWidth > 680 ? 28 : 0);
+    const offsetY = canvas.height * 0.52 - drawH / 2;
 
-  // Shoulders & Suit/Jacket
-  const suitGrad = o.createLinearGradient(0, 120, 0, h);
-  suitGrad.addColorStop(0, '#94a3b8');
-  suitGrad.addColorStop(0.5, '#334155');
-  suitGrad.addColorStop(1, '#0f172a');
-  o.fillStyle = suitGrad;
-  o.beginPath();
-  o.moveTo(22, h);
-  o.quadraticCurveTo(32, 152, 74, 140);
-  o.lineTo(146, 140);
-  o.quadraticCurveTo(188, 152, 198, h);
-  o.closePath();
-  o.fill();
+    for (let y = 0; y < sampleH; y += 2) {
+      for (let x = 0; x < sampleW; x += 2) {
+        const idx = (y * sampleW + x) * 4;
+        const a = data[idx + 3];
+        if (a < 110) continue;
 
-  // Crisp White Shirt V-Neck & Tie/Collar
-  o.fillStyle = '#f8fafc';
-  o.beginPath();
-  o.moveTo(86, 140);
-  o.lineTo(110, 206);
-  o.lineTo(134, 140);
-  o.closePath();
-  o.fill();
+        const r = data[idx];
+        const g = data[idx + 1];
+        const b = data[idx + 2];
+        const lum = 0.299 * r + 0.587 * g + 0.114 * b;
 
-  // Suit Lapels (bright rim edge)
-  o.strokeStyle = '#e2e8f0';
-  o.lineWidth = 3;
-  o.beginPath();
-  o.moveTo(76, 142);
-  o.lineTo(106, 204);
-  o.moveTo(144, 142);
-  o.lineTo(114, 204);
-  o.stroke();
-
-  // Neck
-  o.fillStyle = '#cbd5e1';
-  o.fillRect(96, 114, 28, 34);
-
-  // Face / Jawline (lit from top-front like studio portrait)
-  const faceGrad = o.createRadialGradient(110, 80, 6, 110, 88, 46);
-  faceGrad.addColorStop(0, '#ffffff');
-  faceGrad.addColorStop(0.55, '#cbd5e1');
-  faceGrad.addColorStop(1, '#334155');
-  o.fillStyle = faceGrad;
-  o.beginPath();
-  o.moveTo(82, 68);
-  o.quadraticCurveTo(80, 108, 110, 124);
-  o.quadraticCurveTo(140, 108, 138, 68);
-  o.quadraticCurveTo(138, 38, 110, 38);
-  o.quadraticCurveTo(82, 38, 82, 68);
-  o.closePath();
-  o.fill();
-
-  // Stylized Anime/Tech Hair Silhouette
-  const hairGrad = o.createLinearGradient(75, 22, 145, 95);
-  hairGrad.addColorStop(0, '#f8fafc');
-  hairGrad.addColorStop(0.45, '#64748b');
-  hairGrad.addColorStop(1, '#1e293b');
-  o.fillStyle = hairGrad;
-  o.beginPath();
-  o.moveTo(74, 78);
-  o.quadraticCurveTo(70, 34, 110, 24);
-  o.quadraticCurveTo(150, 34, 146, 78);
-  o.lineTo(140, 64);
-  o.lineTo(128, 76);
-  o.lineTo(118, 58);
-  o.lineTo(104, 78);
-  o.lineTo(94, 60);
-  o.lineTo(80, 74);
-  o.closePath();
-  o.fill();
-
-  // Glowing Visor / Eyes highlight
-  o.fillStyle = '#ffffff';
-  o.fillRect(93, 79, 10, 3.5);
-  o.fillRect(117, 79, 10, 3.5);
-
-  const data = o.getImageData(0, 0, w, h).data;
-  const targets = [];
-  const scale = Math.min(canvas.width, canvas.height) * 0.00285;
-  const offsetX = canvas.width / 2 - (w * scale) / 2 + (window.innerWidth > 680 ? 30 : 0);
-  const offsetY = canvas.height * 0.44 - (h * scale) / 2;
-
-  for (let y = 0; y < h; y += 3) {
-    for (let x = 0; x < w; x += 3) {
-      const idx = (y * w + x) * 4;
-      const a = data[idx + 3];
-      const lum = 0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2];
-      // Probability-based stipple density for authentic halftone look
-      if (a > 80 && Math.random() < (lum / 255) * 0.92 + 0.12) {
-        targets.push({
-          x: offsetX + x * scale,
-          y: offsetY + y * scale,
-          alpha: Math.min(0.95, (lum / 255) * 0.85 + 0.15)
-        });
+        // Halftone stipple: keep outlines/hair/jacket contour + bright facial features
+        const isDarkFeature = lum < 55;
+        const density = isDarkFeature ? 0.52 : (lum / 255) * 0.9 + 0.2;
+        if (Math.random() < density) {
+          targets.push({
+            x: offsetX + (x / sampleW) * drawW,
+            y: offsetY + (y / sampleH) * drawH,
+            alpha: isDarkFeature ? 0.42 : Math.min(0.95, (lum / 255) * 0.8 + 0.22)
+          });
+        }
       }
     }
-  }
-  return targets;
-}
 
-function spawnCharacterParticles() {
-  const targets = generateCharacterTargets();
-  const stars = particles.filter((p) => !p.isChar).slice(0, 220);
-  const charPts = targets.map((t) => ({
-    x: canvas.width / 2 + (Math.random() - 0.5) * canvas.width * 0.9,
-    y: canvas.height / 2 + (Math.random() - 0.5) * canvas.height * 0.9,
-    tx: t.x,
-    ty: t.y,
-    vx: 0,
-    vy: 0,
-    size: Math.random() * 1.15 + 0.65,
-    alpha: t.alpha,
-    isChar: true
-  }));
-  particles = [...stars, ...charPts];
+    const stars = particles.filter((p) => !p.isChar).slice(0, 220);
+    const charPts = targets.map((t) => ({
+      x: canvas.width / 2 + (Math.random() - 0.5) * canvas.width * 0.95,
+      y: canvas.height / 2 + (Math.random() - 0.5) * canvas.height * 0.95,
+      tx: t.x,
+      ty: t.y,
+      vx: 0,
+      vy: 0,
+      size: Math.random() * 1.3 + 0.75,
+      alpha: t.alpha,
+      isChar: true
+    }));
+    particles = [...stars, ...charPts];
+  };
+  img.src = 'character.png';
 }
 
 function renderParticles() {
