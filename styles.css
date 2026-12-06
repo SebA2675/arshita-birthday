@@ -216,8 +216,34 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 }
 .top-bar.visible { opacity: 1; }
 .top-brand { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.82rem; letter-spacing: 0.18em; color: rgba(255, 255, 255, 0.85); }
-.top-jump { font-size: 0.78rem; font-weight: 600; color: rgba(255, 255, 255, 0.72); padding: 7px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); backdrop-filter: blur(10px); }
-.top-jump:hover { color: #fff; background: rgba(255, 255, 255, 0.14); }
+.top-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.84);
+  padding: 5px 6px 5px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(12px);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.top-jump:hover { color: #fff; background: rgba(255, 255, 255, 0.14); border-color: rgba(56, 189, 248, 0.45); }
+.top-jump-ico {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--cyan);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+}
+.top-jump.up .top-jump-ico {
+  transform: rotate(180deg);
+}
 
 /* ==================== HOME SCROLL + VIDEO 1 INTRO ==================== */
 .home-scroll { width: 100%; height: 100%; overflow-y: auto; overflow-x: hidden; scroll-behavior: smooth; }
