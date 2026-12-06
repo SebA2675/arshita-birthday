@@ -157,163 +157,60 @@
           <div id="stage-about" class="stage-about">
             <canvas id="about-grid-canvas" class="about-grid-canvas" aria-hidden="true"></canvas>
             <div class="about-grid">
-              <!-- Executive Glass Box (Reference Style) -->
-              <div class="about-box">
-                <div class="about-box-left">
-                  <div class="about-pills">
-                    <span class="ab-pill ab-pill-gold">&#9733; 8+ Years Experience</span>
-                    <span class="ab-pill ab-pill-green"><span class="ab-dot"></span> Open for Work</span>
-                    <span class="ab-pill">IST &bull; India</span>
-                  </div>
-                  <h2 class="about-heading">Hey, I’m <span class="accent-gradient">Sebastian (SEB).</span></h2>
-                  <div class="about-kicker">SERVER ARCHITECT &bull; BOT DEVELOPER &bull; COMMUNITY &amp; STAFF MANAGER</div>
-                  <p class="about-bio">
-                    I’m a 21-year-old 3rd-year Medical Science &amp; Biotech Engineering student from India. I build and scale communities using clear strategies and professional moderation frameworks, creating organized systems from server architecture and custom bots to UI design that keep members engaged and staff teams working efficiently.
-                  </p>
-                </div>
-
-                <div class="about-box-right">
-                  <div class="ab-stats-pair">
-                    <div class="ab-stat-tile">
-                      <strong>8+</strong>
-                      <span>YEARS DISCORD</span>
-                    </div>
-                    <div class="ab-stat-tile">
-                      <strong>6</strong>
-                      <span>CORE ROLES</span>
-                    </div>
-                  </div>
-                  <button id="about-open-discord" class="ab-cta-btn" type="button">
-                    <span>Open Discord profile</span>
-                    <span class="ab-cta-arrow">&#8599;</span>
-                  </button>
+              <!-- LEFT: Single-Line Vertical Server Panel (Icon + Name) -->
+              <div class="server-panel-left" aria-label="Communities Worked With">
+                <div class="v-marquee-track">
+                  <div class="srv-row"><img src="servers/s3.png" alt="9Nation" /><span>9Nation</span></div>
+                  <div class="srv-row"><img src="servers/s4.png" alt="StaffCord" /><span>StaffCord</span></div>
+                  <div class="srv-row"><img src="servers/s7.png" alt="Anime Contenders X" /><span>Anime Contenders X</span></div>
+                  <div class="srv-row"><img src="servers/s1.png" alt="Saytales" /><span>Saytales</span></div>
+                  <div class="srv-row"><img src="servers/s2.jpg" alt="Anime Journey X" /><span>Anime Journey X</span></div>
+                  <div class="srv-row"><img src="servers/s5.png" alt="Management Utilities" /><span>Management Utilities</span></div>
+                  <div class="srv-row"><img src="servers/s6.png" alt="Mythic" /><span>Mythic</span></div>
+                  <div class="srv-row"><img src="servers/s8.png" alt="UCX Games" /><span>UCX Games</span></div>
+                  <div class="srv-row"><img src="servers/s9.png" alt="Manhwa Heroes" /><span>Manhwa Heroes</span></div>
+                  <div class="srv-row"><img src="servers/s10.png" alt="Anime World" /><span>Anime World</span></div>
+                  <div class="srv-row"><img src="servers/s11.png" alt="Grow a Ore" /><span>Grow a Ore</span></div>
+                  <div class="srv-row"><img src="servers/s12.png" alt="Anime Void" /><span>Anime Void</span></div>
+                  <div class="srv-row"><img src="servers/s13.png" alt="Mining Pioneers" /><span>Mining Pioneers</span></div>
+                  <div class="srv-row"><img src="servers/s14.jpg" alt="Anime Breaker" /><span>Anime Breaker</span></div>
+                  <div class="srv-row"><img src="servers/s15.png" alt="Anime Phantom" /><span>Anime Phantom</span></div>
+                  <div class="srv-row"><img src="servers/s16.png" alt="+1 Slap for Animals" /><span>+1 Slap for Animals</span></div>
+                  <div class="srv-row"><img src="servers/s17.jpg" alt="CLT Games" /><span>CLT Games</span></div>
+                  <div class="srv-row"><img src="servers/s18.jpg" alt="CL Games" /><span>CL Games</span></div>
+                  <!-- Duplicate for seamless loop -->
+                  <div class="srv-row"><img src="servers/s3.png" alt="9Nation" /><span>9Nation</span></div>
+                  <div class="srv-row"><img src="servers/s4.png" alt="StaffCord" /><span>StaffCord</span></div>
+                  <div class="srv-row"><img src="servers/s7.png" alt="Anime Contenders X" /><span>Anime Contenders X</span></div>
+                  <div class="srv-row"><img src="servers/s1.png" alt="Saytales" /><span>Saytales</span></div>
+                  <div class="srv-row"><img src="servers/s2.jpg" alt="Anime Journey X" /><span>Anime Journey X</span></div>
+                  <div class="srv-row"><img src="servers/s5.png" alt="Management Utilities" /><span>Management Utilities</span></div>
+                  <div class="srv-row"><img src="servers/s6.png" alt="Mythic" /><span>Mythic</span></div>
+                  <div class="srv-row"><img src="servers/s8.png" alt="UCX Games" /><span>UCX Games</span></div>
+                  <div class="srv-row"><img src="servers/s9.png" alt="Manhwa Heroes" /><span>Manhwa Heroes</span></div>
+                  <div class="srv-row"><img src="servers/s10.png" alt="Anime World" /><span>Anime World</span></div>
+                  <div class="srv-row"><img src="servers/s11.png" alt="Grow a Ore" /><span>Grow a Ore</span></div>
+                  <div class="srv-row"><img src="servers/s12.png" alt="Anime Void" /><span>Anime Void</span></div>
+                  <div class="srv-row"><img src="servers/s13.png" alt="Mining Pioneers" /><span>Mining Pioneers</span></div>
+                  <div class="srv-row"><img src="servers/s14.jpg" alt="Anime Breaker" /><span>Anime Breaker</span></div>
+                  <div class="srv-row"><img src="servers/s15.png" alt="Anime Phantom" /><span>Anime Phantom</span></div>
+                  <div class="srv-row"><img src="servers/s16.png" alt="+1 Slap for Animals" /><span>+1 Slap for Animals</span></div>
+                  <div class="srv-row"><img src="servers/s17.jpg" alt="CLT Games" /><span>CLT Games</span></div>
+                  <div class="srv-row"><img src="servers/s18.jpg" alt="CL Games" /><span>CL Games</span></div>
                 </div>
               </div>
 
-              <!-- 3-Row Moving Server Icons Marquee (18 Real Servers) -->
-              <div class="server-marquee-wrap" aria-label="Communities Worked With">
-                <div class="marquee-row marquee-left">
-                  <div class="marquee-track">
-                    <div class="srv-tile" title="Saytales"><img src="servers/s1.png" alt="Saytales" /></div>
-                    <div class="srv-tile" title="Anime Journey X"><img src="servers/s2.jpg" alt="Anime Journey X" /></div>
-                    <div class="srv-tile" title="9Nation"><img src="servers/s3.png" alt="9Nation" /></div>
-                    <div class="srv-tile" title="StaffCord"><img src="servers/s4.png" alt="StaffCord" /></div>
-                    <div class="srv-tile" title="Management Utilities"><img src="servers/s5.png" alt="Management Utilities" /></div>
-                    <div class="srv-tile" title="Mythic"><img src="servers/s6.png" alt="Mythic" /></div>
-                    <div class="srv-tile" title="Anime Contenders X"><img src="servers/s7.png" alt="Anime Contenders X" /></div>
-                    <div class="srv-tile" title="UCX Games"><img src="servers/s8.png" alt="UCX Games" /></div>
-                    <div class="srv-tile" title="Manhwa Heroes"><img src="servers/s9.png" alt="Manhwa Heroes" /></div>
-                    <div class="srv-tile" title="Anime World"><img src="servers/s10.png" alt="Anime World" /></div>
-                    <div class="srv-tile" title="Grow a Ore"><img src="servers/s11.png" alt="Grow a Ore" /></div>
-                    <div class="srv-tile" title="Anime Void"><img src="servers/s12.png" alt="Anime Void" /></div>
-                    <div class="srv-tile" title="Mining Pioneers"><img src="servers/s13.png" alt="Mining Pioneers" /></div>
-                    <div class="srv-tile" title="Anime Breaker"><img src="servers/s14.jpg" alt="Anime Breaker" /></div>
-                    <div class="srv-tile" title="Anime Phantom"><img src="servers/s15.png" alt="Anime Phantom" /></div>
-                    <div class="srv-tile" title="+1 Slap for Animals"><img src="servers/s16.png" alt="+1 Slap for Animals" /></div>
-                    <div class="srv-tile" title="CLT Games"><img src="servers/s17.jpg" alt="CLT Games" /></div>
-                    <div class="srv-tile" title="CL Games"><img src="servers/s18.jpg" alt="CL Games" /></div>
-                    <div class="srv-tile" title="Saytales"><img src="servers/s1.png" alt="Saytales" /></div>
-                    <div class="srv-tile" title="Anime Journey X"><img src="servers/s2.jpg" alt="Anime Journey X" /></div>
-                    <div class="srv-tile" title="9Nation"><img src="servers/s3.png" alt="9Nation" /></div>
-                    <div class="srv-tile" title="StaffCord"><img src="servers/s4.png" alt="StaffCord" /></div>
-                    <div class="srv-tile" title="Management Utilities"><img src="servers/s5.png" alt="Management Utilities" /></div>
-                    <div class="srv-tile" title="Mythic"><img src="servers/s6.png" alt="Mythic" /></div>
-                    <div class="srv-tile" title="Anime Contenders X"><img src="servers/s7.png" alt="Anime Contenders X" /></div>
-                    <div class="srv-tile" title="UCX Games"><img src="servers/s8.png" alt="UCX Games" /></div>
-                    <div class="srv-tile" title="Manhwa Heroes"><img src="servers/s9.png" alt="Manhwa Heroes" /></div>
-                    <div class="srv-tile" title="Anime World"><img src="servers/s10.png" alt="Anime World" /></div>
-                    <div class="srv-tile" title="Grow a Ore"><img src="servers/s11.png" alt="Grow a Ore" /></div>
-                    <div class="srv-tile" title="Anime Void"><img src="servers/s12.png" alt="Anime Void" /></div>
-                    <div class="srv-tile" title="Mining Pioneers"><img src="servers/s13.png" alt="Mining Pioneers" /></div>
-                    <div class="srv-tile" title="Anime Breaker"><img src="servers/s14.jpg" alt="Anime Breaker" /></div>
-                    <div class="srv-tile" title="Anime Phantom"><img src="servers/s15.png" alt="Anime Phantom" /></div>
-                    <div class="srv-tile" title="+1 Slap for Animals"><img src="servers/s16.png" alt="+1 Slap for Animals" /></div>
-                    <div class="srv-tile" title="CLT Games"><img src="servers/s17.jpg" alt="CLT Games" /></div>
-                    <div class="srv-tile" title="CL Games"><img src="servers/s18.jpg" alt="CL Games" /></div>
-                  </div>
-                </div>
-
-                <div class="marquee-row marquee-right">
-                  <div class="marquee-track">
-                    <div class="srv-tile" title="StaffCord"><img src="servers/s4.png" alt="StaffCord" /></div>
-                    <div class="srv-tile" title="Mining Pioneers"><img src="servers/s13.png" alt="Mining Pioneers" /></div>
-                    <div class="srv-tile" title="Anime Void"><img src="servers/s12.png" alt="Anime Void" /></div>
-                    <div class="srv-tile" title="CLT Games"><img src="servers/s17.jpg" alt="CLT Games" /></div>
-                    <div class="srv-tile" title="UCX Games"><img src="servers/s8.png" alt="UCX Games" /></div>
-                    <div class="srv-tile" title="Anime Phantom"><img src="servers/s15.png" alt="Anime Phantom" /></div>
-                    <div class="srv-tile" title="Saytales"><img src="servers/s1.png" alt="Saytales" /></div>
-                    <div class="srv-tile" title="Anime World"><img src="servers/s10.png" alt="Anime World" /></div>
-                    <div class="srv-tile" title="Anime Breaker"><img src="servers/s14.jpg" alt="Anime Breaker" /></div>
-                    <div class="srv-tile" title="Mythic"><img src="servers/s6.png" alt="Mythic" /></div>
-                    <div class="srv-tile" title="9Nation"><img src="servers/s3.png" alt="9Nation" /></div>
-                    <div class="srv-tile" title="+1 Slap for Animals"><img src="servers/s16.png" alt="+1 Slap for Animals" /></div>
-                    <div class="srv-tile" title="Manhwa Heroes"><img src="servers/s9.png" alt="Manhwa Heroes" /></div>
-                    <div class="srv-tile" title="Management Utilities"><img src="servers/s5.png" alt="Management Utilities" /></div>
-                    <div class="srv-tile" title="CL Games"><img src="servers/s18.jpg" alt="CL Games" /></div>
-                    <div class="srv-tile" title="Anime Contenders X"><img src="servers/s7.png" alt="Anime Contenders X" /></div>
-                    <div class="srv-tile" title="Grow a Ore"><img src="servers/s11.png" alt="Grow a Ore" /></div>
-                    <div class="srv-tile" title="Anime Journey X"><img src="servers/s2.jpg" alt="Anime Journey X" /></div>
-                    <div class="srv-tile" title="StaffCord"><img src="servers/s4.png" alt="StaffCord" /></div>
-                    <div class="srv-tile" title="Mining Pioneers"><img src="servers/s13.png" alt="Mining Pioneers" /></div>
-                    <div class="srv-tile" title="Anime Void"><img src="servers/s12.png" alt="Anime Void" /></div>
-                    <div class="srv-tile" title="CLT Games"><img src="servers/s17.jpg" alt="CLT Games" /></div>
-                    <div class="srv-tile" title="UCX Games"><img src="servers/s8.png" alt="UCX Games" /></div>
-                    <div class="srv-tile" title="Anime Phantom"><img src="servers/s15.png" alt="Anime Phantom" /></div>
-                    <div class="srv-tile" title="Saytales"><img src="servers/s1.png" alt="Saytales" /></div>
-                    <div class="srv-tile" title="Anime World"><img src="servers/s10.png" alt="Anime World" /></div>
-                    <div class="srv-tile" title="Anime Breaker"><img src="servers/s14.jpg" alt="Anime Breaker" /></div>
-                    <div class="srv-tile" title="Mythic"><img src="servers/s6.png" alt="Mythic" /></div>
-                    <div class="srv-tile" title="9Nation"><img src="servers/s3.png" alt="9Nation" /></div>
-                    <div class="srv-tile" title="+1 Slap for Animals"><img src="servers/s16.png" alt="+1 Slap for Animals" /></div>
-                    <div class="srv-tile" title="Manhwa Heroes"><img src="servers/s9.png" alt="Manhwa Heroes" /></div>
-                    <div class="srv-tile" title="Management Utilities"><img src="servers/s5.png" alt="Management Utilities" /></div>
-                    <div class="srv-tile" title="CL Games"><img src="servers/s18.jpg" alt="CL Games" /></div>
-                    <div class="srv-tile" title="Anime Contenders X"><img src="servers/s7.png" alt="Anime Contenders X" /></div>
-                    <div class="srv-tile" title="Grow a Ore"><img src="servers/s11.png" alt="Grow a Ore" /></div>
-                    <div class="srv-tile" title="Anime Journey X"><img src="servers/s2.jpg" alt="Anime Journey X" /></div>
-                  </div>
-                </div>
-
-                <div class="marquee-row marquee-left-slow">
-                  <div class="marquee-track">
-                    <div class="srv-tile" title="Anime Contenders X"><img src="servers/s7.png" alt="Anime Contenders X" /></div>
-                    <div class="srv-tile" title="CL Games"><img src="servers/s18.jpg" alt="CL Games" /></div>
-                    <div class="srv-tile" title="9Nation"><img src="servers/s3.png" alt="9Nation" /></div>
-                    <div class="srv-tile" title="Anime Breaker"><img src="servers/s14.jpg" alt="Anime Breaker" /></div>
-                    <div class="srv-tile" title="Manhwa Heroes"><img src="servers/s9.png" alt="Manhwa Heroes" /></div>
-                    <div class="srv-tile" title="Grow a Ore"><img src="servers/s11.png" alt="Grow a Ore" /></div>
-                    <div class="srv-tile" title="+1 Slap for Animals"><img src="servers/s16.png" alt="+1 Slap for Animals" /></div>
-                    <div class="srv-tile" title="Anime Journey X"><img src="servers/s2.jpg" alt="Anime Journey X" /></div>
-                    <div class="srv-tile" title="StaffCord"><img src="servers/s4.png" alt="StaffCord" /></div>
-                    <div class="srv-tile" title="Mining Pioneers"><img src="servers/s13.png" alt="Mining Pioneers" /></div>
-                    <div class="srv-tile" title="Anime Void"><img src="servers/s12.png" alt="Anime Void" /></div>
-                    <div class="srv-tile" title="Management Utilities"><img src="servers/s5.png" alt="Management Utilities" /></div>
-                    <div class="srv-tile" title="CLT Games"><img src="servers/s17.jpg" alt="CLT Games" /></div>
-                    <div class="srv-tile" title="Saytales"><img src="servers/s1.png" alt="Saytales" /></div>
-                    <div class="srv-tile" title="Anime World"><img src="servers/s10.png" alt="Anime World" /></div>
-                    <div class="srv-tile" title="Anime Phantom"><img src="servers/s15.png" alt="Anime Phantom" /></div>
-                    <div class="srv-tile" title="UCX Games"><img src="servers/s8.png" alt="UCX Games" /></div>
-                    <div class="srv-tile" title="Mythic"><img src="servers/s6.png" alt="Mythic" /></div>
-                    <div class="srv-tile" title="Anime Contenders X"><img src="servers/s7.png" alt="Anime Contenders X" /></div>
-                    <div class="srv-tile" title="CL Games"><img src="servers/s18.jpg" alt="CL Games" /></div>
-                    <div class="srv-tile" title="9Nation"><img src="servers/s3.png" alt="9Nation" /></div>
-                    <div class="srv-tile" title="Anime Breaker"><img src="servers/s14.jpg" alt="Anime Breaker" /></div>
-                    <div class="srv-tile" title="Manhwa Heroes"><img src="servers/s9.png" alt="Manhwa Heroes" /></div>
-                    <div class="srv-tile" title="Grow a Ore"><img src="servers/s11.png" alt="Grow a Ore" /></div>
-                    <div class="srv-tile" title="+1 Slap for Animals"><img src="servers/s16.png" alt="+1 Slap for Animals" /></div>
-                    <div class="srv-tile" title="Anime Journey X"><img src="servers/s2.jpg" alt="Anime Journey X" /></div>
-                    <div class="srv-tile" title="StaffCord"><img src="servers/s4.png" alt="StaffCord" /></div>
-                    <div class="srv-tile" title="Mining Pioneers"><img src="servers/s13.png" alt="Mining Pioneers" /></div>
-                    <div class="srv-tile" title="Anime Void"><img src="servers/s12.png" alt="Anime Void" /></div>
-                    <div class="srv-tile" title="Management Utilities"><img src="servers/s5.png" alt="Management Utilities" /></div>
-                    <div class="srv-tile" title="CLT Games"><img src="servers/s17.jpg" alt="CLT Games" /></div>
-                    <div class="srv-tile" title="Saytales"><img src="servers/s1.png" alt="Saytales" /></div>
-                    <div class="srv-tile" title="Anime World"><img src="servers/s10.png" alt="Anime World" /></div>
-                    <div class="srv-tile" title="Anime Phantom"><img src="servers/s15.png" alt="Anime Phantom" /></div>
-                    <div class="srv-tile" title="UCX Games"><img src="servers/s8.png" alt="UCX Games" /></div>
-                    <div class="srv-tile" title="Mythic"><img src="servers/s6.png" alt="Mythic" /></div>
-                  </div>
-                </div>
+              <!-- RIGHT: Classy Transparent About Me Box -->
+              <div class="about-box">
+                <span class="section-eyebrow">ABOUT ME</span>
+                <h2 class="about-heading">Hey, I’m <span class="accent-gradient">Sebastian (SEB).</span></h2>
+                <div class="about-kicker">SERVER ARCHITECT &bull; BOT DEVELOPER &bull; COMMUNITY &amp; STAFF MANAGER</div>
+                <p class="about-bio">
+                  I’m a 21-year-old <strong>3rd-year Medical Science &amp; Biotech Engineering student</strong> from India with <strong>8+ years of experience</strong> on Discord, including founding <strong>StaffCord</strong> and leading <strong>9Nation Ent.</strong>
+                </p>
+                <p class="about-bio">
+                  I build and scale communities using clear strategies and professional moderation frameworks. I focus on creating organized systems, from server architecture and custom bots to UI design, that keep members engaged and staff teams working efficiently.
+                </p>
               </div>
             </div>
           </div>
