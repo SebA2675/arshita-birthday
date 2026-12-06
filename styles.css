@@ -204,17 +204,111 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 
 .top-bar {
   position: fixed;
-  top: 24px;
+  top: 0;
   left: 118px;
-  right: 34px;
+  right: 26px;
+  padding-top: 22px;
   z-index: 60;
   display: flex;
   align-items: center;
   justify-content: space-between;
   opacity: 0;
+  pointer-events: none;
   transition: opacity 0.8s ease;
 }
 .top-bar.visible { opacity: 1; }
+.top-bar > * { pointer-events: auto; }
+.top-right-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Hanging Pull-Cord Lamp */
+.lamp-wrap {
+  position: relative;
+  margin-top: -22px;
+}
+.lamp-btn {
+  display: block;
+  color: rgba(255, 255, 255, 0.85);
+  padding: 0 4px;
+  transform-origin: top center;
+  transition: color 0.25s ease, filter 0.25s ease;
+}
+.lamp-btn:hover { color: #fff; filter: drop-shadow(0 0 10px rgba(253, 230, 138, 0.55)); }
+.lamp-bulb {
+  filter: drop-shadow(0 0 8px rgba(253, 230, 138, 0.85));
+  transition: fill 0.3s ease;
+}
+body.home-cream .lamp-btn { color: #1f2937; }
+body.home-cream .lamp-bulb { fill: #f59e0b; }
+
+.about-color-pop {
+  position: absolute;
+  top: 76px;
+  right: 0;
+  width: 196px;
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(12, 16, 28, 0.92);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transform: translateY(-8px) scale(0.95);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 90;
+}
+.about-color-pop.open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+.cp-title {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 9px;
+}
+.cp-swatches {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.cp-swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--sw);
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+.cp-swatch:hover { transform: scale(1.14); }
+.cp-swatch.active { border-color: #38bdf8; box-shadow: 0 0 10px rgba(56, 189, 248, 0.6); }
+
+.cp-custom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.76rem;
+  color: #e2e8f0;
+  cursor: pointer;
+}
+.cp-custom input[type="color"] {
+  width: 28px;
+  height: 22px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+}
 .top-brand { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.82rem; letter-spacing: 0.18em; color: rgba(255, 255, 255, 0.85); }
 .top-jump {
   display: inline-flex;
@@ -256,6 +350,33 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   background: radial-gradient(circle at 50% 45%, #121318 0%, #050505 55%, #020202 100%);
   display: grid;
   place-items: center;
+  transition: background 0.55s ease;
+}
+
+/* Home Cream Theme (Only Black & Cream on Home) */
+body.home-cream .stage-intro {
+  background: radial-gradient(circle at 50% 45%, #fdfaf3 0%, #f5efe2 58%, #eae0cc 100%);
+}
+body.home-cream .intro-char {
+  background: linear-gradient(180deg, #111827 18%, #374151 65%, #6b7280 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+body.home-cream .intro-sub { color: #334155; }
+body.home-cream .top-brand { color: #111827; }
+body.home-cream .top-jump {
+  color: #111827;
+  background: rgba(15, 23, 42, 0.07);
+  border-color: rgba(15, 23, 42, 0.16);
+}
+body.home-cream .top-jump-ico { background: rgba(15, 23, 42, 0.1); color: #0284c7; }
+body.home-cream .scroll-cue { color: rgba(17, 24, 39, 0.6); }
+body.home-cream .scroll-line { background: linear-gradient(180deg, rgba(17, 24, 39, 0.7), transparent); }
+body.home-cream .sidebar {
+  background: rgba(17, 24, 39, 0.78);
+  border-color: rgba(17, 24, 39, 0.24);
 }
 
 #particle-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
@@ -384,6 +505,9 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 
 /* ==================== STAGE 2: ABOUT ME (Clipped & Revealed Inside Water) ==================== */
 .stage-about {
+  --about-top: #0a2d4d;
+  --about-mid: #061c36;
+  --about-bot: #030e1c;
   position: absolute;
   inset: 0;
   z-index: 10;
@@ -392,13 +516,46 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   justify-content: center;
   padding: 80px 36px 36px 118px;
   background:
-    radial-gradient(circle at 75% 20%, rgba(56, 189, 248, 0.16), transparent 55%),
-    linear-gradient(180deg, #0a2d4d 0%, #061c36 45%, #030e1c 100%);
+    radial-gradient(circle at 75% 20%, rgba(255, 255, 255, 0.08), transparent 55%),
+    linear-gradient(180deg, var(--about-top) 0%, var(--about-mid) 48%, var(--about-bot) 100%);
   clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%);
   pointer-events: none;
   overflow-y: auto;
   will-change: clip-path;
+  transition: background 0.45s ease;
 }
+
+/* Auto light-mode contrast if user picks Cream or a bright color on About Me */
+body.about-light .stage-about .about-eyebrow-lg { color: #0284c7; }
+body.about-light .stage-about .about-heading { color: #0f172a; }
+body.about-light .stage-about .about-kicker { color: #4338ca; }
+body.about-light .stage-about .about-bio { color: #334155; }
+body.about-light .stage-about .about-bio strong { color: #0f172a; }
+body.about-light .stage-about .about-box {
+  background: rgba(255, 255, 255, 0.55);
+  border-color: rgba(15, 23, 42, 0.14);
+}
+body.about-light .stage-about .srv-row {
+  background: rgba(255, 255, 255, 0.62);
+  border-color: rgba(15, 23, 42, 0.12);
+}
+body.about-light .stage-about .srv-row span { color: #0f172a; }
+body.about-light .stage-about .stats-strip { border-top-color: rgba(15, 23, 42, 0.15); }
+body.about-light .stage-about .stat-col { border-right-color: rgba(15, 23, 42, 0.12); }
+body.about-light .stage-about .stat-col strong {
+  background: linear-gradient(180deg, #0f172a 30%, #4338ca 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+body.about-light .stage-about .stat-col span { color: #475569; }
+body.about-light .top-brand { color: #0f172a; }
+body.about-light .top-jump {
+  color: #0f172a;
+  background: rgba(15, 23, 42, 0.08);
+  border-color: rgba(15, 23, 42, 0.16);
+}
+body.about-light .lamp-btn { color: #0f172a; }
 .stage-about.visible { pointer-events: auto; }
 
 .about-grid-canvas {
