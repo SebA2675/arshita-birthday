@@ -305,23 +305,44 @@ function playIntro() {
   const tl = gsap.timeline();
   introTl = tl;
 
-  // 1. Crisp white dot pulses & pops (0.38s)
-  tl.to(introDot, { scale: 1.25, duration: 0.22, ease: 'power2.out' })
+  // 1. Glowing white dot drops from top and bounces into center
+  gsap.set(introDot, { display: 'block', y: -260, scale: 0.9, opacity: 0 });
+  tl.to(introDot, { y: 0, opacity: 1, duration: 0.65, ease: 'bounce.out' })
+    .to(introDot, { scale: 1.5, duration: 0.2, ease: 'power2.out' })
     .to(introDot, { scale: 0, opacity: 0, duration: 0.18, ease: 'power2.in' })
     .set(introDot, { display: 'none' })
 
-  // 2. SEBASTIAN snaps in cleanly
+  // 2. 3D spinning metallic letters fly in and lock into SEBASTIAN
     .call(() => {
       const chars = splitChars('SEBASTIAN');
       gsap.fromTo(
         chars,
-        { opacity: 0, scale: 0.68, filter: 'blur(8px)', y: 14 },
-        { opacity: 1, scale: 1, filter: 'blur(0px)', y: 0, duration: 0.52, stagger: 0.025, ease: 'expo.out' }
+        {
+          opacity: 0,
+          z: -280,
+          scale: 0.25,
+          rotationX: () => gsap.utils.random(-120, 120),
+          rotationY: () => gsap.utils.random(-180, 180),
+          x: () => gsap.utils.random(-110, 110),
+          y: () => gsap.utils.random(-80, 80)
+        },
+        {
+          opacity: 1,
+          z: 0,
+          scale: 1,
+          rotationX: 0,
+          rotationY: 0,
+          x: 0,
+          y: 0,
+          duration: 0.72,
+          stagger: 0.038,
+          ease: 'expo.out'
+        }
       );
     })
 
   // 3. Glides down & cross-morphs into PORTFOLIO while Big Lion crystallizes above
-    .to({}, { duration: 0.75 })
+    .to({}, { duration: 0.95 })
     .to('.intro-center', { y: 125, duration: 0.85, ease: 'power3.inOut' })
     .call(() => {
       characterActive = true;
@@ -340,7 +361,7 @@ function playIntro() {
         gsap.fromTo(
           chars,
           { opacity: 0, scale: 1.12, filter: 'blur(10px)' },
-          { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.52, stagger: 0.022, ease: 'expo.out' }
+          { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.55, stagger: 0.024, ease: 'expo.out' }
         );
       }
     }, '-=0.5')
