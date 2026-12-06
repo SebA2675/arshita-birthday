@@ -1127,6 +1127,241 @@ body.about-light .lamp-btn { color: #0f172a; }
 .about-bio { font-size: 0.98rem; line-height: 1.72; color: #cbd5e1; margin-bottom: 14px; }
 .about-bio strong { color: #fff; }
 
+/* ==================== VIEW 2: SERVER DESIGN ==================== */
+.view-server-design {
+  overflow-y: auto;
+  padding: 46px 40px 46px 124px;
+  background:
+    radial-gradient(circle at 72% 42%, rgba(139, 92, 246, 0.14), transparent 52%),
+    radial-gradient(circle at 20% 80%, rgba(56, 189, 248, 0.08), transparent 45%),
+    #06070c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sd-shell {
+  width: 100%;
+  max-width: 1180px;
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.sd-heading {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(2.5rem, 4.4vw, 3.8rem);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: #fff;
+  margin-bottom: 18px;
+}
+.sd-serif {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+  background: linear-gradient(90deg, #e9d5ff, #c084fc, #818cf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sd-desc {
+  font-size: 0.92rem;
+  line-height: 1.68;
+  color: #94a3b8;
+  margin-bottom: 10px;
+}
+.sd-hint {
+  font-size: 0.78rem;
+  color: var(--cyan);
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.sd-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sd-tag {
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.sd-tag:hover,
+.sd-tag.active {
+  background: rgba(167, 139, 250, 0.18);
+  border-color: rgba(167, 139, 250, 0.5);
+  color: #fff;
+}
+
+/* Discord Category Cards Grid */
+.sd-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(250px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.dc-cat-card {
+  border-radius: 16px;
+  padding: 14px 12px;
+  background: rgba(17, 19, 28, 0.88);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
+}
+.dc-cat-card.dimmed {
+  opacity: 0.28;
+  transform: scale(0.98);
+}
+.dc-cat-card.highlighted {
+  border-color: rgba(167, 139, 250, 0.55);
+}
+
+.dc-cat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 6px 10px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #cbd5e1;
+}
+.dc-cat-title {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.dc-cat-plus {
+  font-size: 1rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.dc-chan-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dc-chan-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #949ba4;
+  text-align: left;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.dc-chan-row:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #dbdee1;
+}
+.dc-chan-row.active {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.dc-chan-ico {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: #80848e;
+  display: grid;
+  place-items: center;
+}
+.dc-chan-row.active .dc-chan-ico { color: #dbdee1; }
+
+.dc-chan-name {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dc-chan-actions {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.7rem;
+  color: #949ba4;
+}
+.dc-chan-row.active .dc-chan-actions,
+.dc-chan-row:hover .dc-chan-actions {
+  display: flex;
+}
+
+/* Floating Channel Info Popover (Near Mouse Cursor) */
+.channel-popover {
+  position: fixed;
+  z-index: 350;
+  width: 265px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  background: rgba(14, 17, 28, 0.96);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(167, 139, 250, 0.4);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+  opacity: 0;
+  transform: scale(0.94);
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+.channel-popover.open {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+.cp-pop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.cp-pop-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cp-pop-badge {
+  font-size: 0.64rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(88, 101, 242, 0.25);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  color: #ddd6fe;
+  white-space: nowrap;
+}
+.cp-pop-desc {
+  font-size: 0.77rem;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
 /* ==================== OTHER DASHBOARD PANELS ==================== */
 .view-panel { display: grid; place-items: center; padding: 40px 40px 40px 120px; background: radial-gradient(circle at 20% 20%, rgba(88, 101, 242, 0.15), transparent 50%), var(--bg-deep); }
 .panel-inner { max-width: 540px; padding: 36px; border-radius: 26px; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.14); text-align: center; }
@@ -1143,6 +1378,8 @@ body.about-light .lamp-btn { color: #0f172a; }
   .stat-col:nth-child(2n) { border-right: none; }
   .stat-col:nth-child(n+3) { border-top: 1px solid rgba(255, 255, 255, 0.1); }
   .stage-about { align-items: flex-start; padding: 84px 20px 32px 104px; }
+  .sd-shell { grid-template-columns: 1fr; gap: 28px; }
+  .view-server-design { align-items: flex-start; padding: 84px 20px 36px 104px; }
 }
 @media (max-width: 680px) {
   .mobile-menu-btn { display: flex; }
@@ -1160,5 +1397,7 @@ body.about-light .lamp-btn { color: #0f172a; }
   .intro-center { padding: 0 18px; margin-top: 140px; }
   .scroll-cue { left: 50%; }
   .stage-about { padding: 80px 16px 28px 16px; }
+  .view-server-design { padding: 76px 16px 32px 16px; }
+  .sd-cards-grid { grid-template-columns: 1fr; }
   .view-panel { padding: 24px; }
 }
