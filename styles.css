@@ -388,59 +388,72 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 1020px;
+  max-width: 1140px;
   display: grid;
-  grid-template-columns: 270px 1fr;
+  grid-template-columns: 490px 1fr;
   gap: 28px;
   align-items: center;
 }
 
-/* LEFT: Single-Line Vertical Server Panel */
-.server-panel-left {
-  height: 360px;
+/* LEFT: 3 Vertical Scrolling Server Columns */
+.server-panel-3col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  height: 390px;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
   mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
+}
+.v-col {
+  overflow: hidden;
 }
 .v-marquee-track {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  animation: vMarquee 32s linear infinite;
 }
-.server-panel-left:hover .v-marquee-track {
+.v-up .v-marquee-track { animation: vMarqueeUp 22s linear infinite; }
+.v-down .v-marquee-track { animation: vMarqueeDown 24s linear infinite; }
+.v-up-slow .v-marquee-track { animation: vMarqueeUp 27s linear infinite; }
+.server-panel-3col:hover .v-marquee-track {
   animation-play-state: paused;
 }
-@keyframes vMarquee {
+@keyframes vMarqueeUp {
   0% { transform: translateY(0); }
   100% { transform: translateY(-50%); }
+}
+@keyframes vMarqueeDown {
+  0% { transform: translateY(-50%); }
+  100% { transform: translateY(0); }
 }
 
 .srv-row {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 8px 12px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(12px);
+  gap: 9px;
+  padding: 7px 10px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.035);
+  backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.1);
+  min-width: 0;
   transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
 }
 .srv-row:hover {
   background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(56, 189, 248, 0.4);
-  transform: translateX(4px);
+  border-color: rgba(56, 189, 248, 0.45);
+  transform: translateY(-2px);
 }
 .srv-row img {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
   object-fit: cover;
   flex-shrink: 0;
 }
 .srv-row span {
-  font-size: 0.84rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: #e2e8f0;
   white-space: nowrap;
@@ -448,15 +461,29 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   text-overflow: ellipsis;
 }
 
-/* RIGHT: Classy Transparent About Me Box */
+/* RIGHT: Bigger ABOUT ME Title Outside + Ultra-Transparent Classy Box */
+.about-right-wrap {
+  display: flex;
+  flex-direction: column;
+}
+.about-eyebrow-lg {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: var(--cyan);
+  margin-bottom: 12px;
+  padding-left: 4px;
+}
+
 .about-box {
-  padding: 34px 36px;
+  padding: 32px 34px;
   border-radius: 26px;
-  background: rgba(255, 255, 255, 0.035);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.015);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 .about-kicker {
@@ -854,9 +881,9 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .panel-desc { color: var(--text-muted); line-height: 1.6; margin-bottom: 22px; }
 
 /* ==================== RESPONSIVE ==================== */
-@media (max-width: 960px) {
-  .about-grid { grid-template-columns: 1fr; max-width: 580px; }
-  .server-panel-left { height: 220px; order: 2; }
+@media (max-width: 1080px) {
+  .about-grid { grid-template-columns: 1fr; max-width: 620px; }
+  .server-panel-3col { height: 230px; order: 2; }
   .about-box { padding: 24px; }
   .stage-about { align-items: flex-start; padding: 84px 20px 32px 104px; }
 }
