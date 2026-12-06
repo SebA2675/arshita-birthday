@@ -157,15 +157,91 @@
           <div id="stage-about" class="stage-about">
             <canvas id="about-grid-canvas" class="about-grid-canvas" aria-hidden="true"></canvas>
             <div class="about-grid">
-              <div class="about-content">
-                <span class="section-eyebrow">ABOUT ME</span>
-                <h2 class="about-heading">Hey, I’m <span class="accent-gradient">Sebastian (SEB).</span></h2>
-                <p class="about-bio">
-                  I’m a 21-year-old <strong>3rd-year Medical Science &amp; Biotech Engineering student</strong> from India with <strong>8+ years of experience</strong> on Discord, including founding <strong>StaffCord</strong> and leading <strong>9Nation Ent.</strong>
-                </p>
-                <p class="about-bio">
-                  I build and scale communities using clear strategies and professional moderation frameworks. I focus on creating organized systems, from server architecture and custom bots to UI design, that keep members engaged and staff teams working efficiently.
-                </p>
+              <!-- Executive Glass Box (Reference Style) -->
+              <div class="about-box">
+                <div class="about-box-left">
+                  <div class="about-pills">
+                    <span class="ab-pill ab-pill-gold">&#9733; 8+ Years Experience</span>
+                    <span class="ab-pill ab-pill-green"><span class="ab-dot"></span> Open for Work</span>
+                    <span class="ab-pill">IST &bull; India</span>
+                  </div>
+                  <h2 class="about-heading">Hey, I’m <span class="accent-gradient">Sebastian (SEB).</span></h2>
+                  <div class="about-kicker">SERVER ARCHITECT &bull; BOT DEVELOPER &bull; COMMUNITY &amp; STAFF MANAGER</div>
+                  <p class="about-bio">
+                    I’m a 21-year-old 3rd-year Medical Science &amp; Biotech Engineering student from India. I build and scale communities using clear strategies and professional moderation frameworks, creating organized systems from server architecture and custom bots to UI design that keep members engaged and staff teams working efficiently.
+                  </p>
+                </div>
+
+                <div class="about-box-right">
+                  <div class="ab-stats-pair">
+                    <div class="ab-stat-tile">
+                      <strong>8+</strong>
+                      <span>YEARS DISCORD</span>
+                    </div>
+                    <div class="ab-stat-tile">
+                      <strong>6</strong>
+                      <span>CORE ROLES</span>
+                    </div>
+                  </div>
+                  <button id="about-open-discord" class="ab-cta-btn" type="button">
+                    <span>Open Discord profile</span>
+                    <span class="ab-cta-arrow">&#8599;</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 3-Row Moving Server Icons Marquee -->
+              <div class="server-marquee-wrap" aria-label="Communities Worked With">
+                <div class="marquee-row marquee-left">
+                  <div class="marquee-track">
+                    <div class="srv-chip"><span class="srv-ico" style="--c:#5865f2">9N</span><span>9Nation Ent.</span></div>
+                    <div class="srv-chip"><span class="srv-ico" style="--c:#0ea5e9">SC</span><span>StaffCord</span></div>
+                    <div class="srv-chip"><span class="srv-ico" style="--c:#eb459e">AC</span><span>Anime Contenders</span></div>
+                    <div class="srv-chip"><span class="srv-ico" style="--c:#23a55a">NX</span><span>Nexus Hub</span></div>
+                    <div class="srv-chip"><span class="srv-ico" style="--c:#f59e0b">VL</span><span>Valorant Lounge</span></div>
+                    <div class="srv-chip"><span class="srv-ico" style="--c:#8b5cf6">AP</span><span>Apex Syndicate</span></div>
+                    <div class="srv-chip"><span class="srv-ico" style="--c:#5865f2">9N</span><span>9Nation Ent.</span></div>
+                    <div class="srv-chip"><span class="srv-ico" style="--c:#0ea5e9">SC</span><span>StaffCord</span></div>
+                    <div class="srv-chip"><span class="srv-ico" style="--c:#eb459e">AC</span><span>Anime Contenders</span></div>
+                    <div class="srv-chip"><span class="srv-ico" style="--c:#23a55a">NX</span><span>Nexus Hub</span></div>
+                    <div class="srv-chip"><span class="srv-ico" style="--c:#f59e0b">VL</span><span>Valorant Lounge</span></div>
+                    <div class="srv-chip"><span class="srv-ico" style="--c:#8b5cf6">AP</span><span>Apex Syndicate</span></div>
+                  </div>
+                </div>
+
+                <div class="marquee-row marquee-right">
+                  <div class="marquee-track">
+                    <div class="srv-chip"><span class="srv-ico" style="--c:#0ea5e9">SC</span><span>StaffCord</span></div>
+                    <div class="srv-chip"><span class="srv-ico" style="--c:#8b5cf6">AP</span><span>Apex Syndicate</span></div>
+                    <div class="srv-chip"><span class="srv-ico" style="--c:#5865f2">9N</span><span>9Nation Ent.</span></div>
+                    <div class="srv-chip"><span class="srv-ico" style="--c:#f59e0b">VL</span><span>Valorant Lounge</span></div>
+                    <div class="srv-chip"><span class="srv-ico" style="--c:#eb459e">AC</span><span>Anime Contenders</span></div>
+                    <div class="srv-chip"><span class="srv-ico" style="--c:#23a55a">NX</span><span>Nexus Hub</span></div>
+                    <div class="srv-chip"><span class="srv-ico" style="--c:#0ea5e9">SC</span><span>StaffCord</span></div>
+                    <div class="srv-chip"><span class="srv-ico" style="--c:#8b5cf6">AP</span><span>Apex Syndicate</span></div>
+                    <div class="srv-chip"><span class="srv-ico" style="--c:#5865f2">9N</span><span>9Nation Ent.</span></div>
+                    <div class="srv-chip"><span class="srv-ico" style="--c:#f59e0b">VL</span><span>Valorant Lounge</span></div>
+                    <div class="srv-chip"><span class="srv-ico" style="--c:#eb459e">AC</span><span>Anime Contenders</span></div>
+                    <div class="srv-chip"><span class="srv-ico" style="--c:#23a55a">NX</span><span>Nexus Hub</span></div>
+                  </div>
+                </div>
+
+                <div class="marquee-row marquee-left-slow">
+                  <div class="marquee-track">
+                    <div class="srv-chip"><span class="srv-ico" style="--c:#eb459e">AC</span><span>Anime Contenders</span></div>
+                    <div class="srv-chip"><span class="srv-ico" style="--c:#23a55a">NX</span><span>Nexus Hub</span></div>
+                    <div class="srv-chip"><span class="srv-ico" style="--c:#0ea5e9">SC</span><span>StaffCord</span></div>
+                    <div class="srv-chip"><span class="srv-ico" style="--c:#8b5cf6">AP</span><span>Apex Syndicate</span></div>
+                    <div class="srv-chip"><span class="srv-ico" style="--c:#5865f2">9N</span><span>9Nation Ent.</span></div>
+                    <div class="srv-chip"><span class="srv-ico" style="--c:#f59e0b">VL</span><span>Valorant Lounge</span></div>
+                    <div class="srv-chip"><span class="srv-ico" style="--c:#eb459e">AC</span><span>Anime Contenders</span></div>
+                    <div class="srv-chip"><span class="srv-ico" style="--c:#23a55a">NX</span><span>Nexus Hub</span></div>
+                    <div class="srv-chip"><span class="srv-ico" style="--c:#0ea5e9">SC</span><span>StaffCord</span></div>
+                    <div class="srv-chip"><span class="srv-ico" style="--c:#8b5cf6">AP</span><span>Apex Syndicate</span></div>
+                    <div class="srv-chip"><span class="srv-ico" style="--c:#5865f2">9N</span><span>9Nation Ent.</span></div>
+                    <div class="srv-chip"><span class="srv-ico" style="--c:#f59e0b">VL</span><span>Valorant Lounge</span></div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
