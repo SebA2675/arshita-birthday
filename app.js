@@ -424,73 +424,106 @@ function renderWater() {
 
   wCtx.clearRect(0, 0, w, h);
 
-  if (smoothScroll > 0.004) {
-    // Water base level rises from bottom (h + 60) up to top (-60)
-    const baseY = (h + 60) - smoothScroll * (h + 130);
-    const amp = (14 + Math.min(26, Math.abs(sloshVelocity))) * (1 - Math.max(0, (smoothScroll - 0.85) / 0.15));
+  if (smoothScroll > 0.002) {
+    // Water level rises from bottom (h + 40) to above top (-60)
+    const baseY = (h + 40) - smoothScroll * (h + 110);
+    const amp = (13 + Math.min(24, Math.abs(sloshVelocity))) * (1 - Math.max(0, (smoothScroll - 0.88) / 0.12));
 
-    // Back translucent wave layer
+    // 1. Translucent back wave crest (shows intro subtly through the upper crest)
     wCtx.beginPath();
     wCtx.moveTo(0, h);
-    for (let x = 0; x <= w; x += 12) {
-      const y = baseY - 12 +
-        Math.sin(x * 0.0055 - waveTime * 1.1) * (amp * 0.75) +
-        Math.cos(x * 0.011 + waveTime * 0.7) * (amp * 0.45);
-      wCtx.lineTo(x, y);
+    for (let x = 0; x <= w; x += 14) {
+      const by = baseY - 12 +
+        Math.sin(x * 0.0052 - waveTime * 1.05) * (amp * 0.85) +
+        Math.cos(x * 0.011 + waveTime * 0.65) * (amp * 0.45);
+      wCtx.lineTo(x, by);
     }
     wCtx.lineTo(w, h);
     wCtx.closePath();
-    wCtx.fillStyle = 'rgba(14, 116, 144, 0.35)';
+    wCtx.fillStyle = 'rgba(56, 189, 248, 0.22)';
     wCtx.fill();
 
-    // Main deep fluid body with depth gradient
-    wCtx.beginPath();
-    wCtx.moveTo(0, h);
+    // 2. Compute exact front wave points for BOTH Canvas meniscus & stageAbout clip-path
+    const steps = 40;
     const surfacePts = [];
-    for (let x = 0; x <= w; x += 10) {
-      const y = baseY +
-        Math.sin(x * 0.0065 + waveTime * 1.35) * amp +
-        Math.sin(x * 0.014 - waveTime * 0.9) * (amp * 0.42) +
-        Math.cos(x * 0.003 + waveTime * 0.5) * (amp * 0.35);
-      surfacePts.push([x, y]);
-      wCtx.lineTo(x, y);
+    const polyPts = [];
+
+    for (let i = 0; i <= steps; i++) {
+      const pctX = (i / steps) * 100;
+      const px = (i / steps) * w;
+      const py = baseY +
+        Math.sin(px * 0.0065 + waveTime * 1.35) * amp +
+        Math.sin(px * 0.014 - waveTime * 0.9) * (amp * 0.42) +
+        Math.cos(px * 0.003 + waveTime * 0.5) * (amp * 0.3);
+      surfacePts.push([px, py]);
+      const pctY = Math.max(0, Math.min(100, (py / h) * 100));
+      polyPts.push(`${pctX.toFixed(2)}% ${pctY.toFixed(2)}%`);
     }
+
+    // Clip About Me to exact liquid wave shape so it emerges gradually inside the water
+    stageAbout.style.clipPath = `polygon(${polyPts.join(', ')}, 100% 100%, 0% 100%)`;
+
+    // 3. Diagonal volumetric light rays inside the liquid (clipped to front wave)
+    wCtx.save();
+    wCtx.beginPath();
+    wCtx.moveTo(0, h);
+    surfacePts.forEach(([x, y]) => wCtx.lineTo(x, y));
     wCtx.lineTo(w, h);
     wCtx.closePath();
+    wCtx.clip();
 
-    const waterGrad = wCtx.createLinearGradient(0, Math.max(0, baseY - 30), 0, h);
-    waterGrad.addColorStop(0, 'rgba(12, 74, 110, 0.92)');
-    waterGrad.addColorStop(0.22, 'rgba(7, 29, 58, 0.97)');
-    waterGrad.addColorStop(1, 'rgba(3, 10, 22, 0.99)');
-    wCtx.fillStyle = waterGrad;
-    wCtx.fill();
+    const rayGrad = wCtx.createLinearGradient(w * 0.15, Math.max(0, baseY), w * 0.85, h);
+    rayGrad.addColorStop(0, 'rgba(125, 211, 252, 0.14)');
+    rayGrad.addColorStop(0.5, 'rgba(56, 189, 248, 0.04)');
+    rayGrad.addColorStop(1, 'rgba(3, 14, 28, 0.0)');
+    wCtx.fillStyle = rayGrad;
+    wCtx.fillRect(0, Math.max(0, baseY), w, h - Math.max(0, baseY));
 
-    // Glowing water surface meniscus highlight
-    if (baseY > -20 && baseY < h + 20) {
+    // Subtle light shafts
+    for (let r = 0; r < 3; r++) {
+      const sx = w * (0.22 + r * 0.28) + Math.sin(waveTime * 0.4 + r) * 35;
+      const shaft = wCtx.createLinearGradient(sx, Math.max(0, baseY), sx + 140, h);
+      shaft.addColorStop(0, 'rgba(186, 230, 253, 0.11)');
+      shaft.addColorStop(1, 'rgba(186, 230, 253, 0)');
+      wCtx.fillStyle = shaft;
       wCtx.beginPath();
-      surfacePts.forEach(([x, y], idx) => (idx === 0 ? wCtx.moveTo(x, y) : wCtx.lineTo(x, y)));
-      wCtx.strokeStyle = 'rgba(125, 211, 252, 0.75)';
-      wCtx.lineWidth = 2.2;
-      wCtx.stroke();
+      wCtx.moveTo(sx - 35, Math.max(0, baseY - 20));
+      wCtx.lineTo(sx + 45, Math.max(0, baseY - 20));
+      wCtx.lineTo(sx + 210, h);
+      wCtx.lineTo(sx + 60, h);
+      wCtx.closePath();
+      wCtx.fill();
     }
 
-    // Subtle rising underwater bubbles
+    // Floating micro-bubbles inside the liquid
     for (const b of bubbles) {
       b.y -= b.speed;
       if (b.y < 0) { b.y = 1; b.x = Math.random(); }
       const bx = b.x * w;
-      const by = baseY + 40 + b.y * (h - baseY);
-      if (by > baseY + 18 && by < h) {
+      const by = baseY + 30 + b.y * (h - baseY);
+      if (by > baseY + 10 && by < h) {
         wCtx.beginPath();
         wCtx.arc(bx, by, b.r, 0, Math.PI * 2);
-        wCtx.fillStyle = `rgba(186, 230, 253, ${b.alpha * smoothScroll})`;
+        wCtx.fillStyle = `rgba(224, 242, 254, ${b.alpha * Math.min(1, smoothScroll * 1.4)})`;
         wCtx.fill();
       }
     }
+    wCtx.restore();
+
+    // 4. Crisp specular meniscus highlight along the wave crest
+    if (baseY > -20 && baseY < h + 20) {
+      wCtx.beginPath();
+      surfacePts.forEach(([x, y], idx) => (idx === 0 ? wCtx.moveTo(x, y) : wCtx.lineTo(x, y)));
+      wCtx.strokeStyle = 'rgba(186, 230, 253, 0.85)';
+      wCtx.lineWidth = 2.4;
+      wCtx.stroke();
+    }
+  } else {
+    stageAbout.style.clipPath = 'polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)';
   }
 
-  stageIntro.style.opacity = String(Math.max(0, 1 - smoothScroll * 1.45));
-  if (smoothScroll > 0.62) {
+  stageIntro.style.opacity = '1';
+  if (smoothScroll > 0.55) {
     stageAbout.classList.add('visible');
   } else {
     stageAbout.classList.remove('visible');
