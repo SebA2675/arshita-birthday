@@ -523,6 +523,10 @@ function renderWater() {
   }
 
   stageIntro.style.opacity = '1';
+  // Once scrolled to the top (About Me settled), fade out the hazy water overlay so the page is crystal clear
+  const hazeOpacity = smoothScroll > 0.72 ? Math.max(0, 1 - (smoothScroll - 0.72) / 0.25) : 1;
+  waterCanvas.style.opacity = String(hazeOpacity);
+
   if (smoothScroll > 0.55) {
     stageAbout.classList.add('visible');
   } else {
