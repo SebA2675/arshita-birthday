@@ -411,7 +411,7 @@ function renderParticles() {
       if (p.y > canvas.height) p.y = 0;
     }
     ctx.globalAlpha = p.alpha;
-    ctx.fillStyle = p.color || '#e5e7eb';
+    ctx.fillStyle = p.color || (document.body.classList.contains('home-cream') ? '#475569' : '#e5e7eb');
     ctx.fillRect(p.x, p.y, p.size, p.size);
   }
   ctx.globalAlpha = 1;
@@ -699,9 +699,6 @@ function renderWater() {
   const hazeOpacity = smoothScroll > 0.72 ? Math.max(0, 1 - (smoothScroll - 0.72) / 0.25) : 1;
   waterCanvas.style.opacity = String(hazeOpacity);
 
-  const topJumpBtn = document.getElementById('top-jump-btn');
-  const topJumpLabel = document.getElementById('top-jump-label');
-
   if (smoothScroll > 0.55) {
     if (!stageAbout.classList.contains('visible')) {
       stageAbout.classList.add('visible');
@@ -711,13 +708,23 @@ function renderWater() {
       topJumpBtn.classList.add('up');
       if (topJumpLabel) topJumpLabel.textContent = 'Home';
     }
+    if (isAboutColorLight) document.body.classList.add('about-light');
   } else {
     stageAbout.classList.remove('visible');
+    document.body.classList.remove('about-light');
+    aboutColorPop?.classList.remove('open');
     if (topJumpBtn && topJumpBtn.classList.contains('up')) {
       topJumpBtn.classList.remove('up');
       if (topJumpLabel) topJumpLabel.textContent = 'About Me';
     }
   }
+
+const topJumpBtn = document.getElementById('top-jump-btn');
+const topJumpLabel = document.getElementById('top-jump-label');
+const lampBtn = document.getElementById('lamp-btn');
+const aboutColorPop = document.getElementById('about-color-pop');
+const customColorInput = document.getElementById('about-custom-color');
+let isAboutColorLight = false;
 
   requestAnimationFrame(renderWater);
 }
@@ -752,7 +759,68 @@ document.getElementById('top-jump-btn')?.addEventListener('click', () => {
 
 document.getElementById('about-open-discord')?.addEventListener('click', openDiscordModal);
 
-/* ==================== ABOUT ME INTERACTIVE REPEL DOT GRID ==================== */
+/* ==================== HANGING LAMP & THEME CONTROLS ==================== */
+
+function hexToRgb(hex) {
+  const clean = hex.replace('#', '');
+  const n = parseInt(clean, 16);
+  return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+}
+
+function shadeHex(hex, factor) {
+  const { r, g, b } = hexToRgb(hex);
+  const clamp = (v) => Math.max(0, Math.min(255, Math.round(v)));
+  return `#${[clamp(r * factor), clamp(g * factor), clamp(b * factor)].map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+}
+
+function applyAboutTheme(hex) {
+  const { r, g, b } = hexToRgb(hex);
+  const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  isAboutColorLight = lum > 0.62;
+
+  stageAbout.style.setProperty('--about-top', hex);
+  stageAbout.style.setProperty('--about-mid', shadeHex(hex, isAboutColorLight ? 0.94 : 0.68));
+  stageAbout.style.setProperty('--about-bot', shadeHex(hex, isAboutColorLight ? 0.86 : 0.42));
+
+  if (stageAbout.classList.contains('visible')) {
+    document.body.classList.toggle('about-light', isAboutColorLight);
+  }
+  if (customColorInput) customColorInput.value = hex;
+
+  document.querySelectorAll('.cp-swatch').forEach((sw) => {
+    sw.classList.toggle('active', sw.dataset.color?.toLowerCase() === hex.toLowerCase());
+  });
+}
+
+lampBtn?.addEventListener('click', (e) => {
+  e.stopPropagation();
+  // Spring pull animation on the cord
+  gsap.fromTo(lampBtn, { y: 11 }, { y: 0, duration: 0.55, ease: 'elastic.out(1.2, 0.4)' });
+
+  const onAbout = stageAbout.classList.contains('visible');
+  if (onAbout) {
+    aboutColorPop?.classList.toggle('open');
+  } else {
+    document.body.classList.toggle('home-cream');
+  }
+});
+
+document.querySelectorAll('.cp-swatch').forEach((sw) => {
+  sw.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (sw.dataset.color) applyAboutTheme(sw.dataset.color);
+  });
+});
+
+customColorInput?.addEventListener('input', (e) => {
+  applyAboutTheme(e.target.value);
+});
+
+window.addEventListener('click', (e) => {
+  if (aboutColorPop && !e.target.closest('#lamp-wrap')) {
+    aboutColorPop.classList.remove('open');
+  }
+});
 const gridCanvas = document.getElementById('about-grid-canvas');
 if (gridCanvas) {
   const gCtx = gridCanvas.getContext('2d');
