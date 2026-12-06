@@ -438,8 +438,31 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 
 .dc-banner {
   position: relative;
-  height: 98px;
+  height: 122px;
   background: linear-gradient(125deg, #1d2b64 0%, #5865f2 55%, #0ea5e9 100%);
+  background-size: cover;
+  background-position: center;
+}
+
+.dc-bio-box {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: #cbd5e1;
+  word-break: break-word;
+}
+.dc-bio-box strong { color: #fff; }
+.dc-bio-box a { color: #38bdf8; text-decoration: none; }
+.dc-bio-box a:hover { text-decoration: underline; }
+.dc-emoji {
+  width: 16px;
+  height: 16px;
+  vertical-align: -3px;
+  display: inline-block;
 }
 .dc-guild-tag {
   position: absolute; top: 12px; right: 12px;
