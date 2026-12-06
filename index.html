@@ -155,16 +155,41 @@
 
           <!-- STAGE 2: CLEAN ABOUT ME -->
           <div id="stage-about" class="stage-about">
+            <canvas id="about-grid-canvas" class="about-grid-canvas" aria-hidden="true"></canvas>
             <div class="about-grid">
               <div class="about-content">
                 <span class="section-eyebrow">ABOUT ME</span>
                 <h2 class="about-heading">Hey, I’m <span class="accent-gradient">Sebastian (SEB).</span></h2>
                 <p class="about-bio">
-                  I’m a 21-year-old <strong>3rd-year Medical Science &amp; Biotech Engineering student</strong> from India with <strong>8+ years of experience</strong> building and managing Discord communities.
+                  I’m a 21-year-old <strong>3rd-year Medical Science &amp; Biotech Engineering student</strong> from India with <strong>8+ years of experience</strong> on Discord, including founding <strong>StaffCord</strong> and leading <strong>9Nation Ent.</strong>
                 </p>
                 <p class="about-bio">
-                  From designing clean server architectures and custom bots to UI design, moderation, and leading staff teams—I combine technical precision with real community leadership so servers run smoothly and scale cleanly.
+                  I build and scale communities using clear strategies and professional moderation frameworks. I focus on creating organized systems, from server architecture and custom bots to UI design, that keep members engaged and staff teams working efficiently.
                 </p>
+
+                <div class="pillars-grid">
+                  <div class="pillar-card">
+                    <span class="pillar-num">01</span>
+                    <h3>Architecture &amp; Security</h3>
+                    <p>Clean channel structures, permission matrices, onboarding, and anti-raid setups.</p>
+                  </div>
+                  <div class="pillar-card">
+                    <span class="pillar-num">02</span>
+                    <h3>Bots &amp; UI Design</h3>
+                    <p>Custom slash-command bots, automated ticket workflows, and crisp embed UI.</p>
+                  </div>
+                  <div class="pillar-card">
+                    <span class="pillar-num">03</span>
+                    <h3>Community &amp; Staff Ops</h3>
+                    <p>Clear moderation frameworks, staff training systems, and retention events.</p>
+                  </div>
+                </div>
+
+                <div class="about-actions">
+                  <button class="btn-primary-pill" data-view-jump="services">Explore Services &rarr;</button>
+                  <button class="btn-ghost-pill" data-view-jump="projects">View Projects</button>
+                  <button id="about-open-discord" class="btn-ghost-pill" type="button">Discord Profile</button>
+                </div>
               </div>
             </div>
           </div>
