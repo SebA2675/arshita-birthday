@@ -187,7 +187,7 @@ function spawnCharacterParticles() {
     const drawH = Math.min(canvas.height * 1.14, canvas.width * 0.96);
     const drawW = drawH * (img.width / img.height);
     const offsetX = canvas.width / 2 - drawW / 2 + (window.innerWidth > 680 ? 24 : 0);
-    const offsetY = canvas.height * 0.49 - drawH / 2;
+    const offsetY = canvas.height * 0.41 - drawH / 2;
 
     for (let y = 0; y < sampleH; y += 2) {
       for (let x = 0; x < sampleW; x += 2) {
@@ -335,61 +335,45 @@ function playIntro() {
     .to(introWrench, { x: 110, y: -40, opacity: 0, rotation: 45, duration: 0.28, ease: 'power2.in' }, '-=0.25')
 
   // 4. Fixed "i" bursts into PORTFOLIO + Big Lion particles
-    .to(introRig, { scale: 1.5, opacity: 0, duration: 0.28, ease: 'power2.in' })
+    .to(introRig, { scale: 1.5, opacity: 0, duration: 0.25, ease: 'power2.in' })
     .set(introRig, { display: 'none' })
+    .set('.intro-center', { y: 0 })
     .call(() => {
       const chars = splitChars('PORTFOLIO');
       gsap.fromTo(
         chars,
-        {
-          opacity: 0,
-          z: -320,
-          scale: 0.35,
-          rotationX: () => gsap.utils.random(-130, 130),
-          rotationY: () => gsap.utils.random(-130, 130),
-          y: () => gsap.utils.random(-60, 60)
-        },
-        {
-          opacity: 1,
-          z: 0,
-          scale: 1,
-          rotationX: 0,
-          rotationY: 0,
-          y: 0,
-          duration: 0.72,
-          stagger: 0.04,
-          ease: 'expo.out'
-        }
+        { opacity: 0, scale: 0.72, filter: 'blur(10px)' },
+        { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.65, stagger: 0.028, ease: 'expo.out' }
       );
+    })
+
+  // 5. PORTFOLIO glides down & smoothly morphs into SEBASTIAN while Big Lion forms above
+    .to({}, { duration: 1.15 })
+    .to('.intro-center', { y: 120, duration: 0.9, ease: 'power3.inOut' })
+    .call(() => {
       characterActive = true;
       spawnCharacterParticles();
-    })
-
-  // 5. PORTFOLIO converts into SEBASTIAN
-    .to({}, { duration: 1.45 })
-    .call(() => {
-      const old = introWord.querySelectorAll('.intro-char');
-      gsap.to(old, {
-        opacity: 0,
-        scale: 1.12,
-        rotationX: -75,
-        y: -22,
-        duration: 0.28,
-        stagger: 0.02,
-        ease: 'power2.in',
-        onComplete: () => {
-          const chars = splitChars('SEBASTIAN');
-          gsap.fromTo(
-            chars,
-            { opacity: 0, scale: 0.85, rotationX: 70, y: 24 },
-            { opacity: 1, scale: 1, rotationX: 0, y: 0, duration: 0.58, stagger: 0.035, ease: 'expo.out' }
-          );
-        }
-      });
-    })
+    }, null, '<')
+    .to(introWord, {
+      opacity: 0,
+      scale: 0.92,
+      letterSpacing: '0.12em',
+      filter: 'blur(10px)',
+      duration: 0.35,
+      ease: 'power2.in',
+      onComplete: () => {
+        const chars = splitChars('SEBASTIAN');
+        gsap.set(introWord, { opacity: 1, scale: 1, letterSpacing: '-0.03em', filter: 'blur(0px)' });
+        gsap.fromTo(
+          chars,
+          { opacity: 0, scale: 1.12, filter: 'blur(10px)' },
+          { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.6, stagger: 0.025, ease: 'expo.out' }
+        );
+      }
+    }, '-=0.45')
 
   // 6. Reveal subtitle, top bar & scroll cue
-    .to({}, { duration: 0.75 })
+    .to({}, { duration: 0.55 })
     .to(introSub, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' })
     .call(() => topBar.classList.add('visible'))
     .to(scrollCue, { opacity: 1, duration: 0.6 }, '-=0.3');
