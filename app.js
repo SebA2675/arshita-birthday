@@ -716,3 +716,62 @@ document.querySelector('[data-jump="about"]').addEventListener('click', () => {
     behavior: 'smooth'
   });
 });
+
+document.getElementById('about-open-discord')?.addEventListener('click', openDiscordModal);
+
+/* ==================== ABOUT ME INTERACTIVE REPEL DOT GRID ==================== */
+const gridCanvas = document.getElementById('about-grid-canvas');
+if (gridCanvas) {
+  const gCtx = gridCanvas.getContext('2d');
+  let gridDots = [];
+  const spacing = 34;
+  const repelRadius = 115;
+
+  function buildDotGrid() {
+    gridCanvas.width = window.innerWidth;
+    gridCanvas.height = window.innerHeight;
+    gridDots = [];
+    for (let y = spacing / 2; y < gridCanvas.height; y += spacing) {
+      for (let x = spacing / 2; x < gridCanvas.width; x += spacing) {
+        gridDots.push({ ox: x, oy: y, x, y, vx: 0, vy: 0 });
+      }
+    }
+  }
+  window.addEventListener('resize', buildDotGrid);
+  buildDotGrid();
+
+  function renderDotGrid() {
+    gCtx.clearRect(0, 0, gridCanvas.width, gridCanvas.height);
+
+    for (const d of gridDots) {
+      const dx = d.x - mouse.x;
+      const dy = d.y - mouse.y;
+      const dist = Math.hypot(dx, dy);
+
+      // Push dots aside cleanly to give the mouse space
+      if (dist < repelRadius && dist > 0.1) {
+        const push = ((repelRadius - dist) / repelRadius) * 4.2;
+        d.vx += (dx / dist) * push;
+        d.vy += (dy / dist) * push;
+      }
+
+      // Spring back to original grid spot
+      d.vx += (d.ox - d.x) * 0.085;
+      d.vy += (d.oy - d.y) * 0.085;
+      d.vx *= 0.8;
+      d.vy *= 0.8;
+      d.x += d.vx;
+      d.y += d.vy;
+
+      const disp = Math.hypot(d.x - d.ox, d.y - d.oy);
+      const alpha = Math.min(0.75, 0.18 + disp * 0.015);
+      gCtx.fillStyle = disp > 4 ? `rgba(56, 189, 248, ${alpha})` : `rgba(148, 163, 184, ${alpha})`;
+      gCtx.beginPath();
+      gCtx.arc(d.x, d.y, disp > 6 ? 1.9 : 1.35, 0, Math.PI * 2);
+      gCtx.fill();
+    }
+
+    requestAnimationFrame(renderDotGrid);
+  }
+  renderDotGrid();
+}
