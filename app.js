@@ -77,8 +77,18 @@ async function syncDiscordProfile() {
     document.getElementById('sb-display-name').textContent = displayName;
     document.getElementById('dc-display-name').textContent = displayName;
     document.getElementById('sb-username').textContent = `@${currentUsername}`;
-    document.getElementById('dc-username').textContent = `@${currentUsername}`;
-    document.getElementById('copy-discord-main').textContent = `Copy @${currentUsername}`;
+    document.getElementById('dc-username').textContent = currentUsername;
+    const copyMainBtn = document.getElementById('copy-discord-main');
+    if (copyMainBtn) copyMainBtn.textContent = `Copy @${currentUsername}`;
+
+    if (user.display_name_styles?.colors?.length >= 2) {
+      const [c1, c2] = user.display_name_styles.colors.map((n) => `#${n.toString(16).padStart(6, '0')}`);
+      const dcNameEl = document.getElementById('dc-display-name');
+      dcNameEl.style.background = `linear-gradient(90deg, ${c1}, ${c2})`;
+      dcNameEl.style.webkitBackgroundClip = 'text';
+      dcNameEl.style.backgroundClip = 'text';
+      dcNameEl.style.color = 'transparent';
+    }
 
     if (user.primary_guild?.tag) {
       document.getElementById('dc-guild-text').textContent = user.primary_guild.tag;
@@ -91,13 +101,28 @@ async function syncDiscordProfile() {
     const valid = ['online', 'idle', 'dnd', 'offline'].includes(status) ? status : 'online';
     ['sb-status-dot', 'dc-status-dot'].forEach((id) => {
       const dot = document.getElementById(id);
+      if (!dot) return;
       dot.classList.remove('status-online', 'status-idle', 'status-dnd', 'status-offline');
       dot.classList.add(`status-${valid}`);
     });
 
+    // Custom Status Thought Bubble (Emoji + Text)
     const customAct = activities?.find((a) => a.type === 4);
-    if (customAct?.state) {
-      document.getElementById('dc-custom-status').textContent = customAct.state;
+    const thoughtEl = document.getElementById('dc-thought');
+    const thoughtEmoji = document.getElementById('dc-thought-emoji');
+    const thoughtText = document.getElementById('dc-thought-text');
+    if (thoughtEl && customAct && (customAct.emoji || customAct.state)) {
+      thoughtEl.style.display = 'inline-flex';
+      if (customAct.emoji?.id) {
+        const ext = customAct.emoji.animated ? 'gif' : 'png';
+        thoughtEmoji.src = `https://cdn.discordapp.com/emojis/${customAct.emoji.id}.${ext}?size=64`;
+        thoughtEmoji.style.display = 'block';
+      } else {
+        thoughtEmoji.style.display = 'none';
+      }
+      thoughtText.textContent = customAct.state || '';
+    } else if (thoughtEl) {
+      thoughtEl.style.display = 'none';
     }
   } catch (err) {
     console.warn('Lanyard sync skipped:', err);
@@ -107,23 +132,36 @@ syncDiscordProfile();
 setInterval(syncDiscordProfile, 30000);
 
 /* ==================== FULL DISCORD PROFILE (Banner, Bio, Badges, Pronouns) ==================== */
+function getSnowflakeDate(idStr) {
+  try {
+    const ms = Number((BigInt(idStr) >> 22n) + 1420070400000n);
+    return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).format(new Date(ms));
+  } catch {
+    return 'Jan 8, 2021';
+  }
+}
+
 function formatDiscordBio(raw) {
   if (!raw) return '';
   const escaped = raw
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
+  // Run URL replacement FIRST before inserting <img> tags for custom Discord emojis!
   return escaped
+    .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>')
     .replace(/&lt;(a?):([a-zA-Z0-9_]+):(\d+)&gt;/g, (_, anim, name, id) => {
       const ext = anim ? 'gif' : 'png';
       return `<img class="dc-emoji" src="https://cdn.discordapp.com/emojis/${id}.${ext}?size=48" alt="${name}" />`;
     })
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>')
     .replace(/\n/g, '<br>');
 }
 
 async function syncFullDiscordProfile() {
+  const memberEl = document.getElementById('dc-member-since');
+  if (memberEl) memberEl.textContent = getSnowflakeDate(DISCORD_ID);
+
   try {
     const res = await fetch(`https://dcdn.dstn.to/profile/${DISCORD_ID}`);
     if (!res.ok) return;
@@ -142,14 +180,16 @@ async function syncFullDiscordProfile() {
     const cardEl = document.getElementById('dc-card');
     if (cardEl && Array.isArray(profile.theme_colors) && profile.theme_colors.length === 2) {
       const [c1, c2] = profile.theme_colors.map((n) => `#${n.toString(16).padStart(6, '0')}`);
-      cardEl.style.background = `linear-gradient(180deg, ${c1}ee 0%, ${c2}33 100%), rgba(9, 15, 28, 0.92)`;
+      cardEl.style.background = `linear-gradient(180deg, ${c1}ee 0%, ${c2}33 100%), rgba(9, 15, 28, 0.94)`;
       cardEl.style.borderColor = `${c2}66`;
     }
 
-    // Pronouns
+    // Pronouns + separator
     const pronounsEl = document.getElementById('dc-pronouns');
+    const sepEl = document.getElementById('dc-pronouns-sep');
     if (pronounsEl) {
       pronounsEl.textContent = profile.pronouns || '';
+      if (sepEl) sepEl.style.display = profile.pronouns ? 'inline' : 'none';
     }
 
     // Live Bio with custom Discord emojis & links
@@ -187,12 +227,16 @@ const mobileMenuBtn = document.getElementById('mobile-menu-btn');
 const discordModal = document.getElementById('discord-modal');
 const sidebarProfile = document.getElementById('sidebar-profile');
 const dcModalClose = document.getElementById('dc-modal-close');
+const dcMoreBtn = document.getElementById('dc-more-btn');
+const dcMoreMenu = document.getElementById('dc-more-menu');
+const dcGotoContact = document.getElementById('dc-goto-contact');
 
 function openDiscordModal() {
   discordModal?.classList.add('open');
 }
 function closeDiscordModal() {
   discordModal?.classList.remove('open');
+  dcMoreMenu?.classList.remove('open');
 }
 
 sidebarProfile?.addEventListener('click', openDiscordModal);
@@ -202,6 +246,19 @@ sidebarProfile?.addEventListener('keydown', (e) => {
 dcModalClose?.addEventListener('click', closeDiscordModal);
 discordModal?.addEventListener('click', (e) => {
   if (e.target === discordModal) closeDiscordModal();
+});
+dcMoreBtn?.addEventListener('click', (e) => {
+  e.stopPropagation();
+  dcMoreMenu?.classList.toggle('open');
+});
+dcGotoContact?.addEventListener('click', () => {
+  closeDiscordModal();
+  switchView('contact');
+});
+window.addEventListener('click', (e) => {
+  if (dcMoreMenu && !e.target.closest('.dc-more-wrap')) {
+    dcMoreMenu.classList.remove('open');
+  }
 });
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeDiscordModal();
