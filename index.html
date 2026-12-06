@@ -158,9 +158,27 @@
             <canvas id="particle-canvas"></canvas>
 
             <div class="intro-center">
-              <div id="intro-dot" class="intro-dot"></div>
+              <!-- Mechanical Dot + Stick + Wrench Rig -->
+              <div id="intro-rig" class="intro-rig" aria-hidden="true">
+                <div id="intro-stick" class="intro-stick"></div>
+                <div id="intro-dot" class="intro-dot"></div>
+                <div id="intro-wrench" class="intro-wrench">
+                  <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="wrenchGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="55%" stop-color="#cbd5e1"/>
+                        <stop offset="100%" stop-color="#64748b"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M51.4 12.6a13 13 0 0 0-16.8 1.5 13 13 0 0 0-2.8 13.7L11.5 48.1a4.5 4.5 0 0 0 6.4 6.4l20.3-20.3a13 13 0 0 0 13.7-2.8 13 13 0 0 0 1.5-16.8l-7.1 7.1-5.6-1.4-1.4-5.6 7.1-7.1z" fill="url(#wrenchGrad)" stroke="rgba(255,255,255,0.45)" stroke-width="1.4"/>
+                  </svg>
+                </div>
+                <div id="intro-spark" class="intro-spark"></div>
+              </div>
+
               <div id="intro-word-wrap" class="intro-word-wrap">
-                <h1 id="intro-word" class="intro-word" aria-label="SEBASTIAN PORTFOLIO"></h1>
+                <h1 id="intro-word" class="intro-word" aria-label="PORTFOLIO SEBASTIAN"></h1>
               </div>
               <div id="intro-sub" class="intro-sub">
                 <span>Discord Specialist &amp; Server Architect</span>
