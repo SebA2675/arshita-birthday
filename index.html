@@ -12,13 +12,17 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 </head>
 <body>
-  <!-- Organic Ink/Smoke Filter for Theme Transitions -->
+  <!-- Organic Ink/Smoke Mask & Filter for Theme Transitions -->
   <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
     <defs>
-      <filter id="ink-wipe-filter" x="-20%" y="-20%" width="140%" height="140%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="3" seed="7" result="noise"/>
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="110" xChannelSelector="R" yChannelSelector="G"/>
+      <filter id="ink-wipe-filter" x="-40%" y="-40%" width="180%" height="180%">
+        <feTurbulence type="fractalNoise" baseFrequency="4.2" numOctaves="4" seed="11" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.24" xChannelSelector="R" yChannelSelector="G"/>
       </filter>
+      <mask id="ink-wipe-mask" maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox">
+        <rect x="0" y="0" width="1" height="1" fill="black"/>
+        <circle id="ink-mask-circle" cx="0.92" cy="0.06" r="0" fill="white" filter="url(#ink-wipe-filter)"/>
+      </mask>
     </defs>
   </svg>
 
