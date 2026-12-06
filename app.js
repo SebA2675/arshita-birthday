@@ -584,6 +584,13 @@ homeScroll.addEventListener('scroll', () => {
   targetScroll = max > 0 ? Math.min(1, Math.max(0, homeScroll.scrollTop / max)) : 0;
 });
 
+const topJumpBtn = document.getElementById('top-jump-btn');
+const topJumpLabel = document.getElementById('top-jump-label');
+const lampBtn = document.getElementById('lamp-btn');
+const aboutColorPop = document.getElementById('about-color-pop');
+const customColorInput = document.getElementById('about-custom-color');
+let isAboutColorLight = false;
+
 function renderWater() {
   const w = waterCanvas.width;
   const h = waterCanvas.height;
@@ -718,13 +725,6 @@ function renderWater() {
       if (topJumpLabel) topJumpLabel.textContent = 'About Me';
     }
   }
-
-const topJumpBtn = document.getElementById('top-jump-btn');
-const topJumpLabel = document.getElementById('top-jump-label');
-const lampBtn = document.getElementById('lamp-btn');
-const aboutColorPop = document.getElementById('about-color-pop');
-const customColorInput = document.getElementById('about-custom-color');
-let isAboutColorLight = false;
 
   requestAnimationFrame(renderWater);
 }
