@@ -19,8 +19,8 @@ function copyDiscord() {
     .catch(() => showToast(`Discord: @${currentUsername}`));
 }
 
-document.getElementById('copy-discord-sb').addEventListener('click', copyDiscord);
-document.getElementById('copy-discord-main').addEventListener('click', copyDiscord);
+document.getElementById('copy-discord-sb')?.addEventListener('click', copyDiscord);
+document.getElementById('copy-discord-main')?.addEventListener('click', copyDiscord);
 
 /* ==================== IST CLOCK ==================== */
 function updateISTClock() {
@@ -392,7 +392,7 @@ function playIntro() {
 
 window.addEventListener('DOMContentLoaded', playIntro);
 
-document.getElementById('replay-intro-btn').addEventListener('click', () => {
+document.getElementById('replay-intro-btn')?.addEventListener('click', () => {
   switchView('home');
   document.getElementById('home-scroll').scrollTo({ top: 0, behavior: 'smooth' });
   playIntro();
