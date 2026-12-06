@@ -712,11 +712,13 @@ function renderWater() {
   const hazeOpacity = smoothScroll > 0.72 ? Math.max(0, 1 - (smoothScroll - 0.72) / 0.25) : 1;
   waterCanvas.style.opacity = String(hazeOpacity);
 
+  const lampWrap = document.getElementById('lamp-wrap');
   if (smoothScroll > 0.55) {
     if (!stageAbout.classList.contains('visible')) {
       stageAbout.classList.add('visible');
       animateStatCounters();
     }
+    lampWrap?.classList.add('visible');
     if (topJumpBtn && !topJumpBtn.classList.contains('up')) {
       topJumpBtn.classList.add('up');
       if (topJumpLabel) topJumpLabel.textContent = 'Home';
@@ -724,6 +726,7 @@ function renderWater() {
     if (isAboutColorLight) document.body.classList.add('about-light');
   } else {
     stageAbout.classList.remove('visible');
+    lampWrap?.classList.remove('visible');
     document.body.classList.remove('about-light');
     aboutColorPop?.classList.remove('open');
     if (topJumpBtn && topJumpBtn.classList.contains('up')) {
@@ -779,42 +782,50 @@ function shadeHex(hex, factor) {
   return `#${[clamp(r * factor), clamp(g * factor), clamp(b * factor)].map((v) => v.toString(16).padStart(2, '0')).join('')}`;
 }
 
-function applyAboutTheme(hex) {
-  const { r, g, b } = hexToRgb(hex);
-  const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-  isAboutColorLight = lum > 0.62;
+function applyAboutTheme(hex, originEvent) {
+  const updateDOM = () => {
+    const { r, g, b } = hexToRgb(hex);
+    const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    isAboutColorLight = lum > 0.62;
 
-  stageAbout.style.setProperty('--about-top', hex);
-  stageAbout.style.setProperty('--about-mid', shadeHex(hex, isAboutColorLight ? 0.94 : 0.68));
-  stageAbout.style.setProperty('--about-bot', shadeHex(hex, isAboutColorLight ? 0.86 : 0.42));
+    stageAbout.style.setProperty('--about-top', hex);
+    stageAbout.style.setProperty('--about-mid', shadeHex(hex, isAboutColorLight ? 0.94 : 0.68));
+    stageAbout.style.setProperty('--about-bot', shadeHex(hex, isAboutColorLight ? 0.86 : 0.42));
 
-  if (stageAbout.classList.contains('visible')) {
-    document.body.classList.toggle('about-light', isAboutColorLight);
+    if (stageAbout.classList.contains('visible')) {
+      document.body.classList.toggle('about-light', isAboutColorLight);
+    }
+    if (customColorInput) customColorInput.value = hex;
+
+    document.querySelectorAll('.cp-swatch').forEach((sw) => {
+      sw.classList.toggle('active', sw.dataset.color?.toLowerCase() === hex.toLowerCase());
+    });
+  };
+
+  if (document.startViewTransition && originEvent) {
+    const rect = lampBtn?.getBoundingClientRect();
+    const tx = rect ? `${Math.round(((rect.left + rect.width / 2) / window.innerWidth) * 100)}%` : '93%';
+    const ty = rect ? `${Math.round(((rect.top + rect.height / 2) / window.innerHeight) * 100)}%` : '5%';
+    document.documentElement.style.setProperty('--tx', tx);
+    document.documentElement.style.setProperty('--ty', ty);
+    document.startViewTransition(updateDOM);
+  } else {
+    updateDOM();
   }
-  if (customColorInput) customColorInput.value = hex;
-
-  document.querySelectorAll('.cp-swatch').forEach((sw) => {
-    sw.classList.toggle('active', sw.dataset.color?.toLowerCase() === hex.toLowerCase());
-  });
 }
 
 lampBtn?.addEventListener('click', (e) => {
   e.stopPropagation();
-  // Spring pull animation on the cord
   gsap.fromTo(lampBtn, { y: 11 }, { y: 0, duration: 0.55, ease: 'elastic.out(1.2, 0.4)' });
-
-  const onAbout = stageAbout.classList.contains('visible');
-  if (onAbout) {
+  if (stageAbout.classList.contains('visible')) {
     aboutColorPop?.classList.toggle('open');
-  } else {
-    document.body.classList.toggle('home-cream');
   }
 });
 
 document.querySelectorAll('.cp-swatch').forEach((sw) => {
   sw.addEventListener('click', (e) => {
     e.stopPropagation();
-    if (sw.dataset.color) applyAboutTheme(sw.dataset.color);
+    if (sw.dataset.color) applyAboutTheme(sw.dataset.color, e);
   });
 });
 
