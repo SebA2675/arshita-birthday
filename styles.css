@@ -375,11 +375,94 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 }
 .stage-about.visible { pointer-events: auto; }
 
-.about-grid {
+.about-grid-canvas {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  max-width: 720px;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.about-grid {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 820px;
   display: block;
 }
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pillar-card {
+  padding: 18px 18px 20px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  backdrop-filter: blur(12px);
+  transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+}
+.pillar-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(56, 189, 248, 0.38);
+  background: rgba(255, 255, 255, 0.075);
+}
+.pillar-num {
+  display: inline-block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--cyan);
+  margin-bottom: 8px;
+}
+.pillar-card h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.98rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+  color: #fff;
+}
+.pillar-card p {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+
+.about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+.btn-primary-pill {
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, var(--blurple), #0ea5e9);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(88, 101, 242, 0.32);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+.btn-primary-pill:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+.btn-ghost-pill {
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.btn-ghost-pill:hover { background: rgba(255, 255, 255, 0.14); transform: translateY(-2px); }
 
 /* Discord Profile Modal */
 .discord-modal {
@@ -697,7 +780,8 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 
 /* ==================== RESPONSIVE ==================== */
 @media (max-width: 960px) {
-  .about-grid { grid-template-columns: 1fr; max-width: 520px; }
+  .about-grid { max-width: 560px; }
+  .pillars-grid { grid-template-columns: 1fr; }
   .stage-about { align-items: flex-start; padding: 84px 20px 32px 104px; }
 }
 @media (max-width: 680px) {
