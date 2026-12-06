@@ -122,7 +122,15 @@
       <!-- Minimal Top Bar (Video 1 Style) -->
       <header id="top-bar" class="top-bar">
         <div class="top-brand">SEBASTIAN</div>
-        <button class="top-jump" data-jump="about">About Me ↓</button>
+        <button id="top-jump-btn" class="top-jump" type="button">
+          <span id="top-jump-label">About Me</span>
+          <span class="top-jump-ico" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <polyline points="19 12 12 19 5 12"></polyline>
+            </svg>
+          </span>
+        </button>
       </header>
 
       <div id="home-scroll" class="home-scroll">
