@@ -175,7 +175,7 @@ function spawnCharacterParticles() {
   const img = new Image();
   img.onload = () => {
     const off = document.createElement('canvas');
-    const sampleW = 220;
+    const sampleW = 260;
     const sampleH = Math.round((img.height / img.width) * sampleW);
     off.width = sampleW;
     off.height = sampleH;
@@ -184,10 +184,10 @@ function spawnCharacterParticles() {
     const data = o.getImageData(0, 0, sampleW, sampleH).data;
 
     const targets = [];
-    const drawH = Math.min(canvas.height * 0.88, canvas.width * 0.78);
+    const drawH = Math.min(canvas.height * 1.14, canvas.width * 0.96);
     const drawW = drawH * (img.width / img.height);
     const offsetX = canvas.width / 2 - drawW / 2 + (window.innerWidth > 680 ? 24 : 0);
-    const offsetY = canvas.height * 0.48 - drawH / 2;
+    const offsetY = canvas.height * 0.49 - drawH / 2;
 
     for (let y = 0; y < sampleH; y += 2) {
       for (let x = 0; x < sampleW; x += 2) {
