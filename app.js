@@ -903,3 +903,165 @@ if (gridCanvas) {
   }
   renderDotGrid();
 }
+
+
+/* ==================== VIEW 2: SERVER DESIGN (CLICKABLE CHANNELS + CURSOR POPUP) ==================== */
+const SERVER_CATEGORIES = [
+  {
+    id: 'gate',
+    title: '── GATE & IMPORTANT ──',
+    channels: [
+      { type: 'hash', name: '[✅] verification', badge: 'Onboarding', desc: 'Bot-gated captcha & anti-raid verification gate before members unlock the server.' },
+      { type: 'hash', name: '[📩] invites', badge: 'Tracking', desc: 'Logs invite links and referral milestones for community growth events.' },
+      { type: 'hash', name: '[🔗] game-links', badge: 'Read-Only', desc: 'Verified official game links, group URLs, and store redirects.' },
+      { type: 'rules', name: '[📝] rules', badge: 'Read-Only', desc: 'Clear server guidelines, TOS compliance, and moderation strike policy.' },
+      { type: 'announce', name: '[📢] announcement', badge: 'Broadcast', desc: 'Major updates, game releases, and server-wide notices.' },
+      { type: 'announce', name: '[📣] sub-announcement', badge: 'Updates', desc: 'Minor patch notes, sneak peeks, and event reminders.' },
+      { type: 'hash', name: '[📝] server-faq', badge: 'Read-Only', desc: 'Answers to common server, role, and perk questions.' },
+      { type: 'forum', name: '[🎮] game-faq', badge: 'Forum', desc: 'Structured Q&A threads for game mechanics and beginner guides.' },
+      { type: 'lock', name: '[💬] faq-chat', badge: 'Locked / Helper', desc: 'Quick helper-assisted channel for questions not covered in FAQ.' }
+    ]
+  },
+  {
+    id: 'community',
+    title: '── GENERAL & INTL ──',
+    channels: [
+      { type: 'lock', name: '[💬] general-chat', badge: 'Main Hub', desc: 'Primary English community hangout with AutoMod & slowmode controls.' },
+      { type: 'lock', name: '[💎] booster-chat', badge: 'Booster Only', desc: 'Exclusive lounge and perks channel for Server Boosters.' },
+      { type: 'lock', name: '[🖼️] media', badge: 'Media Only', desc: 'Clips, screenshots, and fan art with embed/file-type permissions.' },
+      { type: 'lock', name: '[🤖] bot-commands', badge: 'Bot Only', desc: 'Dedicated channel for level checks, economy, and utility commands.' },
+      { type: 'lock', name: '[🌍] international-chat', badge: 'Global', desc: 'Multi-language chat hub for global community members.' },
+      { type: 'lock', name: '[💬] portuguese-chat', badge: 'PT Region', desc: 'Dedicated Portuguese-speaking community space.' },
+      { type: 'lock', name: '[💬] spanish-chat', badge: 'ES Region', desc: 'Dedicated Spanish-speaking community space.' },
+      { type: 'lock', name: '[💬] french-chat', badge: 'FR Region', desc: 'Dedicated French-speaking community space.' }
+    ]
+  },
+  {
+    id: 'help',
+    title: '── HELP DESK ──',
+    channels: [
+      { type: 'hash', name: '[🎫] support', badge: 'Ticket Panel', desc: 'Interactive ticket launcher routing issues to the right staff department.' },
+      { type: 'hash', name: '[⭐] starboard', badge: 'Automated', desc: 'Highlights top-reacted community messages automatically.' },
+      { type: 'hash', name: '[💡] suggestions', badge: 'Voting', desc: 'Auto-threaded community feedback with upvote/downvote tracking.' },
+      { type: 'hash', name: '[⚔️] grind-farm', badge: 'LFG / Co-op', desc: 'Squad finder and co-op farming coordination channel.' },
+      { type: 'forum', name: '[🐛] bug-reports', badge: 'Forum', desc: 'Structured bug report tags (Open, Investigating, Fixed) for devs.' },
+      { type: 'hash', name: '[❓] questions', badge: 'Support', desc: 'Peer-to-peer and helper Q&A before opening a private ticket.' },
+      { type: 'hash', name: '[❓] pt-questions', badge: 'PT Support', desc: 'Portuguese help channel staffed by bilingual moderators.' }
+    ]
+  },
+  {
+    id: 'staff',
+    title: '── TEAM & STAFF ──',
+    channels: [
+      { type: 'lock', name: '[📣] staff-news', badge: 'Staff Only', desc: 'Internal policy updates, promotions, and shift announcements.' },
+      { type: 'lock', name: '[📜] staff-rules', badge: 'Staff Only', desc: 'Code of conduct, confidentiality, and moderation standards.' },
+      { type: 'lock', name: '[📝] staff-guide', badge: 'Training', desc: 'Step-by-step handbook for ticket handling and escalations.' },
+      { type: 'lock', name: '[🔍] staff-team', badge: 'Roster', desc: 'Live staff hierarchy, department leads, and timezone coverage.' },
+      { type: 'lock', name: '[📅] staff-loa', badge: 'Leave Log', desc: 'Automated leave-of-absence requests and coverage tracking.' },
+      { type: 'lock', name: '[🚨] exploit-reports', badge: 'High Priority', desc: 'Urgent exploit/security reports escalated straight to Senior Staff & Devs.' },
+      { type: 'lock', name: '[💬] superior-chat', badge: 'Sr. Staff', desc: 'Private coordination room for Managers, Admins, and Leads.' },
+      { type: 'lock', name: '[🔍] appeals', badge: 'Ban Appeals', desc: 'Structured review channel for ban and mute appeal verdicts.' },
+      { type: 'voice', name: '[🔊] English Staff VC', badge: 'Voice • Locked', desc: 'Private voice room for staff meetings, interviews, and briefings.' }
+    ]
+  }
+];
+
+const CHAN_ICONS = {
+  hash: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>',
+  lock: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+  announce: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>',
+  rules: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+  forum: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+  voice: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>'
+};
+
+const sdGrid = document.getElementById('sd-cards-grid');
+const chanPopover = document.getElementById('channel-popover');
+const cpPopTitle = document.getElementById('cp-pop-title');
+const cpPopBadge = document.getElementById('cp-pop-badge');
+const cpPopDesc = document.getElementById('cp-pop-desc');
+let activeChannelBtn = null;
+
+function closeChannelPopover() {
+  chanPopover?.classList.remove('open');
+  if (activeChannelBtn) {
+    activeChannelBtn.classList.remove('active');
+    activeChannelBtn = null;
+  }
+}
+
+if (sdGrid) {
+  sdGrid.innerHTML = SERVER_CATEGORIES.map((cat) => `
+    <div class="dc-cat-card" data-cat-id="${cat.id}">
+      <div class="dc-cat-head">
+        <span class="dc-cat-title">${cat.title} <span style="opacity:0.6">&#9662;</span></span>
+        <span class="dc-cat-plus">+</span>
+      </div>
+      <div class="dc-chan-list">
+        ${cat.channels.map((ch) => `
+          <button class="dc-chan-row" type="button" data-name="${ch.name}" data-badge="${ch.badge}" data-desc="${ch.desc}">
+            <span class="dc-chan-ico">${CHAN_ICONS[ch.type] || CHAN_ICONS.hash}</span>
+            <span class="dc-chan-name">${ch.name}</span>
+            <span class="dc-chan-actions">&#128100;+ &#9881;</span>
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+
+  sdGrid.addEventListener('click', (e) => {
+    const btn = e.target.closest('.dc-chan-row');
+    if (!btn) return;
+    e.stopPropagation();
+
+    if (activeChannelBtn === btn && chanPopover.classList.contains('open')) {
+      closeChannelPopover();
+      return;
+    }
+
+    if (activeChannelBtn) activeChannelBtn.classList.remove('active');
+    activeChannelBtn = btn;
+    btn.classList.add('active');
+
+    cpPopTitle.textContent = btn.dataset.name;
+    cpPopBadge.textContent = btn.dataset.badge;
+    cpPopDesc.textContent = btn.dataset.desc;
+
+    const popW = 270;
+    const popH = 125;
+    const left = Math.min(window.innerWidth - popW - 14, Math.max(14, e.clientX + 14));
+    const top = Math.min(window.innerHeight - popH - 14, Math.max(14, e.clientY + 12));
+    chanPopover.style.left = `${left}px`;
+    chanPopover.style.top = `${top}px`;
+    chanPopover.classList.add('open');
+  });
+}
+
+document.querySelectorAll('.sd-tag').forEach((tag) => {
+  tag.addEventListener('click', () => {
+    document.querySelectorAll('.sd-tag').forEach((t) => t.classList.remove('active'));
+    tag.classList.add('active');
+    const selected = tag.dataset.cat;
+    document.querySelectorAll('.dc-cat-card').forEach((card) => {
+      if (selected === 'all') {
+        card.classList.remove('dimmed', 'highlighted');
+      } else if (card.dataset.catId === selected) {
+        card.classList.remove('dimmed');
+        card.classList.add('highlighted');
+      } else {
+        card.classList.add('dimmed');
+        card.classList.remove('highlighted');
+      }
+    });
+    closeChannelPopover();
+  });
+});
+
+window.addEventListener('click', (e) => {
+  if (chanPopover?.classList.contains('open') && !e.target.closest('#channel-popover') && !e.target.closest('.dc-chan-row')) {
+    closeChannelPopover();
+  }
+});
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeChannelPopover();
+});
