@@ -326,7 +326,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .scroll-cue {
   position: absolute;
   bottom: 24px;
-  left: 50%;
+  left: calc(50% + 33px);
   transform: translateX(-50%);
   z-index: 4;
   display: flex;
@@ -500,7 +500,8 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   .sidebar.mobile-open .notice-expanded { display: flex; }
   .sidebar.mobile-open .nav-item { justify-content: flex-start; padding: 10px 12px; }
   .top-bar { left: 72px; right: 16px; }
-  .intro-center { padding: 0 18px; }
+  .intro-center { padding: 0 18px; margin-top: 140px; }
+  .scroll-cue { left: 50%; }
   .stage-about { padding: 80px 16px 28px 16px; }
   .view-panel { padding: 24px; }
 }
