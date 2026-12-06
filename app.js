@@ -296,7 +296,7 @@ function playIntro() {
   characterActive = false;
   initStars();
 
-  gsap.set(introRig, { display: 'flex', opacity: 1, scale: 1 });
+  gsap.set(introRig, { display: 'flex', opacity: 1, scale: 1, x: 0, y: 0 });
   gsap.set(introDot, { y: -240, x: 0, scale: 1, opacity: 0 });
   gsap.set(introStick, { y: -260, x: 0, rotation: 0, opacity: 0 });
   gsap.set('.intro-center', { y: 0 });
@@ -315,20 +315,55 @@ function playIntro() {
   // 2. Base of "i" drops onto it cleanly
     .to(introStick, { y: 0, opacity: 1, duration: 0.45, ease: 'bounce.out' }, '-=0.1')
 
-  // 3. Forms SEBASTIAN
-    .to(introRig, { scale: 1.3, opacity: 0, duration: 0.25, ease: 'power2.in' }, '+=0.15')
-    .set(introRig, { display: 'none' })
+  // 3. That "i" stays and glides into the "I" of SEBASTIAN as the other letters fan out around it
     .call(() => {
       const chars = splitChars('SEBASTIAN');
-      gsap.fromTo(
-        chars,
-        { opacity: 0, scale: 0.72, filter: 'blur(8px)', y: 12 },
-        { opacity: 1, scale: 1, filter: 'blur(0px)', y: 0, duration: 0.55, stagger: 0.028, ease: 'expo.out' }
-      );
-    })
+      const iChar = chars[6]; // S-E-B-A-S-T-[I]-A-N
+      const rigRect = introRig.getBoundingClientRect();
+      const iRect = iChar.getBoundingClientRect();
+      const dx = (iRect.left + iRect.width / 2) - (rigRect.left + rigRect.width / 2);
+      const dy = (iRect.top + iRect.height / 2) - (rigRect.top + rigRect.height / 2);
+
+      // Hide all chars initially
+      gsap.set(chars, { opacity: 0 });
+      chars.forEach((c, idx) => {
+        if (idx !== 6) {
+          const offset = idx < 6 ? -36 : 36;
+          gsap.set(c, { x: offset, scale: 0.85, filter: 'blur(6px)' });
+        }
+      });
+
+      // Slide the "i" rig directly into the "I" slot of SEBASTIAN
+      gsap.to(introRig, {
+        x: dx,
+        y: dy,
+        scale: iRect.height / 110,
+        duration: 0.45,
+        ease: 'power3.inOut',
+        onComplete: () => {
+          gsap.set(iChar, { opacity: 1 });
+          gsap.to(introRig, { opacity: 0, duration: 0.15, onComplete: () => gsap.set(introRig, { display: 'none' }) });
+        }
+      });
+
+      // Fan out the rest of SEBASTIAN around the "i"
+      chars.forEach((c, idx) => {
+        if (idx !== 6) {
+          gsap.to(c, {
+            opacity: 1,
+            x: 0,
+            scale: 1,
+            filter: 'blur(0px)',
+            duration: 0.55,
+            delay: 0.2 + Math.abs(idx - 6) * 0.04,
+            ease: 'expo.out'
+          });
+        }
+      });
+    }, null, '+=0.15')
+    .to({}, { duration: 1.0 })
 
   // 4. Converts to PORTFOLIO + Big Lion behind it
-    .to({}, { duration: 0.95 })
     .to(introWord, {
       opacity: 0,
       scale: 0.94,
