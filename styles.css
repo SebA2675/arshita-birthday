@@ -119,7 +119,8 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .toggle-icon { transition: transform 0.35s ease; }
 .sidebar-toggle:hover { background: rgba(255, 255, 255, 0.16); }
 
-.sidebar-profile { display: flex; align-items: center; gap: 12px; padding: 6px 4px; border-radius: 18px; }
+.sidebar-profile { display: flex; align-items: center; gap: 12px; padding: 6px 4px; border-radius: 18px; cursor: pointer; transition: background 0.2s ease, transform 0.2s ease; }
+.sidebar-profile:hover { background: rgba(255, 255, 255, 0.09); }
 .sidebar:not(.expanded) .sidebar-profile { justify-content: center; }
 
 .avatar-shell { position: relative; flex-shrink: 0; }
@@ -376,12 +377,55 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 
 .about-grid {
   width: 100%;
-  max-width: 1020px;
-  display: grid;
-  grid-template-columns: 360px 1fr;
-  gap: 36px;
-  align-items: center;
+  max-width: 720px;
+  display: block;
 }
+
+/* Discord Profile Modal */
+.discord-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(3, 6, 14, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.discord-modal.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.discord-modal .discord-card {
+  width: 100%;
+  max-width: 380px;
+  transform: scale(0.94) translateY(10px);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.discord-modal.open .discord-card {
+  transform: scale(1) translateY(0);
+}
+.dc-close-btn {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(10, 12, 22, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: background 0.2s ease;
+}
+.dc-close-btn:hover { background: rgba(10, 12, 22, 0.85); color: #fff; }
 
 .discord-card {
   border-radius: 24px;
