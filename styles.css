@@ -239,7 +239,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   transform: translateY(0);
 }
 
-/* Organic Ink/Smoke Theme Transition (View Transitions API) */
+/* Organic Ink/Smoke Theme Transition (SVG Turbulence Mask on View Transition) */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
@@ -248,12 +248,8 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 ::view-transition-old(root) { z-index: 1; }
 ::view-transition-new(root) {
   z-index: 9999;
-  filter: url(#ink-wipe-filter);
-  animation: inkSpread 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-@keyframes inkSpread {
-  0% { clip-path: circle(0% at var(--tx, 93%) var(--ty, 5%)); }
-  100% { clip-path: circle(165% at var(--tx, 93%) var(--ty, 5%)); }
+  -webkit-mask: url(#ink-wipe-mask);
+  mask: url(#ink-wipe-mask);
 }
 .lamp-btn {
   display: block;
