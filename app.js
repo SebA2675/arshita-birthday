@@ -802,13 +802,23 @@ function applyAboutTheme(hex, originEvent) {
     });
   };
 
-  if (document.startViewTransition && originEvent) {
+  const inkCircle = document.getElementById('ink-mask-circle');
+  if (document.startViewTransition && originEvent && inkCircle) {
     const rect = lampBtn?.getBoundingClientRect();
-    const tx = rect ? `${Math.round(((rect.left + rect.width / 2) / window.innerWidth) * 100)}%` : '93%';
-    const ty = rect ? `${Math.round(((rect.top + rect.height / 2) / window.innerHeight) * 100)}%` : '5%';
-    document.documentElement.style.setProperty('--tx', tx);
-    document.documentElement.style.setProperty('--ty', ty);
-    document.startViewTransition(updateDOM);
+    const cx = rect ? (rect.left + rect.width / 2) / window.innerWidth : 0.92;
+    const cy = rect ? (rect.top + rect.height / 2) / window.innerHeight : 0.06;
+    inkCircle.setAttribute('cx', cx.toFixed(3));
+    inkCircle.setAttribute('cy', cy.toFixed(3));
+    inkCircle.setAttribute('r', '0');
+
+    const transition = document.startViewTransition(updateDOM);
+    transition.ready.then(() => {
+      gsap.to(inkCircle, {
+        attr: { r: 1.85 },
+        duration: 1.55,
+        ease: 'power2.inOut'
+      });
+    });
   } else {
     updateDOM();
   }
