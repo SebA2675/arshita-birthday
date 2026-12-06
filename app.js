@@ -110,6 +110,28 @@ setInterval(syncDiscordProfile, 30000);
 const sidebar = document.getElementById('sidebar');
 const sidebarToggle = document.getElementById('sidebar-toggle');
 const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+const discordModal = document.getElementById('discord-modal');
+const sidebarProfile = document.getElementById('sidebar-profile');
+const dcModalClose = document.getElementById('dc-modal-close');
+
+function openDiscordModal() {
+  discordModal?.classList.add('open');
+}
+function closeDiscordModal() {
+  discordModal?.classList.remove('open');
+}
+
+sidebarProfile?.addEventListener('click', openDiscordModal);
+sidebarProfile?.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDiscordModal(); }
+});
+dcModalClose?.addEventListener('click', closeDiscordModal);
+discordModal?.addEventListener('click', (e) => {
+  if (e.target === discordModal) closeDiscordModal();
+});
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeDiscordModal();
+});
 
 sidebarToggle.addEventListener('click', () => sidebar.classList.toggle('expanded'));
 mobileMenuBtn.addEventListener('click', () => sidebar.classList.toggle('mobile-open'));
