@@ -269,12 +269,8 @@ resizeCanvas();
 initStars();
 renderParticles();
 
-/* ==================== GSAP MECHANICAL DOT + WRENCH + PORTFOLIO -> SEBASTIAN ==================== */
-const introRig = document.getElementById('intro-rig');
+/* ==================== GSAP TIGHT 2.2s DEMO-STYLE ENTER SEQUENCE ==================== */
 const introDot = document.getElementById('intro-dot');
-const introStick = document.getElementById('intro-stick');
-const introWrench = document.getElementById('intro-wrench');
-const introSpark = document.getElementById('intro-spark');
 const introWord = document.getElementById('intro-word');
 const introSub = document.getElementById('intro-sub');
 const scrollCue = document.getElementById('scroll-cue');
@@ -298,11 +294,9 @@ function playIntro() {
   characterActive = false;
   initStars();
 
-  gsap.set(introRig, { display: 'flex', opacity: 1, scale: 1 });
-  gsap.set(introDot, { y: -280, x: 0, scale: 0.7, opacity: 0 });
-  gsap.set(introStick, { y: -300, x: 18, rotation: 34, opacity: 0 });
-  gsap.set(introWrench, { x: 110, y: -25, rotation: 35, opacity: 0, scale: 0.9 });
-  gsap.set(introSpark, { scale: 0.3, opacity: 0 });
+  gsap.set(introDot, { display: 'block', scale: 0.6, opacity: 1 });
+  gsap.set('.intro-center', { y: 0 });
+  gsap.set(introWord, { opacity: 1, scale: 1, letterSpacing: '-0.03em', filter: 'blur(0px)' });
   gsap.set(introSub, { opacity: 0, y: 10 });
   gsap.set(scrollCue, { opacity: 0 });
   topBar.classList.remove('visible');
@@ -311,45 +305,24 @@ function playIntro() {
   const tl = gsap.timeline();
   introTl = tl;
 
-  // 1. Glowing dot drops and bounces in center
-  tl.to(introDot, { y: 18, opacity: 1, scale: 1, duration: 0.65, ease: 'bounce.out' })
+  // 1. Crisp white dot pulses & pops (0.38s)
+  tl.to(introDot, { scale: 1.25, duration: 0.22, ease: 'power2.out' })
+    .to(introDot, { scale: 0, opacity: 0, duration: 0.18, ease: 'power2.in' })
+    .set(introDot, { display: 'none' })
 
-  // 2. Stick (i base) drops wrongly onto the dot at a crooked angle
-    .to(introStick, { y: 0, opacity: 1, duration: 0.45, ease: 'power3.in' }, '-=0.05')
-    .to(introStick, { rotation: 28, x: 14, duration: 0.25, ease: 'elastic.out(1, 0.5)' })
-    .to(introDot, { x: -16, y: 24, duration: 0.2, ease: 'power2.out' }, '<')
-
-  // 3. Wrench appears, rolls the dot & ratchets the crooked stick into a straight "i"
-    .to(introWrench, { x: -4, y: 4, rotation: 10, opacity: 1, scale: 1, duration: 0.38, ease: 'back.out(1.6)' }, '+=0.15')
-    .to(introWrench, { rotation: -38, duration: 0.22, ease: 'power2.inOut' })
-    .to(introDot, { x: -6, y: 8, rotation: -120, duration: 0.22, ease: 'power2.inOut' }, '<')
-    .to(introStick, { rotation: 10, x: 5, duration: 0.22, ease: 'power2.inOut' }, '<')
-    .to(introWrench, { rotation: 12, duration: 0.16, ease: 'power1.inOut' })
-    .to(introWrench, { rotation: -26, duration: 0.22, ease: 'power2.out' })
-    .to(introDot, { x: 0, y: 0, rotation: -360, duration: 0.22, ease: 'back.out(2)' }, '<')
-    .to(introStick, { rotation: 0, x: 0, duration: 0.22, ease: 'back.out(2)' }, '<')
-
-  // Spark flash when locked straight!
-    .to(introSpark, { opacity: 1, scale: 1.8, duration: 0.25, ease: 'power2.out' })
-    .to(introSpark, { opacity: 0, scale: 2.4, duration: 0.22 }, '-=0.08')
-    .to(introWrench, { x: 110, y: -40, opacity: 0, rotation: 45, duration: 0.28, ease: 'power2.in' }, '-=0.25')
-
-  // 4. Fixed "i" bursts into PORTFOLIO + Big Lion particles
-    .to(introRig, { scale: 1.5, opacity: 0, duration: 0.25, ease: 'power2.in' })
-    .set(introRig, { display: 'none' })
-    .set('.intro-center', { y: 0 })
+  // 2. SEBASTIAN snaps in cleanly
     .call(() => {
-      const chars = splitChars('PORTFOLIO');
+      const chars = splitChars('SEBASTIAN');
       gsap.fromTo(
         chars,
-        { opacity: 0, scale: 0.72, filter: 'blur(10px)' },
-        { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.65, stagger: 0.028, ease: 'expo.out' }
+        { opacity: 0, scale: 0.68, filter: 'blur(8px)', y: 14 },
+        { opacity: 1, scale: 1, filter: 'blur(0px)', y: 0, duration: 0.52, stagger: 0.025, ease: 'expo.out' }
       );
     })
 
-  // 5. PORTFOLIO glides down & smoothly morphs into SEBASTIAN while Big Lion forms above
-    .to({}, { duration: 1.15 })
-    .to('.intro-center', { y: 120, duration: 0.9, ease: 'power3.inOut' })
+  // 3. Glides down & cross-morphs into PORTFOLIO while Big Lion crystallizes above
+    .to({}, { duration: 0.75 })
+    .to('.intro-center', { y: 125, duration: 0.85, ease: 'power3.inOut' })
     .call(() => {
       characterActive = true;
       spawnCharacterParticles();
@@ -357,26 +330,26 @@ function playIntro() {
     .to(introWord, {
       opacity: 0,
       scale: 0.92,
-      letterSpacing: '0.12em',
+      letterSpacing: '0.1em',
       filter: 'blur(10px)',
-      duration: 0.35,
+      duration: 0.28,
       ease: 'power2.in',
       onComplete: () => {
-        const chars = splitChars('SEBASTIAN');
+        const chars = splitChars('PORTFOLIO');
         gsap.set(introWord, { opacity: 1, scale: 1, letterSpacing: '-0.03em', filter: 'blur(0px)' });
         gsap.fromTo(
           chars,
           { opacity: 0, scale: 1.12, filter: 'blur(10px)' },
-          { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.6, stagger: 0.025, ease: 'expo.out' }
+          { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.52, stagger: 0.022, ease: 'expo.out' }
         );
       }
-    }, '-=0.45')
+    }, '-=0.5')
 
-  // 6. Reveal subtitle, top bar & scroll cue
-    .to({}, { duration: 0.55 })
-    .to(introSub, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' })
+  // 4. Reveal subtitle, top bar & scroll cue
+    .to({}, { duration: 0.45 })
+    .to(introSub, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' })
     .call(() => topBar.classList.add('visible'))
-    .to(scrollCue, { opacity: 1, duration: 0.6 }, '-=0.3');
+    .to(scrollCue, { opacity: 1, duration: 0.5 }, '-=0.25');
 }
 
 window.addEventListener('DOMContentLoaded', playIntro);
