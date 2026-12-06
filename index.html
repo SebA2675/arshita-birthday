@@ -216,10 +216,6 @@
     <div id="dc-card" class="discord-card">
       <div id="dc-banner" class="dc-banner">
         <button id="dc-modal-close" class="dc-close-btn" aria-label="Close Discord profile">&times;</button>
-        <span class="dc-guild-tag" title="Primary Guild: 9N">
-          <img id="dc-guild-badge" src="https://cdn.discordapp.com/clan-badges/1456599257686741168/7dff089fbee252a67e72a08ae58a0376.png?size=64" alt="" />
-          <span id="dc-guild-text">9N</span>
-        </span>
       </div>
 
       <div class="dc-avatar-row">
@@ -229,28 +225,56 @@
           <span id="dc-status-dot" class="status-dot status-dot-lg status-online"></span>
         </div>
 
-        <div id="dc-badges" class="dc-badges" title="Discord Badges"></div>
+        <!-- Custom Status Thought Bubble -->
+        <div id="dc-thought" class="dc-thought" style="display:none;">
+          <img id="dc-thought-emoji" class="dc-thought-emoji" src="" alt="" style="display:none;" />
+          <span id="dc-thought-text"></span>
+        </div>
       </div>
 
       <div class="dc-body">
-        <div class="dc-name-line">
-          <h2 id="dc-display-name">SebÆ</h2>
-          <span id="dc-pronouns" class="dc-real-name"></span>
+        <h2 id="dc-display-name" class="dc-display-name">SebÆ</h2>
+
+        <!-- Username • Pronouns | Guild Tag | Badges (Real Discord Row) -->
+        <div class="dc-sub-row">
+          <span id="dc-username" class="dc-handle-inline">sebastin.xl</span>
+          <span id="dc-pronouns-sep" class="dc-sep" style="display:none;">&bull;</span>
+          <span id="dc-pronouns" class="dc-pronouns"></span>
+          <span class="dc-guild-tag" title="Primary Guild: 9N">
+            <img id="dc-guild-badge" src="https://cdn.discordapp.com/clan-badges/1456599257686741168/7dff089fbee252a67e72a08ae58a0376.png?size=64" alt="" />
+            <span id="dc-guild-text">9N</span>
+          </span>
+          <div id="dc-badges" class="dc-badges" title="Discord Badges"></div>
         </div>
-        <p id="dc-username" class="dc-handle">@sebastin.xl</p>
-        <p id="dc-custom-status" class="dc-status-line">Online &bull; Open for Discord Projects</p>
 
-        <div id="dc-bio-box" class="dc-bio-box"></div>
-
-        <div class="dc-meta-list">
-          <div class="dc-meta-item">
-            <span class="meta-k">Timezone</span>
-            <span class="meta-v" id="ist-clock">IST (India, UTC+5:30)</span>
+        <!-- Real Discord Action Row: Message + 3-Dot Menu (No Shop) -->
+        <div class="dc-action-row">
+          <a id="dc-message-btn" class="dc-btn-msg" href="https://discord.com/users/797052378419167232" target="_blank" rel="noopener noreferrer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+            <span>Message</span>
+          </a>
+          <div class="dc-more-wrap">
+            <button id="dc-more-btn" class="dc-btn-more" aria-label="More options" title="More options">&bull;&bull;&bull;</button>
+            <div id="dc-more-menu" class="dc-more-menu">
+              <a href="https://discord.com/users/797052378419167232" target="_blank" rel="noopener noreferrer">Add Friend / Open Profile</a>
+              <button id="copy-discord-main" type="button">Copy @sebastin.xl</button>
+              <button id="dc-goto-contact" type="button">Contact Page</button>
+            </div>
           </div>
         </div>
 
-        <div class="dc-actions">
-          <button id="copy-discord-main" class="btn-primary">Copy @sebastin.xl</button>
+        <div class="dc-section-label">Bio</div>
+        <div id="dc-bio-box" class="dc-bio-box"></div>
+
+        <div class="dc-meta-row">
+          <div>
+            <div class="dc-section-label">Member Since</div>
+            <div id="dc-member-since" class="dc-meta-val">Jan 8, 2021</div>
+          </div>
+          <div>
+            <div class="dc-section-label">Timezone</div>
+            <div id="ist-clock" class="dc-meta-val">IST (India)</div>
+          </div>
         </div>
       </div>
     </div>
