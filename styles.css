@@ -532,8 +532,12 @@ body.about-light .stage-about .about-kicker { color: #4338ca; }
 body.about-light .stage-about .about-bio { color: #334155; }
 body.about-light .stage-about .about-bio strong { color: #0f172a; }
 body.about-light .stage-about .about-box {
-  background: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.25);
   border-color: rgba(15, 23, 42, 0.14);
+}
+body.about-light .sidebar {
+  background: rgba(15, 23, 42, 0.84);
+  border-color: rgba(15, 23, 42, 0.25);
 }
 body.about-light .stage-about .srv-row {
   background: rgba(255, 255, 255, 0.62);
