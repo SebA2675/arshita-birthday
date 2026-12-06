@@ -122,15 +122,46 @@
       <!-- Minimal Top Bar (Video 1 Style) -->
       <header id="top-bar" class="top-bar">
         <div class="top-brand">SEBASTIAN</div>
-        <button id="top-jump-btn" class="top-jump" type="button">
-          <span id="top-jump-label">About Me</span>
-          <span class="top-jump-ico" aria-hidden="true">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="12" y1="5" x2="12" y2="19"></line>
-              <polyline points="19 12 12 19 5 12"></polyline>
-            </svg>
-          </span>
-        </button>
+        <div class="top-right-group">
+          <button id="top-jump-btn" class="top-jump" type="button">
+            <span id="top-jump-label">About Me</span>
+            <span class="top-jump-ico" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <polyline points="19 12 12 19 5 12"></polyline>
+              </svg>
+            </span>
+          </button>
+
+          <!-- Hanging Pull-Cord Lamp -->
+          <div id="lamp-wrap" class="lamp-wrap">
+            <button id="lamp-btn" class="lamp-btn" type="button" aria-label="Pull lamp to change theme" title="Pull lamp">
+              <svg class="lamp-svg" width="38" height="72" viewBox="0 0 38 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line x1="19" y1="0" x2="19" y2="26" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.6"/>
+                <path d="M9 38C9 31.5 13.5 26 19 26C24.5 26 29 31.5 29 38H9Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.6"/>
+                <circle class="lamp-bulb" cx="19" cy="40" r="4.5" fill="#fde68a"/>
+                <line class="lamp-cord" x1="19" y1="44" x2="19" y2="62" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.7"/>
+                <circle class="lamp-bead" cx="19" cy="65" r="3.5" fill="currentColor"/>
+              </svg>
+            </button>
+
+            <!-- About Me Color Picker Popover -->
+            <div id="about-color-pop" class="about-color-pop" role="dialog" aria-label="About Me Theme Color">
+              <span class="cp-title">Theme Color</span>
+              <div class="cp-swatches">
+                <button class="cp-swatch active" data-color="#0a2d4d" style="--sw:#0a2d4d" title="Ocean Blue"></button>
+                <button class="cp-swatch" data-color="#1c1038" style="--sw:#1c1038" title="Midnight Violet"></button>
+                <button class="cp-swatch" data-color="#062920" style="--sw:#062920" title="Emerald Deep"></button>
+                <button class="cp-swatch" data-color="#2a0c18" style="--sw:#2a0c18" title="Crimson Noir"></button>
+                <button class="cp-swatch" data-color="#f3ede2" style="--sw:#f3ede2" title="Warm Cream"></button>
+              </div>
+              <label class="cp-custom">
+                <span>Custom</span>
+                <input id="about-custom-color" type="color" value="#0a2d4d" />
+              </label>
+            </div>
+          </div>
+        </div>
       </header>
 
       <div id="home-scroll" class="home-scroll">
