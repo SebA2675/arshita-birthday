@@ -106,6 +106,80 @@ async function syncDiscordProfile() {
 syncDiscordProfile();
 setInterval(syncDiscordProfile, 30000);
 
+/* ==================== FULL DISCORD PROFILE (Banner, Bio, Badges, Pronouns) ==================== */
+function formatDiscordBio(raw) {
+  if (!raw) return '';
+  const escaped = raw
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+  return escaped
+    .replace(/&lt;(a?):([a-zA-Z0-9_]+):(\d+)&gt;/g, (_, anim, name, id) => {
+      const ext = anim ? 'gif' : 'png';
+      return `<img class="dc-emoji" src="https://cdn.discordapp.com/emojis/${id}.${ext}?size=48" alt="${name}" />`;
+    })
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>')
+    .replace(/\n/g, '<br>');
+}
+
+async function syncFullDiscordProfile() {
+  try {
+    const res = await fetch(`https://dcdn.dstn.to/profile/${DISCORD_ID}`);
+    if (!res.ok) return;
+    const data = await res.json();
+    const user = data.user || {};
+    const profile = data.user_profile || {};
+
+    // Live Banner (supports animated GIF or PNG)
+    const bannerEl = document.getElementById('dc-banner');
+    if (bannerEl && user.banner) {
+      const ext = user.banner.startsWith('a_') ? 'gif' : 'png';
+      bannerEl.style.backgroundImage = `url("https://cdn.discordapp.com/banners/${DISCORD_ID}/${user.banner}.${ext}?size=600")`;
+    }
+
+    // Nitro Profile Theme Colors
+    const cardEl = document.getElementById('dc-card');
+    if (cardEl && Array.isArray(profile.theme_colors) && profile.theme_colors.length === 2) {
+      const [c1, c2] = profile.theme_colors.map((n) => `#${n.toString(16).padStart(6, '0')}`);
+      cardEl.style.background = `linear-gradient(180deg, ${c1}ee 0%, ${c2}33 100%), rgba(9, 15, 28, 0.92)`;
+      cardEl.style.borderColor = `${c2}66`;
+    }
+
+    // Pronouns
+    const pronounsEl = document.getElementById('dc-pronouns');
+    if (pronounsEl) {
+      pronounsEl.textContent = profile.pronouns || '';
+    }
+
+    // Live Bio with custom Discord emojis & links
+    const bioEl = document.getElementById('dc-bio-box');
+    const rawBio = profile.bio || user.bio || '';
+    if (bioEl) {
+      if (rawBio) {
+        bioEl.innerHTML = formatDiscordBio(rawBio);
+        bioEl.style.display = 'block';
+      } else {
+        bioEl.style.display = 'none';
+      }
+    }
+
+    // Live Badges
+    const badgesEl = document.getElementById('dc-badges');
+    if (badgesEl && Array.isArray(data.badges)) {
+      badgesEl.innerHTML = data.badges.map((b) => `
+        <span class="dc-badge" data-tip="${b.description || b.id}">
+          <img src="https://cdn.discordapp.com/badge-icons/${b.icon}.png" alt="${b.id}" />
+        </span>
+      `).join('');
+      badgesEl.style.display = data.badges.length ? 'flex' : 'none';
+    }
+  } catch (err) {
+    console.warn('Full Discord profile sync skipped:', err);
+  }
+}
+syncFullDiscordProfile();
+
 /* ==================== SIDEBAR & VIEW SWITCHER ==================== */
 const sidebar = document.getElementById('sidebar');
 const sidebarToggle = document.getElementById('sidebar-toggle');
