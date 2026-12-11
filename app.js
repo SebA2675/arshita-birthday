@@ -1067,3 +1067,133 @@ window.addEventListener('click', (e) => {
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeChannelPopover();
 });
+
+
+/* ==================== VIEW 3: ROLE DESIGN (SCROLL REVEAL + RANDOM POP + CUSTOM ICONS) ==================== */
+const ROLE_GROUPS = [
+  {
+    title: 'Leadership & Dev',
+    roles: [
+      { name: 'Owner', color: '#facc15', badge: 'Full Control', icon: 'crown', desc: 'Server founder with full administrative, billing, and ownership permissions.' },
+      { name: 'Co Owner', color: '#e2e8f0', badge: 'Executive', icon: 'crown', desc: 'Trusted second-in-command overseeing operations, leads, and major decisions.' },
+      { name: 'Developer', color: '#ef4444', badge: 'Systems & Bots', icon: 'code', desc: 'Builds custom bots, webhooks, APIs, and manages technical integrations.' },
+      { name: 'Contributor', color: '#94a3b8', badge: 'Builder', icon: 'spark', desc: 'Helps ship assets, translations, testing, and community resources.' },
+      { name: 'Bots', color: '#64748b', badge: 'Automation', icon: 'bot', desc: 'Isolated bot role with scoped permissions for moderation, tickets, and logging.' }
+    ]
+  },
+  {
+    title: 'Staff & Operations',
+    roles: [
+      { name: 'Director', color: '#818cf8', badge: 'Department Head', icon: 'compass', desc: 'Directs staff departments, policy standards, and cross-team coordination.' },
+      { name: 'Community Manager', color: '#5865f2', badge: 'Growth & Events', icon: 'globe', desc: 'Drives member engagement, events, announcements, and community health.' },
+      { name: 'Administrator', color: '#c026d3', badge: 'High Staff', icon: 'shield', desc: 'Manages channel locks, staff promotions, escalations, and server security.' },
+      { name: 'Senior Moderator', color: '#2563eb', badge: 'Lead Mod', icon: 'award', desc: 'Mentors moderators, handles ban appeals, and resolves complex tickets.' },
+      { name: 'Moderator', color: '#0ea5e9', badge: 'Moderation', icon: 'gavel', desc: 'Enforces rules, handles timeouts/warns, and keeps chats safe 24/7.' },
+      { name: 'Trial Moderator', color: '#22d3ee', badge: 'Probation', icon: 'eye', desc: 'Newly onboarded moderator learning ticket etiquette and AutoMod workflows.' }
+    ]
+  },
+  {
+    title: 'Creators & Community',
+    roles: [
+      { name: 'Content Creator', color: '#ef4444', badge: 'Partnered', icon: 'video', desc: 'Verified video/stream creators with media perks and feed announcements.' },
+      { name: 'Creator Jr', color: '#fb7185', badge: 'Rising Creator', icon: 'mic', desc: 'Up-and-coming community creators featured in showcase channels.' },
+      { name: 'Server Booster', color: '#f472b6', badge: 'VIP Perk', icon: 'gem', desc: 'Supports server level with exclusive chat, custom color, and media access.' },
+      { name: 'Active Member', color: '#10b981', badge: 'Level Tier', icon: 'star', desc: 'Earned automatically through consistent, positive server activity.' },
+      { name: 'Verified', color: '#22c55e', badge: 'Base Access', icon: 'check', desc: 'Granted after passing onboarding gate to unlock public community channels.' }
+    ]
+  }
+];
+
+const ROLE_ICONS = {
+  crown: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 18h20l-2-11-5 4-3-6-3 6-5-4-2 11z"/></svg>',
+  code: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+  spark: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4L22 12l-7.6 2.6L12 22l-2.4-7.4L2 12l7.6-2.6z"/></svg>',
+  bot: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="12" rx="3"/><path d="M12 2v6"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg>',
+  compass: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+  globe: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+  shield: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+  award: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>',
+  gavel: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 13l-7.5 7.5c-.83.83-2.17.83-3 0 0 0 0 0 0 0a2.12 2.12 0 0 1 0-3L11 10"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/></svg>',
+  eye: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
+  video: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>',
+  mic: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>',
+  gem: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 3 18 3 22 9 12 22 2 9 6 3"/></svg>',
+  star: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+  check: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>'
+};
+
+const rdGrid = document.getElementById('rd-groups-grid');
+const rdScroll = document.getElementById('rd-scroll');
+const rdHero = document.getElementById('rd-hero');
+const rdStage = document.getElementById('rd-stage');
+let rdRevealed = false;
+
+if (rdGrid) {
+  rdGrid.innerHTML = ROLE_GROUPS.map((grp) => `
+    <div class="rd-group-card">
+      <div class="rd-group-title">${grp.title}</div>
+      <div class="rd-role-list">
+        ${grp.roles.map((r) => `
+          <button class="rd-role-row" type="button" style="--role-color:${r.color}" data-name="${r.name}" data-badge="${r.badge}" data-desc="${r.desc}">
+            <span class="rd-role-icon">${ROLE_ICONS[r.icon] || ROLE_ICONS.shield}</span>
+            <span class="rd-role-name">&bull; ${r.name}</span>
+            <span class="rd-role-dot"></span>
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+
+  rdGrid.addEventListener('click', (e) => {
+    const btn = e.target.closest('.rd-role-row');
+    if (!btn) return;
+    e.stopPropagation();
+
+    if (activeChannelBtn === btn && chanPopover.classList.contains('open')) {
+      closeChannelPopover();
+      return;
+    }
+
+    if (activeChannelBtn) activeChannelBtn.classList.remove('active');
+    activeChannelBtn = btn;
+    btn.classList.add('active');
+
+    cpPopTitle.textContent = btn.dataset.name;
+    cpPopBadge.textContent = btn.dataset.badge;
+    cpPopDesc.textContent = btn.dataset.desc;
+
+    const popW = 270;
+    const popH = 125;
+    const left = Math.min(window.innerWidth - popW - 14, Math.max(14, e.clientX + 14));
+    const top = Math.min(window.innerHeight - popH - 14, Math.max(14, e.clientY + 12));
+    chanPopover.style.left = `${left}px`;
+    chanPopover.style.top = `${top}px`;
+    chanPopover.classList.add('open');
+  });
+}
+
+rdScroll?.addEventListener('scroll', () => {
+  const max = rdScroll.scrollHeight - rdScroll.clientHeight;
+  const p = max > 0 ? Math.min(1, Math.max(0, rdScroll.scrollTop / max)) : 0;
+
+  if (rdHero) {
+    rdHero.style.transform = `translateY(${-p * 110}px)`;
+    rdHero.style.opacity = String(Math.max(0, 1 - p * 2.2));
+  }
+
+  if (p > 0.35) {
+    if (!rdRevealed) {
+      rdRevealed = true;
+      rdStage?.classList.add('visible');
+      gsap.fromTo(
+        '.rd-role-row',
+        { opacity: 0, scale: 0.72, y: 18 },
+        { opacity: 1, scale: 1, y: 0, duration: 0.45, stagger: { amount: 0.65, from: 'random' }, ease: 'back.out(1.7)' }
+      );
+    }
+  } else {
+    rdRevealed = false;
+    rdStage?.classList.remove('visible');
+    closeChannelPopover();
+  }
+});
