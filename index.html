@@ -88,13 +88,6 @@
         <span class="nav-label">Server Design</span>
       </button>
 
-      <button class="nav-item" data-view="role-design" title="Role Design">
-        <span class="nav-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z"/><circle cx="12" cy="11" r="2.5"/></svg>
-        </span>
-        <span class="nav-label">Role Design</span>
-      </button>
-
       <div class="nav-group">
         <button class="nav-item nav-dropdown-trigger" data-view="services" data-dropdown="services-sub" title="Services">
           <span class="nav-icon">
@@ -338,55 +331,46 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 2: SERVER DESIGN ==================== -->
+    <!-- ==================== VIEW 2: SERVER DESIGN (CHANNELS -> ROLES ON SCROLL) ==================== -->
     <section id="view-server-design" class="view view-server-design" aria-label="Server Design">
-      <div class="sd-shell">
-        <div class="sd-left">
-          <span class="section-eyebrow">SERVER DESIGN</span>
-          <h2 class="sd-heading">Channels,<br><span class="sd-serif">designed.</span></h2>
-          <p class="sd-desc">
-            Every server gets its own structure. These are real category layouts I’ve built, from gated onboarding and multilingual hubs to locked staff operations, with custom naming, emojis, and permissions matched to the community.
-          </p>
-          <p class="sd-hint">Click any channel to inspect its role &amp; setup.</p>
-          <div class="sd-tags">
-            <button class="sd-tag" data-cat="gate">GATE &amp; IMPORTANT</button>
-            <button class="sd-tag" data-cat="community">GENERAL &amp; INTL</button>
-            <button class="sd-tag" data-cat="help">HELP DESK</button>
-            <button class="sd-tag" data-cat="staff">TEAM &amp; STAFF</button>
-          </div>
-        </div>
-
-        <div id="sd-cards-grid" class="sd-cards-grid"></div>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW 3: ROLE DESIGN ==================== -->
-    <section id="view-role-design" class="view view-role-design" aria-label="Role Design">
-      <div id="rd-scroll" class="rd-scroll">
-        <div class="rd-sticky-wrap">
-          <!-- Stage 1: Single Heading + Small Info (Disappears Upward on Scroll) -->
-          <div id="rd-hero" class="rd-hero">
-            <span class="section-eyebrow">ROLE DESIGN</span>
-            <h2 class="sd-heading">Roles,<br><span class="sd-serif">structured.</span></h2>
-            <p class="rd-info">
-              Clean role hierarchies with custom icons, strict permission boundaries, and clear separation between leadership, staff operations, and community tiers.
-            </p>
-            <div class="rd-scroll-cue">
-              <span>Scroll to reveal hierarchy</span>
-              <div class="scroll-line"></div>
+      <div id="sd-scroll" class="sd-scroll">
+        <div class="sd-sticky-wrap">
+          <!-- Stage 1: Channels, designed. (Glides up & disappears on scroll) -->
+          <div id="sd-stage-channels" class="sd-shell">
+            <div class="sd-left">
+              <span class="section-eyebrow">SERVER DESIGN</span>
+              <h2 class="sd-heading">Channels,<br><span class="sd-serif">designed.</span></h2>
+              <p class="sd-desc">
+                Every server gets its own structure. These are real category layouts I’ve built, from gated onboarding and multilingual hubs to locked staff operations, with custom naming, emojis, and permissions matched to the community.
+              </p>
+              <p class="sd-hint">Click any channel to inspect &bull; Scroll down for Roles ↓</p>
+              <div class="sd-tags">
+                <button class="sd-tag" data-cat="gate">GATE &amp; IMPORTANT</button>
+                <button class="sd-tag" data-cat="community">GENERAL &amp; INTL</button>
+                <button class="sd-tag" data-cat="help">HELP DESK</button>
+                <button class="sd-tag" data-cat="staff">TEAM &amp; STAFF</button>
+              </div>
             </div>
+
+            <div id="sd-cards-grid" class="sd-cards-grid"></div>
           </div>
 
-          <!-- Stage 2: Random-Pop Role Hierarchy Groups (Revealed on Scroll) -->
+          <!-- Stage 2: Roles, structured. (Revealed on Scroll with Random Pop) -->
           <div id="rd-stage" class="rd-stage">
-            <div class="rd-stage-head">
-              <span class="section-eyebrow">PERMISSION HIERARCHY</span>
-              <p class="rd-stage-sub">Click any role to inspect its permissions &amp; scope.</p>
+            <div class="rd-layout">
+              <div class="rd-left">
+                <span class="section-eyebrow">ROLE DESIGN</span>
+                <h2 class="sd-heading">Roles,<br><span class="sd-serif">structured.</span></h2>
+                <p class="sd-desc">
+                  Clean role hierarchies with custom icons, strict permission boundaries, and clear separation between leadership, staff operations, and community tiers.
+                </p>
+                <p class="sd-hint">Click any role to inspect &bull; Scroll up for Channels ↑</p>
+              </div>
+              <div id="rd-groups-grid" class="rd-groups-grid"></div>
             </div>
-            <div id="rd-groups-grid" class="rd-groups-grid"></div>
           </div>
         </div>
-        <div class="rd-scroll-driver"></div>
+        <div class="sd-scroll-driver"></div>
       </div>
     </section>
 
