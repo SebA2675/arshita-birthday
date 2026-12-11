@@ -976,6 +976,8 @@ const CHAN_ICONS = {
 };
 
 const sdGrid = document.getElementById('sd-cards-grid');
+const sdScroll = document.getElementById('sd-scroll');
+const sdStageChannels = document.getElementById('sd-stage-channels');
 const chanPopover = document.getElementById('channel-popover');
 const cpPopTitle = document.getElementById('cp-pop-title');
 const cpPopBadge = document.getElementById('cp-pop-badge');
@@ -1172,19 +1174,23 @@ if (rdGrid) {
   });
 }
 
-rdScroll?.addEventListener('scroll', () => {
-  const max = rdScroll.scrollHeight - rdScroll.clientHeight;
-  const p = max > 0 ? Math.min(1, Math.max(0, rdScroll.scrollTop / max)) : 0;
+sdScroll?.addEventListener('scroll', () => {
+  const max = sdScroll.scrollHeight - sdScroll.clientHeight;
+  const p = max > 0 ? Math.min(1, Math.max(0, sdScroll.scrollTop / max)) : 0;
 
-  if (rdHero) {
-    rdHero.style.transform = `translateY(${-p * 110}px)`;
-    rdHero.style.opacity = String(Math.max(0, 1 - p * 2.2));
+  // Stage 1 (Channels) glides upward and disappears as you scroll
+  if (sdStageChannels) {
+    sdStageChannels.style.transform = `translateY(${-p * 110}px)`;
+    sdStageChannels.style.opacity = String(Math.max(0, 1 - p * 2.2));
+    sdStageChannels.style.pointerEvents = p > 0.35 ? 'none' : 'auto';
   }
 
+  // Stage 2 (Roles) pops in randomly!
   if (p > 0.35) {
     if (!rdRevealed) {
       rdRevealed = true;
       rdStage?.classList.add('visible');
+      closeChannelPopover();
       gsap.fromTo(
         '.rd-role-row',
         { opacity: 0, scale: 0.72, y: 18 },
@@ -1192,8 +1198,8 @@ rdScroll?.addEventListener('scroll', () => {
       );
     }
   } else {
+    if (rdRevealed) closeChannelPopover();
     rdRevealed = false;
     rdStage?.classList.remove('visible');
-    closeChannelPopover();
   }
 });
