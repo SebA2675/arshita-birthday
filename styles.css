@@ -1127,26 +1127,46 @@ body.about-light .lamp-btn { color: #0f172a; }
 .about-bio { font-size: 0.98rem; line-height: 1.72; color: #cbd5e1; margin-bottom: 14px; }
 .about-bio strong { color: #fff; }
 
-/* ==================== VIEW 2: SERVER DESIGN ==================== */
+/* ==================== VIEW 2: SERVER DESIGN (CHANNELS -> ROLES ON SCROLL) ==================== */
 .view-server-design {
-  overflow-y: auto;
-  padding: 46px 40px 46px 124px;
   background:
     radial-gradient(circle at 72% 42%, rgba(139, 92, 246, 0.14), transparent 52%),
     radial-gradient(circle at 20% 80%, rgba(56, 189, 248, 0.08), transparent 45%),
     #06070c;
+}
+.sd-scroll {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+.sd-sticky-wrap {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 40px 40px 40px 124px;
+}
+.sd-scroll-driver {
+  height: 145vh;
+  pointer-events: none;
 }
 
 .sd-shell {
+  position: relative;
+  z-index: 4;
   width: 100%;
   max-width: 1180px;
   display: grid;
   grid-template-columns: 380px 1fr;
   gap: 44px;
   align-items: center;
+  will-change: transform, opacity;
 }
 
 .sd-heading {
@@ -1377,98 +1397,38 @@ body.about-light .lamp-btn { color: #0f172a; }
   color: #cbd5e1;
 }
 
-/* ==================== VIEW 3: ROLE DESIGN ==================== */
-.view-role-design {
-  background:
-    radial-gradient(circle at 25% 30%, rgba(88, 101, 242, 0.14), transparent 50%),
-    radial-gradient(circle at 80% 70%, rgba(235, 69, 158, 0.1), transparent 48%),
-    #06070c;
-}
-.rd-scroll {
-  width: 100%;
-  height: 100%;
-  overflow-y: auto;
-  overflow-x: hidden;
-  scroll-behavior: smooth;
-}
-.rd-sticky-wrap {
-  position: sticky;
-  top: 0;
-  width: 100%;
-  height: 100vh;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-  padding: 40px 40px 40px 124px;
-}
-.rd-scroll-driver {
-  height: 135vh;
-  pointer-events: none;
-}
-
-/* Stage 1: Single Heading + Small Info */
-.rd-hero {
-  position: relative;
-  z-index: 4;
-  max-width: 620px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  will-change: transform, opacity;
-}
-.rd-info {
-  font-size: 0.96rem;
-  line-height: 1.68;
-  color: #94a3b8;
-  max-width: 500px;
-  margin-bottom: 28px;
-}
-.rd-scroll-cue {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.7rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.5);
-}
-
-/* Stage 2: Random-Pop Role Groups */
+/* ==================== STAGE 2 INSIDE SERVER DESIGN: ROLES ==================== */
 .rd-stage {
   position: absolute;
   inset: 0;
   z-index: 6;
   display: flex;
-  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  padding: 48px 42px 48px 124px;
+  padding: 42px 40px 42px 124px;
   opacity: 0;
   pointer-events: none;
   overflow-y: auto;
+  transition: opacity 0.35s ease;
 }
 .rd-stage.visible {
   opacity: 1;
   pointer-events: auto;
 }
-.rd-stage-head {
-  text-align: center;
-  margin-bottom: 24px;
-}
-.rd-stage-sub {
-  font-size: 0.84rem;
-  color: #94a3b8;
-  margin-top: -4px;
+.rd-layout {
+  width: 100%;
+  max-width: 1180px;
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 36px;
+  align-items: center;
 }
 
 .rd-groups-grid {
   width: 100%;
-  max-width: 1140px;
-  margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  gap: 14px;
   align-items: start;
 }
 
@@ -1558,10 +1518,9 @@ body.about-light .lamp-btn { color: #0f172a; }
   .stat-col:nth-child(2n) { border-right: none; }
   .stat-col:nth-child(n+3) { border-top: 1px solid rgba(255, 255, 255, 0.1); }
   .stage-about { align-items: flex-start; padding: 84px 20px 32px 104px; }
-  .sd-shell { grid-template-columns: 1fr; gap: 28px; }
-  .view-server-design { align-items: flex-start; padding: 84px 20px 36px 104px; }
+  .sd-shell, .rd-layout { grid-template-columns: 1fr; gap: 24px; }
+  .sd-sticky-wrap, .rd-stage { align-items: flex-start; padding: 84px 20px 36px 104px; overflow-y: auto; }
   .rd-groups-grid { grid-template-columns: 1fr; }
-  .rd-stage { justify-content: flex-start; padding: 84px 20px 36px 104px; }
 }
 @media (max-width: 680px) {
   .mobile-menu-btn { display: flex; }
