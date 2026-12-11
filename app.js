@@ -909,7 +909,8 @@ if (gridCanvas) {
 const SERVER_CATEGORIES = [
   {
     id: 'gate',
-    title: '── GATE & IMPORTANT ──',
+    accent: '#22d3ee',
+    title: 'GATE & IMPORTANT',
     channels: [
       { type: 'hash', name: '[✅] verification', badge: 'Onboarding', desc: 'Bot-gated captcha & anti-raid verification gate before members unlock the server.' },
       { type: 'hash', name: '[📩] invites', badge: 'Tracking', desc: 'Logs invite links and referral milestones for community growth events.' },
@@ -924,7 +925,8 @@ const SERVER_CATEGORIES = [
   },
   {
     id: 'community',
-    title: '── GENERAL & INTL ──',
+    accent: '#5865f2',
+    title: 'GENERAL & INTL',
     channels: [
       { type: 'lock', name: '[💬] general-chat', badge: 'Main Hub', desc: 'Primary English community hangout with AutoMod & slowmode controls.' },
       { type: 'lock', name: '[💎] booster-chat', badge: 'Booster Only', desc: 'Exclusive lounge and perks channel for Server Boosters.' },
@@ -938,7 +940,8 @@ const SERVER_CATEGORIES = [
   },
   {
     id: 'help',
-    title: '── HELP DESK ──',
+    accent: '#f59e0b',
+    title: 'HELP DESK',
     channels: [
       { type: 'hash', name: '[🎫] support', badge: 'Ticket Panel', desc: 'Interactive ticket launcher routing issues to the right staff department.' },
       { type: 'hash', name: '[⭐] starboard', badge: 'Automated', desc: 'Highlights top-reacted community messages automatically.' },
@@ -951,7 +954,8 @@ const SERVER_CATEGORIES = [
   },
   {
     id: 'staff',
-    title: '── TEAM & STAFF ──',
+    accent: '#c084fc',
+    title: 'TEAM & STAFF',
     channels: [
       { type: 'lock', name: '[📣] staff-news', badge: 'Staff Only', desc: 'Internal policy updates, promotions, and shift announcements.' },
       { type: 'lock', name: '[📜] staff-rules', badge: 'Staff Only', desc: 'Code of conduct, confidentiality, and moderation standards.' },
@@ -967,13 +971,14 @@ const SERVER_CATEGORIES = [
 ];
 
 const CHAN_ICONS = {
-  hash: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>',
-  lock: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
-  announce: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>',
-  rules: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
-  forum: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
-  voice: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>'
+  hash: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M5.886 21a1 1 0 0 1-.987-1.164L5.864 14H2.5a1 1 0 0 1 0-2h3.698l.667-4H3.5a1 1 0 0 1 0-2h3.698l.816-4.888a1 1 0 1 1 1.972.328L9.225 6h5.973l.816-4.888a1 1 0 1 1 1.972.328L17.225 6H21.5a1 1 0 0 1 0 2h-4.608l-.667 4H20.5a1 1 0 0 1 0 2h-4.608l-.976 5.836a1 1 0 1 1-1.972-.328L13.864 14H7.891l-.976 5.836A1 1 0 0 1 5.886 21Zm2.339-9h5.973l.667-4H8.892l-.667 4Z"/></svg>',
+  lock: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2ZM9 6a3 3 0 1 1 6 0v2H9V6Zm3 11a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5Z"/></svg>',
+  announce: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a1 1 0 0 0-1.447-.894L9.764 6H5a3 3 0 0 0-3 3v4a3 3 0 0 0 3 3h1.2l1.62 4.32A1 1 0 0 0 8.76 21h2a1 1 0 0 0 .93-1.36L10.3 16h.46l6.79 3.89A1 1 0 0 0 19 19V3Z"/></svg>',
+  rules: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm-8.29 13.29a1 1 0 0 1-1.42 0l-3-3a1 1 0 1 1 1.42-1.42L10 14.17l6.29-6.3a1 1 0 1 1 1.42 1.42l-7 7Z"/></svg>',
+  forum: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h1v3.5a.75.75 0 0 0 1.28.53L11.31 17H19a3 3 0 0 0 3-3V6a3 3 0 0 0-3-3Z"/></svg>',
+  voice: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77ZM16.5 12A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02ZM3 9v6h4l5 5V4L7 9H3Z"/></svg>'
 };
+const CHAN_ACTION_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1Z"/></svg>';
 
 const sdGrid = document.getElementById('sd-cards-grid');
 const sdScroll = document.getElementById('sd-scroll');
@@ -994,17 +999,17 @@ function closeChannelPopover() {
 
 if (sdGrid) {
   sdGrid.innerHTML = SERVER_CATEGORIES.map((cat) => `
-    <div class="dc-cat-card" data-cat-id="${cat.id}">
+    <div class="dc-cat-card" data-cat-id="${cat.id}" style="--cat-accent:${cat.accent}">
       <div class="dc-cat-head">
-        <span class="dc-cat-title">${cat.title} <span style="opacity:0.6">&#9662;</span></span>
-        <span class="dc-cat-plus">+</span>
+        <span class="dc-cat-title"><span class="dc-cat-dot"></span>${cat.title}</span>
+        <span class="dc-cat-count">${cat.channels.length} CHANNELS</span>
       </div>
       <div class="dc-chan-list">
         ${cat.channels.map((ch) => `
           <button class="dc-chan-row" type="button" data-name="${ch.name}" data-badge="${ch.badge}" data-desc="${ch.desc}">
             <span class="dc-chan-ico">${CHAN_ICONS[ch.type] || CHAN_ICONS.hash}</span>
             <span class="dc-chan-name">${ch.name}</span>
-            <span class="dc-chan-actions">&#128100;+ &#9881;</span>
+            <span class="dc-chan-actions">${CHAN_ACTION_SVG}</span>
           </button>
         `).join('')}
       </div>
@@ -1075,6 +1080,7 @@ window.addEventListener('keydown', (e) => {
 const ROLE_GROUPS = [
   {
     title: 'Leadership & Dev',
+    accent: '#facc15',
     roles: [
       { name: 'Owner', color: '#facc15', badge: 'Full Control', icon: 'crown', desc: 'Server founder with full administrative, billing, and ownership permissions.' },
       { name: 'Co Owner', color: '#e2e8f0', badge: 'Executive', icon: 'crown', desc: 'Trusted second-in-command overseeing operations, leads, and major decisions.' },
@@ -1085,6 +1091,7 @@ const ROLE_GROUPS = [
   },
   {
     title: 'Staff & Operations',
+    accent: '#818cf8',
     roles: [
       { name: 'Director', color: '#818cf8', badge: 'Department Head', icon: 'compass', desc: 'Directs staff departments, policy standards, and cross-team coordination.' },
       { name: 'Community Manager', color: '#5865f2', badge: 'Growth & Events', icon: 'globe', desc: 'Drives member engagement, events, announcements, and community health.' },
@@ -1096,6 +1103,7 @@ const ROLE_GROUPS = [
   },
   {
     title: 'Creators & Community',
+    accent: '#f472b6',
     roles: [
       { name: 'Content Creator', color: '#ef4444', badge: 'Partnered', icon: 'video', desc: 'Verified video/stream creators with media perks and feed announcements.' },
       { name: 'Creator Jr', color: '#fb7185', badge: 'Rising Creator', icon: 'mic', desc: 'Up-and-coming community creators featured in showcase channels.' },
@@ -1107,21 +1115,21 @@ const ROLE_GROUPS = [
 ];
 
 const ROLE_ICONS = {
-  crown: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 18h20l-2-11-5 4-3-6-3 6-5-4-2 11z"/></svg>',
-  code: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
-  spark: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4L22 12l-7.6 2.6L12 22l-2.4-7.4L2 12l7.6-2.6z"/></svg>',
-  bot: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="12" rx="3"/><path d="M12 2v6"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg>',
-  compass: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
-  globe: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
-  shield: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
-  award: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>',
-  gavel: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 13l-7.5 7.5c-.83.83-2.17.83-3 0 0 0 0 0 0 0a2.12 2.12 0 0 1 0-3L11 10"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/></svg>',
-  eye: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
-  video: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>',
-  mic: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>',
-  gem: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 3 18 3 22 9 12 22 2 9 6 3"/></svg>',
-  star: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
-  check: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>'
+  crown: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18v2H3v-2Zm0-2L1 6l5.5 4.5L12 4l5.5 6.5L23 6l-2 10H3Z"/></svg>',
+  code: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+  spark: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2Z"/></svg>',
+  bot: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M11 2h2v3h4a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h4V2Zm-2.5 9a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm7 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/></svg>',
+  compass: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm3.9 6.1-2.2 5.6-5.6 2.2 2.2-5.6 5.6-2.2Z"/></svg>',
+  globe: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+  shield: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 5.5v6.2c0 5 3.4 9.5 8 10.8 4.6-1.3 8-5.8 8-10.8V5.5L12 2Z"/></svg>',
+  award: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a6 6 0 1 0 6 6 6 6 0 0 0-6-6Zm-3.5 12.2L7 22l5-2.6L17 22l-1.5-7.8a7.9 7.9 0 0 1-7 0Z"/></svg>',
+  gavel: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M14 13l-7.5 7.5a2.12 2.12 0 0 1-3-3L11 10"/><path d="m16 16 5-5"/><path d="m8 8 5-5"/><path d="m9 7 8 8"/></svg>',
+  eye: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5C6.5 5 2 9.5 1 12c1 2.5 5.5 7 11 7s10-4.5 11-7c-1-2.5-5.5-7-11-7Zm0 11a4 4 0 1 1 4-4 4 4 0 0 1-4 4Z"/></svg>',
+  video: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M15 6H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2Zm7 1.5-4 3v3l4 3v-9Z"/></svg>',
+  mic: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Zm-6 9a1 1 0 1 0-2 0 8 8 0 0 0 7 7.93V21H8a1 1 0 1 0 0 2h8a1 1 0 1 0 0-2h-3v-2.07A8 8 0 0 0 20 11a1 1 0 1 0-2 0 6 6 0 0 1-12 0Z"/></svg>',
+  gem: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12l4 6-10 12L2 9l4-6Z"/></svg>',
+  star: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2Z"/></svg>',
+  check: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>'
 };
 
 const rdGrid = document.getElementById('rd-groups-grid');
@@ -1132,13 +1140,16 @@ let rdRevealed = false;
 
 if (rdGrid) {
   rdGrid.innerHTML = ROLE_GROUPS.map((grp) => `
-    <div class="rd-group-card">
-      <div class="rd-group-title">${grp.title}</div>
+    <div class="rd-group-card" style="--grp-accent:${grp.accent}">
+      <div class="rd-group-head">
+        <span class="rd-group-title">${grp.title}</span>
+        <span class="rd-group-count">${grp.roles.length} ROLES</span>
+      </div>
       <div class="rd-role-list">
         ${grp.roles.map((r) => `
           <button class="rd-role-row" type="button" style="--role-color:${r.color}" data-name="${r.name}" data-badge="${r.badge}" data-desc="${r.desc}">
             <span class="rd-role-icon">${ROLE_ICONS[r.icon] || ROLE_ICONS.shield}</span>
-            <span class="rd-role-name">&bull; ${r.name}</span>
+            <span class="rd-role-name">${r.name}</span>
             <span class="rd-role-dot"></span>
           </button>
         `).join('')}
