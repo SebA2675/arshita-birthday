@@ -1039,9 +1039,11 @@ if (sdGrid) {
 
 document.querySelectorAll('.sd-tag').forEach((tag) => {
   tag.addEventListener('click', () => {
+    const wasActive = tag.classList.contains('active');
     document.querySelectorAll('.sd-tag').forEach((t) => t.classList.remove('active'));
-    tag.classList.add('active');
-    const selected = tag.dataset.cat;
+    const selected = wasActive ? 'all' : tag.dataset.cat;
+    if (!wasActive) tag.classList.add('active');
+
     document.querySelectorAll('.dc-cat-card').forEach((card) => {
       if (selected === 'all') {
         card.classList.remove('dimmed', 'highlighted');
